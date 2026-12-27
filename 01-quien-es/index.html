@@ -1400,7 +1400,9 @@ function renderCard(fromSync = false) {
   const diffEl = document.getElementById('frontDiff');
   diffEl.textContent = c.difficulty;
   diffEl.className = 'diff-badge diff-' + c.difficulty;
-  document.getElementById('frontEmojis').textContent = c.emojis.join(' ');
+  const emRow = document.getElementById('frontEmojis');
+  emRow.textContent = c.emojis.join(' ');
+  emRow.style.fontSize = c.emojis.length > 7 ? 'clamp(1.6rem, 5vw, 2.7rem)' : (c.emojis.length > 5 ? 'clamp(1.85rem, 6vw, 3.2rem)' : '');
 
   document.getElementById('backNum').textContent = 'Carta #' + c.number;
   document.getElementById('backEmojis').textContent = c.emojis.join('');
@@ -1413,6 +1415,8 @@ function renderCard(fromSync = false) {
   const imgEl = document.getElementById('backImg');
   if (c.image) {
     imgEl.src = c.image;
+    imgEl.style.objectPosition = c.image_pos || '50% 22%';
+    imgEl.style.transform = c.image_zoom && c.image_zoom !== 1 ? `scale(${c.image_zoom})` : '';
     imgEl.style.display = 'block';
   } else {
     imgEl.style.display = 'none';

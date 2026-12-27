@@ -1557,11 +1557,17 @@ function renderCard(fromSync = false) {
 
   document.getElementById("cardNum").textContent = "#" + c.number;
   document.getElementById("cardOptAText").textContent = c.option_a;
-  document.getElementById("cardOptAImg").src = c.image_a;
-  document.getElementById("cardOptAImg").alt = c.option_a;
+  const imgA = document.getElementById("cardOptAImg");
+  imgA.src = c.image_a;
+  imgA.alt = c.option_a;
+  imgA.style.objectPosition = c.image_a_pos || "50% 25%";
+  imgA.style.transform = c.image_a_zoom && c.image_a_zoom !== 1 ? `scale(${c.image_a_zoom})` : "";
   document.getElementById("cardOptBText").textContent = c.option_b;
-  document.getElementById("cardOptBImg").src = c.image_b;
-  document.getElementById("cardOptBImg").alt = c.option_b;
+  const imgB = document.getElementById("cardOptBImg");
+  imgB.src = c.image_b;
+  imgB.alt = c.option_b;
+  imgB.style.objectPosition = c.image_b_pos || "50% 25%";
+  imgB.style.transform = c.image_b_zoom && c.image_b_zoom !== 1 ? `scale(${c.image_b_zoom})` : "";
   document.getElementById("cardCategory").textContent = `${c.category_icon} ${c.category}`;
 
   document.getElementById("medScripture").textContent = `📖 ${c.scripture} • TNM 2019`;
