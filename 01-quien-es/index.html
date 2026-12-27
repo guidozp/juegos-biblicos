@@ -1597,7 +1597,8 @@ function connectMqttClient(brokerUrl, onReady, onFail) {
     clientId: "jb_" + Math.random().toString(36).slice(2, 10),
     clean: true,
     connectTimeout: 5000,
-    reconnectPeriod: 2500
+    reconnectPeriod: 2500,
+    timerVariant: "native"
   });
   const timer = setTimeout(() => {
     if (!settled) {
