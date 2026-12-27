@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>¿Cuál es la canción? — Cánticos | Juego Interactivo y Sala Multijugador</title>
+<meta name="description" content="Juego musical interactivo con 100 cánticos oficiales de Cantemos con gozo a Jehová, modo sala multijugador en tiempo real y PDF A4 imprimible.">
+<meta name="theme-color" content="#c85660">
+<style>
+  :root {
+    --coral-dark: #b54852;
+    --coral-mid: #e89687;
+    --blush: #eebbb5;
+    --cream: #fdf7f3;
+    --gold-note: #de9128;
+    --wine: #8b0000;
+    --ink: #241917;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #fff8f5 0%, #f6dad4 56%, #eab4ad 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 36px;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .top-bar {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(253, 247, 243, 0.92);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 28px rgba(155, 65, 55, 0.15);
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-link {
+    text-decoration: none;
+    background: #fcebe7;
+    color: var(--coral-dark);
+    border: 1.5px solid #efb8ae;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.16s ease;
+  }
+  .home-link:hover { background: #f8d8d1; transform: translateY(-1px); }
+  .brand-badge {
+    background: linear-gradient(135deg, #e89687, #c85660);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.25rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(181, 72, 82, 0.3);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+    line-height: 1.14;
+    color: #a83e48;
+    font-weight: 900;
+  }
+  .brand span {
+    font-size: 0.8rem;
+    color: #844a42;
+    font-weight: 700;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  select, button, .btn-link {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+  select {
+    background: #fff;
+    color: var(--ink);
+    padding: 8px 10px;
+    border: 1.5px solid #e9b3aa;
+  }
+  .btn, .btn-link {
+    padding: 8px 13px;
+    background: #fff;
+    color: #9e3d47;
+    border: 1.5px solid #e9b3aa;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover, .btn-link:hover { background: #fff4f1; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, #d8656f, #b54852);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(181, 72, 82, 0.3);
+  }
+  .btn-primary:hover { filter: brightness(1.06); color: #fff; }
+  .btn-success {
+    background: linear-gradient(135deg, #e59a30, #c87b16);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(200, 123, 22, 0.28);
+  }
+  .btn-success:hover { filter: brightness(1.06); color: #fff; }
+  .btn-mode-active {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+  .btn-room {
+    background: linear-gradient(135deg, #7b2ff7, #4a15ad);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(100, 35, 210, 0.28);
+  }
+  .btn-room:hover { filter: brightness(1.08); color: #fff; }
+  .btn-room.active-room {
+    background: linear-gradient(135deg, #139a5a, #0b6e3f);
+    box-shadow: 0 4px 14px rgba(19, 154, 90, 0.35);
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #d95a46, #ab3423);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(171, 52, 35, 0.26);
+  }
+  .btn-pdf:hover { filter: brightness(1.08); color: #fff; }
+
+  /* Multiplayer Live Banner */
+  .mp-banner {
+    width: 100%;
+    max-width: 1100px;
+    background: linear-gradient(135deg, rgba(165, 62, 72, 0.96), rgba(200, 96, 86, 0.96));
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(130, 45, 45, 0.25);
+  }
+  .mp-banner.visible { display: flex; }
+  .mp-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-room-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .mp-code-highlight {
+    background: #ffd54f;
+    color: #3d181c;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-size: 1.05rem;
+  }
+  .dot-live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    display: inline-block;
+  }
+  .mp-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mp-player-chip {
+    background: rgba(255,255,255,0.95);
+    color: #3d1b1e;
+    border-radius: 13px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    border: 2px solid transparent;
+  }
+  .mp-player-chip.answered {
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .mp-player-chip.correct-reveal {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .mp-player-chip.buzzed-first {
+    border-color: #fbbf24;
+    background: #fef3c7;
+  }
+  .mp-p-score {
+    background: #b54852;
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+  .mp-host-mini {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.75rem;
+    font-weight: 900;
+    border: 1px solid #86efac;
+    cursor: pointer;
+  }
+  .mp-host-mini.minus {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+  }
+
+  .buzz-banner {
+    background: linear-gradient(90deg, #fef08a, #fde047);
+    color: #713f12;
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .buzz-banner.visible { display: flex; }
+
+  /* Solo Scoreboard & Timer Strip */
+  .status-strip {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .teams-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  .team-chip {
+    background: rgba(253, 247, 243, 0.93);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(155, 65, 55, 0.1);
+  }
+  .team-name {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #6b2d33;
+    border: none;
+    background: transparent;
+    width: 88px;
+  }
+  .team-score {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #b54852;
+    min-width: 24px;
+    text-align: center;
+  }
+  .mini-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: #fbe8e4;
+    color: #9e3d47;
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .mini-btn.plus { background: #dcf5d6; color: #257319; }
+
+  .timer-box {
+    background: rgba(253, 247, 243, 0.95);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    padding: 6px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(155, 65, 55, 0.1);
+    font-weight: 800;
+  }
+  .timer-display {
+    font-size: 1.22rem;
+    font-weight: 900;
+    color: #b54852;
+    min-width: 44px;
+    text-align: center;
+  }
+  .timer-display.urgent { color: #dc2626; animation: pulse 0.65s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+  /* Main Stage & Horizontal Coral/Cream 3D Flip Card */
+  .stage {
+    width: 100%;
+    max-width: 730px;
+    perspective: 1600px;
+    margin: 2px auto 14px;
+  }
+  .card-3d {
+    width: 100%;
+    min-height: 440px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-3d.flipped { transform: rotateY(180deg); }
+  .card-face {
+    width: 100%;
+    min-height: 440px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    background: #eebbb5;
+    box-shadow: 0 20px 46px rgba(128, 48, 40, 0.25), inset 0 0 0 3px rgba(255,255,255,0.65);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-bg-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* FRONT OF 3D CARD */
+  .card-front-inner, .card-back-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 34px 14px;
+  }
+  .card-front-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-num-pill {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid #f2c8c0;
+    color: #9e3d47;
+    font-weight: 900;
+    font-size: 1rem;
+    padding: 4px 13px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(155, 65, 55, 0.1);
+  }
+  .card-brand-mini {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: #c85660;
+    text-align: center;
+  }
+  .card-brand-mini span {
+    color: #de9128;
+    margin-left: 5px;
+  }
+  .diff-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid #fff;
+  }
+  .diff-Fácil { color: #1e7023; background: #e8fbe5; }
+  .diff-Media { color: #9c5b00; background: #fff5d6; }
+  .diff-Avanzada { color: #9e222b; background: #ffe6e8; }
+
+  .lyrics-stage {
+    margin: auto 18px;
+    padding: 16px 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .music-quote-icon {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+    color: #de9128;
+  }
+  .lyrics-lines {
+    font-size: clamp(1.22rem, 3.3vw, 1.62rem);
+    font-weight: 800;
+    color: #231917;
+    line-height: 1.42;
+    max-width: 540px;
+  }
+  .card-divider-line {
+    width: 54%;
+    height: 1.5px;
+    background: #9f8a83;
+    margin: 14px auto 8px;
+    opacity: 0.65;
+  }
+  .question-prompt {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #b54852;
+  }
+
+  /* Optional 4-Options Grid on Front Card */
+  .screen-options-grid {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 6px 16px 8px;
+  }
+  .screen-options-grid.visible { display: grid; }
+  @media (max-width: 580px) {
+    .screen-options-grid { grid-template-columns: 1fr; margin: 6px 4px 8px; }
+    .card-front-inner, .card-back-inner { padding: 16px 18px 12px; }
+  }
+  .opt-choice-btn {
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #ecd0c9;
+    color: #2d1e1b;
+    padding: 9px 12px;
+    border-radius: 13px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-align: left;
+    line-height: 1.25;
+    box-shadow: 0 3px 8px rgba(140, 60, 50, 0.08);
+  }
+  .opt-choice-btn:hover:not(:disabled) {
+    border-color: #c85660;
+    background: #fff7f5;
+  }
+  .opt-choice-btn.opt-correct {
+    background: #dcfce7 !important;
+    border-color: #22c55e !important;
+    color: #14532d !important;
+  }
+  .opt-choice-btn.opt-wrong {
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+  }
+
+  .hint-box {
+    margin: 4px auto 6px;
+    background: rgba(255, 248, 232, 0.96);
+    border: 1.5px solid #f2c46d;
+    border-radius: 999px;
+    padding: 6px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--wine);
+    font-style: italic;
+    display: none;
+  }
+  .hint-box.visible { display: inline-block; align-self: center; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card-bottom-brand {
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: #cf6953;
+    letter-spacing: 0.4px;
+    padding-top: 4px;
+  }
+
+  /* BACK OF 3D CARD (REVELAR CANCIÓN) */
+  .card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotateY(180deg);
+  }
+  @media (max-width: 620px) {
+    .card-3d, .card-face { min-height: 420px; }
+    .card-back { position: relative; display: none; transform: none; }
+    .card-3d.flipped { transform: none; }
+    .card-3d.flipped .card-front { display: none; }
+    .card-3d.flipped .card-back { display: flex; animation: fadeIn 0.28s ease; }
+  }
+  .reveal-center {
+    margin: auto 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .reveal-song-pill {
+    background: linear-gradient(135deg, #de9128, #c47612);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.08rem;
+    padding: 5px 18px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(200, 123, 22, 0.28);
+  }
+  .reveal-song-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.55rem, 4.4vw, 2.15rem);
+    font-weight: 900;
+    color: #241816;
+    line-height: 1.15;
+    max-width: 560px;
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: #fdf0f0;
+    color: var(--wine);
+    border: 1.5px solid #efbcbc;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+  .reveal-excerpt-mini {
+    font-size: 0.95rem;
+    color: #543b36;
+    line-height: 1.38;
+    font-weight: 600;
+    background: rgba(255,255,255,0.72);
+    padding: 8px 16px;
+    border-radius: 14px;
+    max-width: 490px;
+  }
+  .wol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #c85660, #a33943);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 13px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-top: 4px;
+    box-shadow: 0 5px 14px rgba(163, 57, 67, 0.28);
+  }
+  .wol-link:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .round-winners-box {
+    margin: 4px auto 2px;
+    padding: 7px 14px;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.86rem;
+    text-align: center;
+    display: none;
+  }
+  .round-winners-box.visible { display: block; }
+
+  /* Player Panel (Mobile Client in Multiplayer Room) */
+  .player-panel {
+    width: 100%;
+    max-width: 730px;
+    background: rgba(253, 247, 243, 0.96);
+    border: 2px solid #fff;
+    border-radius: 22px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(145, 58, 48, 0.15);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .player-panel.visible { display: flex; }
+  .player-options-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #8c4841;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .player-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .player-options-grid { grid-template-columns: 1fr; }
+  }
+  .p-opt-btn {
+    background: #fff;
+    border: 2px solid #ebcbc4;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #2b1d1a;
+    text-align: left;
+  }
+  .p-opt-btn:hover:not(:disabled) { border-color: #c85660; background: #fff6f4; }
+  .p-opt-btn.selected-opt { border-color: #c85660; background: #fde8e8; color: #881d26; }
+
+  .answer-form-row {
+    display: flex;
+    gap: 8px;
+  }
+  .answer-input {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 2px solid #e7b5ac;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #261917;
+    outline: none;
+    background: #fff;
+  }
+  .answer-input:focus { border-color: #c85660; }
+  .player-feedback {
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-align: center;
+    display: none;
+  }
+  .player-feedback.sent { display: block; background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
+  .player-feedback.right { display: block; background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+  .player-feedback.wrong { display: block; background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+
+  .player-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-buzz {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 13px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+  }
+  .reactions-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .react-btn {
+    font-size: 1.2rem;
+    background: #fff5f3;
+    border: 1.5px solid #f2c8c0;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .react-btn:active { transform: scale(1.22); }
+
+  .floating-reactions {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    pointer-events: none;
+    z-index: 250;
+  }
+  .float-emoji {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(255,255,255,0.94);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    animation: floatUp 2.6s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-170px) scale(1.05); }
+  }
+
+  /* Host / Solo Action Bar */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .action-bar .btn {
+    font-size: 0.95rem;
+    padding: 11px 17px;
+    border-radius: 14px;
+  }
+  .progress-text {
+    font-weight: 800;
+    color: #7d3b34;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(48, 18, 18, 0.62);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 150;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fdf7f3;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .modal.modal-sm { max-width: 520px; }
+  .modal-head {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #b54852, #df7e70);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .room-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f5dfda;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .room-tab {
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    background: transparent;
+    color: #7d4039;
+  }
+  .room-tab.active {
+    background: #fff;
+    color: #a33943;
+    box-shadow: 0 3px 10px rgba(155, 65, 55, 0.14);
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-group label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #7a3630;
+  }
+  .field-group input {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #e9bcb4;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #291a18;
+    background: #fff;
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.35rem !important;
+    text-align: center;
+  }
+  .avatar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .avatar-opt {
+    font-size: 1.45rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff;
+    border: 2px solid #efd0ca;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-opt.selected {
+    border-color: #c85660;
+    background: #fde8e8;
+    transform: scale(1.08);
+  }
+
+  .qr-box {
+    background: #fff;
+    border: 2px dashed #e6aba1;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-code-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #3d181c;
+    background: #ffd54f;
+    padding: 4px 18px;
+    border-radius: 12px;
+  }
+  #qrContainer img, #qrContainer svg {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(155, 65, 55, 0.12);
+  }
+
+  /* Catalog Grid */
+  .modal-search {
+    padding: 12px 20px;
+    background: #f9eae6;
+    border-bottom: 1px solid #efd0ca;
+    display: flex;
+    gap: 10px;
+  }
+  .modal-search input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #e6b3aa;
+    font-size: 0.95rem;
+    background: #fff;
+  }
+  .catalog-grid {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 11px;
+  }
+  .cat-item {
+    background: #fff;
+    border: 1.5px solid #efd4ce;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .cat-item:hover { background: #fff6f4; border-color: #c85660; transform: translateY(-1px); }
+  .cat-item .c-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #9e3d47;
+  }
+  .cat-item .c-title { font-weight: 900; color: #241816; font-size: 0.95rem; }
+  .cat-item .c-lyr { font-size: 0.82rem; color: #5c433e; font-style: italic; }
+  .cat-item .c-ref { font-size: 0.77rem; color: var(--wine); font-weight: 800; }
+
+  /* Podium */
+  .podium-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .podium-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 15px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1.5px solid #efd0ca;
+    font-weight: 800;
+  }
+  .podium-row.rank-1 { background: #fef9c3; border-color: #facc15; font-size: 1.08rem; }
+  .podium-row.rank-2 { background: #f1f5f9; border-color: #cbd5e1; }
+  .podium-row.rank-3 { background: #ffedd5; border-color: #fdba74; }
+</style>
+</head>
+<body>
+
+<!-- Definición SVG reutilizable del marco orgánico coral/crema con notas musicales -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="musicalCardArtwork">
+      <rect width="880" height="620" fill="#eebbb5"/>
+      <path d="M 48,240 C 32,125 110,48 255,46 C 345,45 405,72 440,104 C 350,86 195,96 125,152 C 78,190 65,245 64,282 Z" fill="#e5876f"/>
+      <path d="M 832,330 C 848,450 792,525 655,532 C 585,536 530,520 500,498 C 590,508 725,495 776,442 C 810,406 818,365 816,315 Z" fill="#e5876f"/>
+      <circle cx="766" cy="54" r="15" fill="#e5876f"/>
+      <circle cx="803" cy="68" r="6.5" fill="#e5876f"/>
+      <circle cx="222" cy="580" r="6.5" fill="#e5876f"/>
+      <circle cx="256" cy="575" r="15" fill="#e5876f"/>
+      <path d="M 96,146
+               C 118,86 228,70 395,80
+               C 555,90 690,58 762,100
+               C 818,132 806,242 798,334
+               C 790,428 786,486 712,506
+               C 626,528 495,504 362,518
+               C 228,532 134,530 98,474
+               C 64,420 88,338 80,262
+               C 73,200 78,184 96,146 Z"
+            fill="#fdf7f3"/>
+      <path d="M 650,484 Q 725,494 785,442" fill="none" stroke="#eddcd1" stroke-width="2.5"/>
+      <path d="M 665,496 Q 738,503 794,454" fill="none" stroke="#eddcd1" stroke-width="2.5"/>
+      <g transform="translate(52, 418)">
+        <g transform="translate(4,3)" fill="#dd6e3a">
+          <ellipse cx="22" cy="96" rx="17" ry="12" transform="rotate(-20 22 96)"/>
+          <rect x="33" y="14" width="6.5" height="80" rx="3"/>
+          <path d="M 38,14 C 58,24 68,40 62,62 C 57,45 48,35 38,30 Z"/>
+        </g>
+        <g fill="#f3b23a">
+          <ellipse cx="22" cy="96" rx="17" ry="12" transform="rotate(-20 22 96)"/>
+          <rect x="33" y="14" width="6.5" height="80" rx="3"/>
+          <path d="M 38,14 C 58,24 68,40 62,62 C 57,45 48,35 38,30 Z"/>
+        </g>
+        <g transform="translate(54, 42)">
+          <g transform="translate(3,3)" fill="#dd6e3a">
+            <ellipse cx="16" cy="64" rx="13.5" ry="9.5" transform="rotate(-18 16 64)"/>
+            <ellipse cx="56" cy="70" rx="13.5" ry="9.5" transform="rotate(-18 56 70)"/>
+            <rect x="25" y="12" width="5.5" height="51" rx="2"/>
+            <rect x="65" y="18" width="5.5" height="51" rx="2"/>
+            <polygon points="25,10 70.5,17 70.5,27 25,20"/>
+          </g>
+          <g fill="#f3b23a">
+            <ellipse cx="16" cy="64" rx="13.5" ry="9.5" transform="rotate(-18 16 64)"/>
+            <ellipse cx="56" cy="70" rx="13.5" ry="9.5" transform="rotate(-18 56 70)"/>
+            <rect x="25" y="12" width="5.5" height="51" rx="2"/>
+            <rect x="65" y="18" width="5.5" height="51" rx="2"/>
+            <polygon points="25,10 70.5,17 70.5,27 25,20"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(692, 362) rotate(-12)">
+        <g transform="translate(3,3)" fill="#dd6e3a">
+          <ellipse cx="16" cy="66" rx="13.5" ry="9.5" transform="rotate(-18 16 66)"/>
+          <ellipse cx="54" cy="58" rx="13.5" ry="9.5" transform="rotate(-18 54 58)"/>
+          <rect x="25" y="16" width="5.5" height="49" rx="2"/>
+          <rect x="63" y="8" width="5.5" height="49" rx="2"/>
+          <polygon points="25,14 68.5,6 68.5,16 25,24"/>
+        </g>
+        <g fill="#f3b23a">
+          <ellipse cx="16" cy="66" rx="13.5" ry="9.5" transform="rotate(-18 16 66)"/>
+          <ellipse cx="54" cy="58" rx="13.5" ry="9.5" transform="rotate(-18 54 58)"/>
+          <rect x="25" y="16" width="5.5" height="49" rx="2"/>
+          <rect x="63" y="8" width="5.5" height="49" rx="2"/>
+          <polygon points="25,14 68.5,6 68.5,16 25,24"/>
+        </g>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="top-bar">
+  <div class="brand">
+    <a class="home-link" href="../index.html" title="Volver al menú de Juegos Bíblicos">🏠</a>
+    <div class="brand-badge">🎵</div>
+    <div>
+      <h1>¿Cuál es la canción? — Cánticos</h1>
+      <span>100 cánticos oficiales • Cantemos con gozo a Jehová</span>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn btn-room" id="roomTopBtn" onclick="openRoomModal()">🌐 Sala Online</button>
+    <a class="btn-link btn-pdf" href="./Juego_06_Cual_es_la_Cancion_Imprimible.pdf" download title="Descargar las 100 cartas, caja armable e índice en PDF A4">🖨️ PDF Imprimible</a>
+    <button class="btn host-only-ctrl" id="modeToggleBtn" onclick="toggleAnswerMode()" title="Alternar entre Modo Libre y Modo 4 Opciones en pantalla">🎯 Modo Libre</button>
+    <select id="diffFilter" class="host-only-ctrl" title="Filtrar por nivel">
+      <option value="ALL">Todas (100)</option>
+      <option value="Fácil">Fácil</option>
+      <option value="Media">Media</option>
+      <option value="Avanzada">Avanzada</option>
+    </select>
+    <select id="timerSelect" class="host-only-ctrl" title="Temporizador">
+      <option value="0">⏱️ Sin tiempo</option>
+      <option value="15">⏱️ 15 s</option>
+      <option value="30" selected>⏱️ 30 s</option>
+      <option value="45">⏱️ 45 s</option>
+    </select>
+    <button class="btn host-only-ctrl" onclick="shuffleDeck()" title="Barajar cartas">🔀 Barajar</button>
+    <button class="btn host-only-ctrl" id="catalogBtn" onclick="openCatalog()" title="Buscar entre las 100 canciones">📚 100 Canciones</button>
+    <button class="btn" onclick="toggleFullScreen()" title="Pantalla completa / Modo TV">⛶ TV</button>
+  </div>
+</header>
+
+<!-- Banner de Sala Multijugador en Tiempo Real -->
+<section class="mp-banner" id="mpBanner">
+  <div class="mp-top-row">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="mp-room-pill">
+        <span class="dot-live"></span>
+        <span id="mpRoleLabel">Sala en vivo:</span>
+        <span class="mp-code-highlight" id="mpCodeDisplay">----</span>
+      </div>
+      <span id="mpCountLabel" style="font-size:0.86rem; font-weight:700; opacity:0.94;">1 conectado</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openInviteModal()" id="mpInviteBtn">📲 Invitar / QR</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openPodiumModal()">🏆 Posiciones</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="leaveRoom()">✖ Salir</button>
+    </div>
+  </div>
+  <div class="buzz-banner" id="buzzBanner">
+    <span id="buzzText">🔔 ¡La sabe / La tararea!</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearBuzz()">Limpiar timbre</button>
+  </div>
+  <div class="mp-players-strip" id="mpPlayersStrip"></div>
+</section>
+
+<!-- Marcador Local de Equipos + Temporizador -->
+<section class="status-strip" id="soloStatusStrip">
+  <div class="teams-bar" id="teamsBar"></div>
+  <div class="timer-box">
+    <span class="timer-display" id="timerDisplay">--</span>
+    <button class="btn host-only-ctrl" style="padding:5px 10px" onclick="startTimer()" title="Iniciar cuenta regresiva">▶</button>
+    <button class="btn" id="addTeamBtn" style="padding:5px 10px" onclick="addTeam()" title="Añadir equipo">+ Equipo</button>
+  </div>
+</section>
+
+<main class="stage">
+  <div class="card-3d" id="card3d">
+    <!-- FRENTE DE LA CARTA 3D -->
+    <div class="card-face card-front">
+      <svg class="card-bg-svg" viewBox="0 0 880 620" preserveAspectRatio="none"><use href="#musicalCardArtwork"/></svg>
+      <div class="card-front-inner">
+        <div class="card-front-top">
+          <div class="card-num-pill" id="frontNum">#001</div>
+          <div class="card-brand-mini">¿Cuál es la canción? <span>• Cánticos</span></div>
+          <div class="diff-badge diff-Fácil" id="frontDiff">Fácil</div>
+        </div>
+
+        <div class="lyrics-stage">
+          <div class="music-quote-icon">🎵 🎶</div>
+          <div class="lyrics-lines" id="frontLyrics"></div>
+          <div class="card-divider-line"></div>
+          <div class="question-prompt">¿Qué cántico es?</div>
+        </div>
+
+        <div class="screen-options-grid" id="screenOptionsGrid"></div>
+        <div class="hint-box" id="hintBox"></div>
+
+        <div class="card-bottom-brand">Cantemos con gozo a Jehová</div>
+      </div>
+    </div>
+
+    <!-- REVERSO DE LA CARTA 3D -->
+    <div class="card-face card-back">
+      <svg class="card-bg-svg" viewBox="0 0 880 620" preserveAspectRatio="none"><use href="#musicalCardArtwork"/></svg>
+      <div class="card-back-inner">
+        <div class="card-front-top">
+          <div class="card-num-pill" id="backCardNum">Carta #001</div>
+          <div class="card-brand-mini">¿Cuál es la canción? <span>• Respuesta</span></div>
+          <div class="diff-badge diff-Fácil" id="backDiff">Fácil</div>
+        </div>
+
+        <div class="reveal-center">
+          <div class="reveal-song-pill" id="backSongNum">🎵 Canción 17</div>
+          <h2 class="reveal-song-title" id="backTitle">“Quiero”</h2>
+          <div class="scripture-tag" id="backScripture">📖 Basado en Lucas 5:13</div>
+          <div class="reveal-excerpt-mini" id="backExcerpt"></div>
+          <a id="backWol" class="wol-link" href="#" target="_blank" rel="noopener">🔗 Abrir letra y audio en wol.jw.org</a>
+        </div>
+
+        <div class="round-winners-box" id="roundWinnersBox"></div>
+        <div class="card-bottom-brand">Cantemos con gozo a Jehová</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Panel Interactivo del Jugador en Celular (Modo Sala) -->
+<section class="player-panel" id="playerPanel">
+  <div class="player-options-label">🎯 Toca una de las 4 opciones o escribe el número / título abajo:</div>
+  <div class="player-options-grid" id="playerOptionsGrid"></div>
+
+  <form class="answer-form-row" id="answerForm" onsubmit="submitPlayerAnswer(event)">
+    <input type="text" class="answer-input" id="playerAnswerInput" placeholder="O escribe el número (ej. 17) o el título..." autocomplete="off">
+    <button type="submit" class="btn btn-primary" id="playerSendBtn" style="padding:0 18px; font-size:0.95rem;">✅ Enviar</button>
+  </form>
+  <div class="player-feedback" id="playerFeedback"></div>
+
+  <div class="player-quick-row">
+    <button type="button" class="btn-buzz" id="playerBuzzBtn" onclick="sendBuzz()">🔔 ¡La sé / La tarareo!</button>
+    <div class="reactions-bar">
+      <button type="button" class="react-btn" onclick="sendReaction('🎶')" title="Notas musicales">🎶</button>
+      <button type="button" class="react-btn" onclick="sendReaction('👏')" title="Aplauso">👏</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🎤')" title="¡A cantar!">🎤</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🎉')" title="Celebrar">🎉</button>
+      <button type="button" class="react-btn" onclick="sendReaction('❤️')" title="Me encanta">❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- Controles del Anfitrión / Modo Individual -->
+<div class="action-bar" id="hostActionBar">
+  <button class="btn" onclick="prevCard()">⬅ Anterior</button>
+  <button class="btn" onclick="showHint()">💡 Pista (Texto base)</button>
+  <button class="btn" id="bottomModeBtn" onclick="toggleAnswerMode()">🎯 Modo 4 Opciones</button>
+  <button class="btn btn-primary" onclick="flipCard()" id="flipBtn">🔄 Revelar Canción</button>
+  <button class="btn btn-success" onclick="nextCard()">Siguiente Carta ➡</button>
+</div>
+<div class="progress-text" id="progressText">Carta 1 de 100</div>
+
+<div class="floating-reactions" id="floatingReactions"></div>
+
+<!-- Modal Crear / Unirse a Sala Online -->
+<div class="modal-backdrop" id="roomModal" onclick="if(event.target===this)closeRoomModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🌐 Sala Musical en Tiempo Real</h3>
+      <button class="btn" onclick="closeRoomModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-tabs">
+        <button class="room-tab active" id="tabJoinBtn" onclick="switchRoomTab('join')">📱 Unirme con Código</button>
+        <button class="room-tab" id="tabHostBtn" onclick="switchRoomTab('host')">👑 Crear Sala (Anfitrión)</button>
+      </div>
+
+      <div id="joinTabPane" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field-group">
+          <label>Código de la Sala (4 letras/números)</label>
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="4" placeholder="EJ: CA17">
+        </div>
+        <div class="field-group">
+          <label>Tu nombre o familia</label>
+          <input type="text" id="joinNameInput" maxlength="22" placeholder="Ej: Familia Gómez">
+        </div>
+        <div class="field-group">
+          <label>Elige tu ícono musical</label>
+          <div class="avatar-grid" id="joinAvatarGrid"></div>
+        </div>
+        <div id="roomStatusMsg" style="font-size:0.88rem; font-weight:700; color:#b91c1c; display:none;"></div>
+        <button class="btn btn-primary" style="padding:13px; font-size:1rem;" id="connectJoinBtn" onclick="joinRoomNow()">🚀 Entrar a la Sala</button>
+      </div>
+
+      <div id="hostTabPane" style="display:none; flex-direction:column; gap:13px;">
+        <p style="font-size:0.93rem; line-height:1.45; color:#4a2a26;">
+          Como <strong>Anfitrión</strong>, proyectas o muestras los versos del cántico. Los hermanos entran desde sus celulares con código o QR y pueden elegir entre las 4 opciones, escribir el número/título o tocar <strong>🔔 ¡La sé / La tarareo!</strong>
+        </p>
+        <div class="field-group">
+          <label>Tu nombre (Anfitrión)</label>
+          <input type="text" id="hostNameInput" maxlength="22" placeholder="Ej: Anfitrión">
+        </div>
+        <button class="btn btn-success" style="padding:13px; font-size:1rem;" id="connectHostBtn" onclick="createRoomNow()">✨ Crear Sala Nueva Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Invitación QR + Enlace WhatsApp -->
+<div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📲 Invitar Hermanos a la Sala</h3>
+      <button class="btn" onclick="closeInviteModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <div style="font-size:0.88rem; font-weight:800; color:#844a42;">CÓDIGO DE SALA</div>
+        <div class="qr-code-big" id="inviteCodeBig">----</div>
+        <div id="qrContainer"></div>
+        <div style="font-size:0.84rem; color:#4a2a26; font-weight:600;">Escanea el código QR con la cámara del celular o comparte el enlace directo:</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-success" style="padding:12px; font-size:0.98rem;" onclick="shareWhatsAppInvite()">💬 Compartir invitación por WhatsApp</button>
+        <button class="btn" style="padding:11px; font-size:0.92rem;" onclick="copyRoomLink()" id="copyLinkBtn">🔗 Copiar enlace directo de la sala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tabla de Posiciones / Podio -->
+<div class="modal-backdrop" id="podiumModal" onclick="if(event.target===this)closePodiumModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🏆 Tabla de Posiciones en Vivo</h3>
+      <button class="btn" onclick="closePodiumModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="podium-list" id="podiumList"></div>
+      <button class="btn host-only-ctrl" style="align-self:center; font-size:0.84rem;" onclick="resetMultiplayerScores()">🔄 Reiniciar puntajes a cero</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo de las 100 Canciones -->
+<div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this)closeCatalog()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 Catálogo de las 100 Canciones (Cantemos con gozo a Jehová)</h3>
+      <button class="btn" onclick="closeCatalog()">✖ Cerrar</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="searchInput" placeholder="Buscar por número de canción, título, letra o texto bíblico..." oninput="renderCatalog()">
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<script src="../assets/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="../assets/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+
+<script>
+const ALL_CARDS = [{"id": 1, "card_number": "001", "song_number": 17, "title": "“Quiero”", "excerpt": ["Consoló con gran compasión", "a los que sufrían dolor.", "Él cumplió su misión con esmero;"], "scripture": "Lucas 5:13", "difficulty": "Fácil", "options_4": ["Canción 19 — La Cena del Señor", "Canción 13 — Cristo es nuestro modelo", "Canción 120 — Seamos apacibles y humildes como Cristo", "Canción 17 — “Quiero”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016817"}, {"id": 2, "card_number": "002", "song_number": 1, "title": "Las cualidades principales de Jehová", "excerpt": ["Jehová, mi Señor, mi Rey celestial,", "de vida y luz eres el Manantial.", "La creación habla de tu poder.", "Con admiración te cantaré."], "scripture": "Apocalipsis 4:11", "difficulty": "Fácil", "options_4": ["Canción 108 — El amor leal de Jehová", "Canción 1 — Las cualidades principales de Jehová", "Canción 10 — ¡Alabemos a nuestro Dios, Jehová!", "Canción 4 — “Jehová es mi Pastor”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016801"}, {"id": 3, "card_number": "003", "song_number": 2, "title": "Tu nombre es Jehová", "excerpt": ["Qué gran felicidad", "ser parte de tu pueblo", "y a los cuatro vientos", "tu gloria proclamar."], "scripture": "Salmo 83:18", "difficulty": "Fácil", "options_4": ["Canción 62 — La nueva canción", "Canción 115 — Gratitud por la paciencia de Dios", "Canción 10 — ¡Alabemos a nuestro Dios, Jehová!", "Canción 2 — Tu nombre es Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016802"}, {"id": 4, "card_number": "004", "song_number": 3, "title": "Tú me das fuerza, confianza y valor", "excerpt": ["Cuando siento temor,", "tú me das valor,", "y no me defraudas jamás."], "scripture": "Proverbios 14:26", "difficulty": "Fácil", "options_4": ["Canción 118 — “Danos más fe”", "Canción 38 — Jehová te cuidará", "Canción 44 — Una súplica ferviente", "Canción 3 — Tú me das fuerza, confianza y valor"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016803"}, {"id": 5, "card_number": "005", "song_number": 4, "title": "“Jehová es mi Pastor”", "excerpt": ["A verdes prados me lleva,", "me colma con su bondad.", "Y me guía con gran amor leal,", "en paz y tranquilidad."], "scripture": "Salmo 23", "difficulty": "Fácil", "options_4": ["Canción 4 — “Jehová es mi Pastor”", "Canción 108 — El amor leal de Jehová", "Canción 115 — Gratitud por la paciencia de Dios", "Canción 62 — La nueva canción"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016804"}, {"id": 6, "card_number": "006", "song_number": 5, "title": "Las maravillosas obras de Dios", "excerpt": ["Tu creación elogian hoy mis labios.", "Mi corazón ensalza tu saber.", "Si me cubrieran sombras en la noche,", "alumbrarías un amanecer."], "scripture": "Salmo 139", "difficulty": "Media", "options_4": ["Canción 5 — Las maravillosas obras de Dios", "Canción 46 — Gracias, Jehová", "Canción 141 — El maravilloso regalo de la vida", "Canción 11 — La creación alaba a Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016805"}, {"id": 7, "card_number": "007", "song_number": 6, "title": "Los cielos proclaman la gloria de Dios", "excerpt": ["Tu justa ley da vida a mi alma.", "Tus mandamientos son", "mi luz espiritual."], "scripture": "Salmo 19", "difficulty": "Avanzada", "options_4": ["Canción 95 — La luz brilla más cada día", "Canción 96 — El libro de Dios es un tesoro", "Canción 89 — Jehová bendice al que escucha y obedece", "Canción 6 — Los cielos proclaman la gloria de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016806"}, {"id": 8, "card_number": "008", "song_number": 7, "title": "Jehová es mi fuerza y mi salvación", "excerpt": ["Dios poderoso, supremo Señor,", "eres mi Torre y mi Salvador.", "Quiero llevar testimonio de ti", "aunque la gente no quiera oír."], "scripture": "Isaías 12:2", "difficulty": "Media", "options_4": ["Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 118 — “Danos más fe”", "Canción 45 — “La meditación de mi corazón”", "Canción 8 — Jehová es mi Refugio"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016807"}, {"id": 9, "card_number": "009", "song_number": 8, "title": "Jehová es mi Refugio", "excerpt": ["Aun si cayeran miles", "a mi alrededor,", "los mansos seguiremos", "al lado del Señor."], "scripture": "Salmo 91", "difficulty": "Media", "options_4": ["Canción 8 — Jehová es mi Refugio", "Canción 3 — Tú me das fuerza, confianza y valor", "Canción 47 — Oremos a Dios todos los días", "Canción 33 — Echa sobre Dios tu carga"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016808"}, {"id": 10, "card_number": "010", "song_number": 9, "title": "¡Jehová es nuestro Rey!", "excerpt": ["Tierra, cielo y mar canten hoy a Jehová,", "pues ha comenzado a reinar.", "Tierra, cielo y mar canten hoy a Jehová,", "pues ha comenzado a reinar."], "scripture": "Salmo 97:1", "difficulty": "Fácil", "options_4": ["Canción 22 — ¡Que venga el Reino que Dios ha establecido!", "Canción 24 — Subamos a la montaña de Jehová", "Canción 9 — ¡Jehová es nuestro Rey!", "Canción 15 — Alabemos al Primogénito de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016809"}, {"id": 11, "card_number": "011", "song_number": 10, "title": "¡Alabemos a nuestro Dios, Jehová!", "excerpt": ["Gritemos al mundo que nuestro Dios", "a Jesús ha nombrado Rey.", "Su justo gobierno convertirá", "el planeta en un edén."], "scripture": "Salmo 145:12", "difficulty": "Media", "options_4": ["Canción 1 — Las cualidades principales de Jehová", "Canción 108 — El amor leal de Jehová", "Canción 10 — ¡Alabemos a nuestro Dios, Jehová!", "Canción 115 — Gratitud por la paciencia de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016810"}, {"id": 12, "card_number": "012", "song_number": 11, "title": "La creación alaba a Jehová", "excerpt": ["A coro cantan himnos a su Dios,", "le dan honor sin labios y sin voz.", "A coro cantan himnos a su Dios,", "le dan honor sin labios y sin voz."], "scripture": "Salmo 19", "difficulty": "Fácil", "options_4": ["Canción 11 — La creación alaba a Jehová", "Canción 141 — El maravilloso regalo de la vida", "Canción 46 — Gracias, Jehová", "Canción 5 — Las maravillosas obras de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016811"}, {"id": 13, "card_number": "013", "song_number": 13, "title": "Cristo es nuestro modelo", "excerpt": ["Su vida dedicó", "a complacer a Dios;", "él mismo dijo: “Es mi alimento”."], "scripture": "1 Pedro 2:21", "difficulty": "Media", "options_4": ["Canción 13 — Cristo es nuestro modelo", "Canción 20 — Enviaste a Jesús, tu Hijo amado", "Canción 18 — Gracias por el rescate", "Canción 19 — La Cena del Señor"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016813"}, {"id": 14, "card_number": "014", "song_number": 14, "title": "Honremos al nuevo Rey de la Tierra", "excerpt": ["Nació el Reino de Jehová,", "que cumplirá su voluntad.", "La Tierra un gran jardín será.", "¡Qué placer y qué consuelo!"], "scripture": "Salmo 2:12", "difficulty": "Media", "options_4": ["Canción 9 — ¡Jehová es nuestro Rey!", "Canción 14 — Honremos al nuevo Rey de la Tierra", "Canción 23 — Jehová ha empezado su gobierno", "Canción 22 — ¡Que venga el Reino que Dios ha establecido!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016814"}, {"id": 15, "card_number": "015", "song_number": 15, "title": "Alabemos al Primogénito de Jehová", "excerpt": ["Alabemos juntos", "al Rey que Jehová nombró.", "En Sión está sentado,", "¡su Reino ya comenzó!"], "scripture": "Hebreos 1:6", "difficulty": "Media", "options_4": ["Canción 21 — Busquemos primero el Reino", "Canción 74 — Ven a cantar la gran canción del Reino", "Canción 23 — Jehová ha empezado su gobierno", "Canción 15 — Alabemos al Primogénito de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016815"}, {"id": 16, "card_number": "016", "song_number": 18, "title": "Gracias por el rescate", "excerpt": ["No fue con oro", "que Jesús nos rescató;", "su preciosa vida", "él por amor entregó."], "scripture": "Lucas 22:20", "difficulty": "Media", "options_4": ["Canción 19 — La Cena del Señor", "Canción 13 — Cristo es nuestro modelo", "Canción 18 — Gracias por el rescate", "Canción 17 — “Quiero”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016818"}, {"id": 17, "card_number": "017", "song_number": 19, "title": "La Cena del Señor", "excerpt": ["En Egipto, Jehová,", "demostraste bondad,", "justicia, poder y amor."], "scripture": "Mateo 26:26-30", "difficulty": "Fácil", "options_4": ["Canción 13 — Cristo es nuestro modelo", "Canción 19 — La Cena del Señor", "Canción 20 — Enviaste a Jesús, tu Hijo amado", "Canción 26 — “Si lo haces por él, lo haces por mí”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016819"}, {"id": 18, "card_number": "018", "song_number": 20, "title": "Enviaste a Jesús, tu Hijo amado", "excerpt": ["¡Qué lindo regalo", "hiciste, mi Señor!", "Tu Hijo amado", "diste por amor."], "scripture": "1 Juan 4:9", "difficulty": "Fácil", "options_4": ["Canción 20 — Enviaste a Jesús, tu Hijo amado", "Canción 19 — La Cena del Señor", "Canción 13 — Cristo es nuestro modelo", "Canción 120 — Seamos apacibles y humildes como Cristo"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016820"}, {"id": 19, "card_number": "019", "song_number": 21, "title": "Busquemos primero el Reino", "excerpt": ["La comida y la ropa", "no nos deben inquietar.", "Dios nos da lo necesario", "si mostramos lealtad."], "scripture": "Mateo 6:33", "difficulty": "Fácil", "options_4": ["Canción 15 — Alabemos al Primogénito de Jehová", "Canción 21 — Busquemos primero el Reino", "Canción 23 — Jehová ha empezado su gobierno", "Canción 9 — ¡Jehová es nuestro Rey!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016821"}, {"id": 20, "card_number": "020", "song_number": 22, "title": "¡Que venga el Reino que Dios ha establecido!", "excerpt": ["Los ángeles quieren cantar;", "disfrutan ya de paz.", "Jesús de los cielos echó", "por fin a Satanás."], "scripture": "Apocalipsis 11:15; 12:10", "difficulty": "Media", "options_4": ["Canción 15 — Alabemos al Primogénito de Jehová", "Canción 24 — Subamos a la montaña de Jehová", "Canción 9 — ¡Jehová es nuestro Rey!", "Canción 22 — ¡Que venga el Reino que Dios ha establecido!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016822"}, {"id": 21, "card_number": "021", "song_number": 23, "title": "Jehová ha empezado su gobierno", "excerpt": ["¿Qué nos dará, Jehová, tu Reino?", "Vida sin fin, amor y paz.", "¿Qué lograrás con tu gobierno?", "Darnos por fin felicidad."], "scripture": "Apocalipsis 11:15", "difficulty": "Avanzada", "options_4": ["Canción 24 — Subamos a la montaña de Jehová", "Canción 9 — ¡Jehová es nuestro Rey!", "Canción 23 — Jehová ha empezado su gobierno", "Canción 14 — Honremos al nuevo Rey de la Tierra"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016823"}, {"id": 22, "card_number": "022", "song_number": 24, "title": "Subamos a la montaña de Jehová", "excerpt": ["¡Miren qué alta es", "la montaña de Jehová!", "¡Vean! Destaca sobre", "todas las cumbres hoy."], "scripture": "Isaías 2:2-4", "difficulty": "Fácil", "options_4": ["Canción 22 — ¡Que venga el Reino que Dios ha establecido!", "Canción 23 — Jehová ha empezado su gobierno", "Canción 14 — Honremos al nuevo Rey de la Tierra", "Canción 24 — Subamos a la montaña de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016824"}, {"id": 23, "card_number": "023", "song_number": 26, "title": "“Si lo haces por él, lo haces por mí”", "excerpt": ["Jesucristo, el Rey, quiere recompensar", "a las otras ovejas por su bondad.", "Al hermano de Cristo", "le doy lealtad;"], "scripture": "Mateo 25:34-40", "difficulty": "Avanzada", "options_4": ["Canción 18 — Gracias por el rescate", "Canción 17 — “Quiero”", "Canción 13 — Cristo es nuestro modelo", "Canción 26 — “Si lo haces por él, lo haces por mí”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016826"}, {"id": 24, "card_number": "024", "song_number": 28, "title": "Cómo hacernos amigos de Jehová", "excerpt": ["¿Quién gozará, Jehová,", "de tu fiel amistad?", "¿Quién en tu tienda residirá?", "¿Quién te conocerá?"], "scripture": "Salmo 15", "difficulty": "Media", "options_4": ["Canción 39 — Un buen nombre ante Dios", "Canción 54 — “Este es el camino”", "Canción 28 — Cómo hacernos amigos de Jehová", "Canción 36 — Cuidemos nuestro corazón"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016828"}, {"id": 25, "card_number": "025", "song_number": 29, "title": "Hagamos honor a nuestro nombre", "excerpt": ["Colaborar en tu santo servicio", "nos une como hermanos en paz,", "y reflejar cual espejos tu gloria", "nos colma de plena felicidad."], "scripture": "Isaías 43:10-12", "difficulty": "Avanzada", "options_4": ["Canción 81 — La vida del precursor", "Canción 83 — “De casa en casa”", "Canción 29 — Hagamos honor a nuestro nombre", "Canción 79 — Que sigan firmes en la fe"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016829"}, {"id": 26, "card_number": "026", "song_number": 30, "title": "Mi Amigo, mi Padre, mi Dios", "excerpt": ["Él es mi fiel Amigo,", "él es mi Padre, él es mi Dios.", "Me consuela, me protege,", "me da amor."], "scripture": "Hebreos 6:10", "difficulty": "Fácil", "options_4": ["Canción 8 — Jehová es mi Refugio", "Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 30 — Mi Amigo, mi Padre, mi Dios", "Canción 38 — Jehová te cuidará"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016830"}, {"id": 27, "card_number": "027", "song_number": 31, "title": "Camina siempre con Jehová", "excerpt": ["Confía en la Palabra fiel", "que viene de Jehová.", "Escucha lo que dice Dios,", "y su mano te guiará."], "scripture": "Miqueas 6:8", "difficulty": "Fácil", "options_4": ["Canción 36 — Cuidemos nuestro corazón", "Canción 39 — Un buen nombre ante Dios", "Canción 31 — Camina siempre con Jehová", "Canción 28 — Cómo hacernos amigos de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016831"}, {"id": 28, "card_number": "028", "song_number": 32, "title": "¡Ponte de parte de Dios!", "excerpt": ["La religión falsa y su maldad", "nos mantenían en oscuridad.", "¡Qué bueno fue aprender la verdad", "y conocer a Jehová!"], "scripture": "Éxodo 32:26", "difficulty": "Avanzada", "options_4": ["Canción 110 — El gozo de Jehová", "Canción 55 — ¡No los temas!", "Canción 126 — Siempre fuertes, fieles y firmes", "Canción 32 — ¡Ponte de parte de Dios!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016832"}, {"id": 29, "card_number": "029", "song_number": 33, "title": "Echa sobre Dios tu carga", "excerpt": ["Si pudiera cual paloma", "elevarme y volar,", "a las nubes subiría", "para huir de la maldad."], "scripture": "Salmo 55", "difficulty": "Media", "options_4": ["Canción 38 — Jehová te cuidará", "Canción 118 — “Danos más fe”", "Canción 33 — Echa sobre Dios tu carga", "Canción 30 — Mi Amigo, mi Padre, mi Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016833"}, {"id": 30, "card_number": "030", "song_number": 34, "title": "Caminaré en integridad", "excerpt": ["Jehová, mi Dios, te ruego, júzgame.", "En ti confío yo, bien sabes que soy fiel.", "Y pruébame, te doy mi corazón,", "lo abro ante ti, refínalo, Señor."], "scripture": "Salmo 26", "difficulty": "Avanzada", "options_4": ["Canción 54 — “Este es el camino”", "Canción 34 — Caminaré en integridad", "Canción 36 — Cuidemos nuestro corazón", "Canción 56 — Vive la verdad"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016834"}, {"id": 31, "card_number": "031", "song_number": 36, "title": "Cuidemos nuestro corazón", "excerpt": ["A veces, nuestro corazón", "nos puede engañar.", "La mente lo dominará", "y recto lo guiará."], "scripture": "Proverbios 4:23", "difficulty": "Media", "options_4": ["Canción 34 — Caminaré en integridad", "Canción 54 — “Este es el camino”", "Canción 31 — Camina siempre con Jehová", "Canción 36 — Cuidemos nuestro corazón"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016836"}, {"id": 32, "card_number": "032", "song_number": 38, "title": "Jehová te cuidará", "excerpt": ["¿Por qué tu Dios, Jehová, te dio su amistad,", "te regaló la luz de la verdad?", "Con su poder, él vio tu gran sinceridad,", "tus ansias por cumplir su voluntad."], "scripture": "1 Pedro 5:10", "difficulty": "Fácil", "options_4": ["Canción 38 — Jehová te cuidará", "Canción 33 — Echa sobre Dios tu carga", "Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 44 — Una súplica ferviente"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016838"}, {"id": 33, "card_number": "033", "song_number": 39, "title": "Un buen nombre ante Dios", "excerpt": ["Buscar dinero, prestigio y poder,", "las alabanzas de este mundo cruel,", "es simple necedad, inútil vanidad", "que no reporta felicidad."], "scripture": "Eclesiastés 7:1", "difficulty": "Avanzada", "options_4": ["Canción 34 — Caminaré en integridad", "Canción 54 — “Este es el camino”", "Canción 31 — Camina siempre con Jehová", "Canción 39 — Un buen nombre ante Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016839"}, {"id": 34, "card_number": "034", "song_number": 40, "title": "¿A quién servimos?", "excerpt": ["Si quieres ser feliz,", "a dos no podrás servir.", "Con el corazón y con la razón", "te tienes que decidir."], "scripture": "Romanos 14:8", "difficulty": "Media", "options_4": ["Canción 52 — La dedicación cristiana", "Canción 33 — Echa sobre Dios tu carga", "Canción 50 — Mi oración de dedicación", "Canción 40 — ¿A quién servimos?"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016840"}, {"id": 35, "card_number": "035", "song_number": 44, "title": "Una súplica ferviente", "excerpt": ["Estoy desanimado", "y cansado de sufrir.", "Mis lágrimas derramo", "de rodillas ante ti."], "scripture": "Salmo 4:1", "difficulty": "Media", "options_4": ["Canción 30 — Mi Amigo, mi Padre, mi Dios", "Canción 8 — Jehová es mi Refugio", "Canción 44 — Una súplica ferviente", "Canción 38 — Jehová te cuidará"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016844"}, {"id": 36, "card_number": "036", "song_number": 45, "title": "“La meditación de mi corazón”", "excerpt": ["A veces, al amanecer,", "tras largas horas sin dormir,", "la paz consigo mantener", "al meditar con fe en ti."], "scripture": "Salmo 19:14", "difficulty": "Avanzada", "options_4": ["Canción 3 — Tú me das fuerza, confianza y valor", "Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 38 — Jehová te cuidará", "Canción 45 — “La meditación de mi corazón”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016845"}, {"id": 37, "card_number": "037", "song_number": 46, "title": "Gracias, Jehová", "excerpt": ["Te damos las gracias, glorioso Jehová,", "por darnos la vida y la verdad.", "Te damos las gracias por la oración", "y por escucharnos con atención."], "scripture": "1 Tesalonicenses 5:18", "difficulty": "Fácil", "options_4": ["Canción 5 — Las maravillosas obras de Dios", "Canción 11 — La creación alaba a Jehová", "Canción 46 — Gracias, Jehová", "Canción 141 — El maravilloso regalo de la vida"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016846"}, {"id": 38, "card_number": "038", "song_number": 47, "title": "Oremos a Dios todos los días", "excerpt": ["Todos los días le oro a Dios,", "de par en par abro mi corazón.", "Todos los días converso con él;", "sé que me oye con gran interés."], "scripture": "1 Tesalonicenses 5:17", "difficulty": "Fácil", "options_4": ["Canción 8 — Jehová es mi Refugio", "Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 30 — Mi Amigo, mi Padre, mi Dios", "Canción 47 — Oremos a Dios todos los días"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016847"}, {"id": 39, "card_number": "039", "song_number": 50, "title": "Mi oración de dedicación", "excerpt": ["Ten mi corazón, Jehová,", "haz que ame tu verdad.", "Ten mis labios, ten mi voz,", "que te canten con fervor."], "scripture": "Mateo 22:37", "difficulty": "Fácil", "options_4": ["Canción 50 — Mi oración de dedicación", "Canción 52 — La dedicación cristiana", "Canción 40 — ¿A quién servimos?", "Canción 45 — “La meditación de mi corazón”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016850"}, {"id": 40, "card_number": "040", "song_number": 52, "title": "La dedicación cristiana", "excerpt": ["El día de su bautismo,", "Jesús así oró:", "“Aquí me tienes, yo haré", "tu voluntad, oh, Dios”."], "scripture": "Hebreos 10:7, 9", "difficulty": "Media", "options_4": ["Canción 50 — Mi oración de dedicación", "Canción 52 — La dedicación cristiana", "Canción 40 — ¿A quién servimos?", "Canción 51 — Estamos dedicados a Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016852"}, {"id": 41, "card_number": "041", "song_number": 53, "title": "Hoy voy a salir a predicar", "excerpt": ["Pero puedo ver", "esa nube tan gris...", "Preferiría quedarme hoy", "y dormir."], "scripture": "Jeremías 1:17", "difficulty": "Fácil", "options_4": ["Canción 53 — Hoy voy a salir a predicar", "Canción 61 — ¡Avancen, Testigos!", "Canción 58 — Voy a buscar a los amigos de la paz", "Canción 75 — “¡Aquí estoy, envíame!”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016853"}, {"id": 42, "card_number": "042", "song_number": 54, "title": "“Este es el camino”", "excerpt": ["¡Es la verdad! ¡Estás en la verdad!", "Camina firme, sin mirar atrás.", "Contigo marcha tu Dios, Jehová.", "No busques más, ¡estás en la verdad!"], "scripture": "Isaías 30:20, 21", "difficulty": "Fácil", "options_4": ["Canción 54 — “Este es el camino”", "Canción 39 — Un buen nombre ante Dios", "Canción 56 — Vive la verdad", "Canción 31 — Camina siempre con Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016854"}, {"id": 43, "card_number": "043", "song_number": 55, "title": "¡No los temas!", "excerpt": ["No los temas, pueblo mío,", "nunca te podrán vencer,", "pues la niña de mis ojos", "eres tú, mi siervo fiel."], "scripture": "Mateo 10:28", "difficulty": "Media", "options_4": ["Canción 73 — Danos fuerzas y valor", "Canción 32 — ¡Ponte de parte de Dios!", "Canción 55 — ¡No los temas!", "Canción 149 — La canción de la victoria"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016855"}, {"id": 44, "card_number": "044", "song_number": 56, "title": "Vive la verdad", "excerpt": ["Si quieres hallar tu lugar en la vida,", "escucha lo que Dios te dice,", "cultiva por él un amor sin medida", "y sigue su guía con fe."], "scripture": "Proverbios 3:1, 2", "difficulty": "Avanzada", "options_4": ["Canción 36 — Cuidemos nuestro corazón", "Canción 34 — Caminaré en integridad", "Canción 56 — Vive la verdad", "Canción 28 — Cómo hacernos amigos de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016856"}, {"id": 45, "card_number": "045", "song_number": 57, "title": "Predicamos a toda clase de personas", "excerpt": ["Jehová no mira raza, ni color,", "ni posición, ni nacionalidad.", "Lo que valora es el interior,", "la humildad y la sinceridad."], "scripture": "1 Timoteo 2:4", "difficulty": "Fácil", "options_4": ["Canción 83 — “De casa en casa”", "Canción 81 — La vida del precursor", "Canción 84 — Servimos donde se nos necesite", "Canción 57 — Predicamos a toda clase de personas"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016857"}, {"id": 46, "card_number": "046", "song_number": 58, "title": "Voy a buscar a los amigos de la paz", "excerpt": ["Cristo buscó amigos de la paz", "y no dejó de enseñar", "la fiel Palabra de Jehová."], "scripture": "Lucas 10:6", "difficulty": "Media", "options_4": ["Canción 29 — Hagamos honor a nuestro nombre", "Canción 53 — Hoy voy a salir a predicar", "Canción 64 — Participemos con gozo en la cosecha", "Canción 58 — Voy a buscar a los amigos de la paz"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016858"}, {"id": 47, "card_number": "047", "song_number": 60, "title": "Hay vidas en juego", "excerpt": ["Proclamamos que viene", "el día de Jehová.", "Ya termina su año", "de buena voluntad."], "scripture": "Ezequiel 3:17-19", "difficulty": "Fácil", "options_4": ["Canción 58 — Voy a buscar a los amigos de la paz", "Canción 83 — “De casa en casa”", "Canción 60 — Hay vidas en juego", "Canción 53 — Hoy voy a salir a predicar"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016860"}, {"id": 48, "card_number": "048", "song_number": 61, "title": "¡Avancen, Testigos!", "excerpt": ["¡Avancen sin descansar, siervos de Jehová!", "Anuncien que viene un paraíso ya.", "En él gozaremos de gran felicidad,", "y las lágrimas no brotarán más."], "scripture": "Lucas 16:16", "difficulty": "Fácil", "options_4": ["Canción 63 — ¡Soy testigo de Jehová!", "Canción 61 — ¡Avancen, Testigos!", "Canción 84 — Servimos donde se nos necesite", "Canción 60 — Hay vidas en juego"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016861"}, {"id": 49, "card_number": "049", "song_number": 62, "title": "La nueva canción", "excerpt": ["¡Sí, sí, sí!", "¡Alegre cantaré!", "¡Sí, sí, sí!", "¡Jehová es nuestro Rey!"], "scripture": "Salmo 98", "difficulty": "Fácil", "options_4": ["Canción 108 — El amor leal de Jehová", "Canción 62 — La nueva canción", "Canción 10 — ¡Alabemos a nuestro Dios, Jehová!", "Canción 4 — “Jehová es mi Pastor”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016862"}, {"id": 50, "card_number": "050", "song_number": 63, "title": "¡Soy testigo de Jehová!", "excerpt": ["¿Qué dios puede predecir", "el futuro porvenir?", "¿Quién sus testigos presentará", "y su poder demostrará?"], "scripture": "Isaías 43:10-12", "difficulty": "Avanzada", "options_4": ["Canción 84 — Servimos donde se nos necesite", "Canción 61 — ¡Avancen, Testigos!", "Canción 83 — “De casa en casa”", "Canción 63 — ¡Soy testigo de Jehová!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016863"}, {"id": 51, "card_number": "051", "song_number": 64, "title": "Participemos con gozo en la cosecha", "excerpt": ["Vivimos en plena cosecha,", "es un privilegio sin par.", "Los campos están ya muy blancos,", "¡es tiempo de recolectar!"], "scripture": "Mateo 13:1-23", "difficulty": "Media", "options_4": ["Canción 84 — Servimos donde se nos necesite", "Canción 75 — “¡Aquí estoy, envíame!”", "Canción 60 — Hay vidas en juego", "Canción 64 — Participemos con gozo en la cosecha"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016864"}, {"id": 52, "card_number": "052", "song_number": 68, "title": "Sembremos semillas del Reino", "excerpt": ["Plantemos semillas de la verdad,", "reguemos con fidelidad;", "si logran caer en un buen corazón,", "de seguro su fruto darán."], "scripture": "Mateo 13:4-8", "difficulty": "Media", "options_4": ["Canción 68 — Sembremos semillas del Reino", "Canción 75 — “¡Aquí estoy, envíame!”", "Canción 61 — ¡Avancen, Testigos!", "Canción 60 — Hay vidas en juego"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016868"}, {"id": 53, "card_number": "053", "song_number": 71, "title": "¡Somos los guerreros de Jehová!", "excerpt": ["Somos guerreros fieles", "del gran Dios, Jehová.", "Su Hijo nos dirige", "en total unidad."], "scripture": "Efesios 6:11-14", "difficulty": "Fácil", "options_4": ["Canción 71 — ¡Somos los guerreros de Jehová!", "Canción 119 — Necesitamos una fe fuerte", "Canción 148 — Jehová es mi Roca de salvación", "Canción 73 — Danos fuerzas y valor"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016871"}, {"id": 54, "card_number": "054", "song_number": 73, "title": "Danos fuerzas y valor", "excerpt": ["Mientras vamos predicando", "tu mensaje, oh, Jehová,", "hay malvados enemigos", "que nos quieren silenciar."], "scripture": "Hechos 4:29", "difficulty": "Fácil", "options_4": ["Canción 55 — ¡No los temas!", "Canción 126 — Siempre fuertes, fieles y firmes", "Canción 149 — La canción de la victoria", "Canción 73 — Danos fuerzas y valor"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016873"}, {"id": 55, "card_number": "055", "song_number": 74, "title": "Ven a cantar la gran canción del Reino", "excerpt": ["Ven a cantar la dulce melodía,", "es un placer, un bálsamo de paz.", "Millones cantan a los cuatro vientos", "a plena voz, siguiendo el compás:"], "scripture": "Salmo 98:1", "difficulty": "Avanzada", "options_4": ["Canción 74 — Ven a cantar la gran canción del Reino", "Canción 14 — Honremos al nuevo Rey de la Tierra", "Canción 24 — Subamos a la montaña de Jehová", "Canción 15 — Alabemos al Primogénito de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016874"}, {"id": 56, "card_number": "056", "song_number": 75, "title": "“¡Aquí estoy, envíame!”", "excerpt": ["Los hombres tratan de manchar", "el santo nombre de Jehová.", "Se niegan a creer en él,", "o dicen: “Es un Dios muy cruel”."], "scripture": "Isaías 6:8", "difficulty": "Fácil", "options_4": ["Canción 61 — ¡Avancen, Testigos!", "Canción 57 — Predicamos a toda clase de personas", "Canción 75 — “¡Aquí estoy, envíame!”", "Canción 79 — Que sigan firmes en la fe"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016875"}, {"id": 57, "card_number": "057", "song_number": 79, "title": "Que sigan firmes en la fe", "excerpt": ["¡Qué placer hacer discípulos", "con ayuda de Jehová!", "Qué bonito verlos progresar", "y lograr su amistad."], "scripture": "Mateo 28:19, 20", "difficulty": "Media", "options_4": ["Canción 81 — La vida del precursor", "Canción 79 — Que sigan firmes en la fe", "Canción 64 — Participemos con gozo en la cosecha", "Canción 84 — Servimos donde se nos necesite"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016879"}, {"id": 58, "card_number": "058", "song_number": 81, "title": "La vida del precursor", "excerpt": ["Es la vida que yo", "elegí para mí:", "¡serviré a Jehová con fervor!"], "scripture": "Eclesiastés 11:6", "difficulty": "Fácil", "options_4": ["Canción 61 — ¡Avancen, Testigos!", "Canción 81 — La vida del precursor", "Canción 53 — Hoy voy a salir a predicar", "Canción 58 — Voy a buscar a los amigos de la paz"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016881"}, {"id": 59, "card_number": "059", "song_number": 83, "title": "“De casa en casa”", "excerpt": ["A cada casa vamos hoy", "llevando la verdad,", "diciendo que Jesús es Rey", "del Reino celestial."], "scripture": "Hechos 20:20", "difficulty": "Fácil", "options_4": ["Canción 79 — Que sigan firmes en la fe", "Canción 83 — “De casa en casa”", "Canción 58 — Voy a buscar a los amigos de la paz", "Canción 75 — “¡Aquí estoy, envíame!”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016883"}, {"id": 60, "card_number": "060", "song_number": 84, "title": "Servimos donde se nos necesite", "excerpt": ["Hay que construir con ilusión", "lugares de adoración.", "También podemos estudiar", "idiomas para predicar."], "scripture": "Mateo 9:37, 38", "difficulty": "Fácil", "options_4": ["Canción 84 — Servimos donde se nos necesite", "Canción 64 — Participemos con gozo en la cosecha", "Canción 58 — Voy a buscar a los amigos de la paz", "Canción 63 — ¡Soy testigo de Jehová!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016884"}, {"id": 61, "card_number": "061", "song_number": 86, "title": "Necesitamos que Jehová nos enseñe", "excerpt": ["Nuestras reuniones jamás abandonemos,", "en el Salón aprendemos de Dios", "y todos juntos nos animamos", "a predicar y mostrarnos amor."], "scripture": "Isaías 50:4; 54:13", "difficulty": "Media", "options_4": ["Canción 91 — Una obra de amor", "Canción 103 — Nuestros pastores son un regalo de Dios", "Canción 86 — Necesitamos que Jehová nos enseñe", "Canción 82 — Hagamos que brille nuestra luz"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016886"}, {"id": 62, "card_number": "062", "song_number": 88, "title": "Hazme conocer tus caminos", "excerpt": ["Con gusto nos has invitado, Jehová,", "a un delicioso banquete.", "Tu ley es la luz que nos ilumina,", "es un verdadero deleite."], "scripture": "Salmo 25:4", "difficulty": "Media", "options_4": ["Canción 88 — Hazme conocer tus caminos", "Canción 6 — Los cielos proclaman la gloria de Dios", "Canción 94 — Agradecidos por la Palabra de Dios", "Canción 97 — Nuestra vida depende de la Palabra de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016888"}, {"id": 63, "card_number": "063", "song_number": 89, "title": "Jehová bendice al que escucha y obedece", "excerpt": ["El fiel es como la casa estable", "que sobre la roca se construyó:", "soportará vientos y tempestades;", "su vida siempre tendrá bendición."], "scripture": "Lucas 11:28", "difficulty": "Media", "options_4": ["Canción 97 — Nuestra vida depende de la Palabra de Dios", "Canción 6 — Los cielos proclaman la gloria de Dios", "Canción 89 — Jehová bendice al que escucha y obedece", "Canción 88 — Hazme conocer tus caminos"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016889"}, {"id": 64, "card_number": "064", "song_number": 90, "title": "Animémonos unos a otros", "excerpt": ["Es la palabra oportuna", "un bálsamo consolador", "que los amigos verdaderos", "aplican a tu corazón."], "scripture": "Hebreos 10:24, 25", "difficulty": "Avanzada", "options_4": ["Canción 130 — Aprendamos a perdonar", "Canción 100 — Seamos hospitalarios", "Canción 90 — Animémonos unos a otros", "Canción 136 — Que Jehová te bendiga"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016890"}, {"id": 65, "card_number": "065", "song_number": 91, "title": "Una obra de amor", "excerpt": ["Nos diste tu bendición", "durante esta construcción,", "y hoy tenemos ya un lugar", "de adoración."], "scripture": "Salmo 127:1", "difficulty": "Media", "options_4": ["Canción 86 — Necesitamos que Jehová nos enseñe", "Canción 92 — Un lugar que lleva tu nombre", "Canción 91 — Una obra de amor", "Canción 103 — Nuestros pastores son un regalo de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016891"}, {"id": 66, "card_number": "066", "song_number": 94, "title": "Agradecidos por la Palabra de Dios", "excerpt": ["Tu Santa Palabra ejerce poder,", "alcanza lo más hondo de nuestro ser.", "Tus leyes son perfectas,", "nos brindan protección."], "scripture": "Filipenses 2:16", "difficulty": "Avanzada", "options_4": ["Canción 6 — Los cielos proclaman la gloria de Dios", "Canción 88 — Hazme conocer tus caminos", "Canción 94 — Agradecidos por la Palabra de Dios", "Canción 95 — La luz brilla más cada día"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016894"}, {"id": 67, "card_number": "067", "song_number": 95, "title": "La luz brilla más cada día", "excerpt": ["En tiempos modernos, Jesús designó", "un siervo leal y prudente,", "formado por fieles ungidos de Dios,", "a fin de que nos alimente."], "scripture": "Proverbios 4:18", "difficulty": "Avanzada", "options_4": ["Canción 88 — Hazme conocer tus caminos", "Canción 6 — Los cielos proclaman la gloria de Dios", "Canción 89 — Jehová bendice al que escucha y obedece", "Canción 95 — La luz brilla más cada día"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016895"}, {"id": 68, "card_number": "068", "song_number": 96, "title": "El libro de Dios es un tesoro", "excerpt": ["La Biblia es un libro muy sagrado,", "es un tesoro que nos dio Jehová.", "Sus enseñanzas son maravillosas,", "dan curación a la humanidad."], "scripture": "Proverbios 2:1", "difficulty": "Fácil", "options_4": ["Canción 94 — Agradecidos por la Palabra de Dios", "Canción 96 — El libro de Dios es un tesoro", "Canción 89 — Jehová bendice al que escucha y obedece", "Canción 88 — Hazme conocer tus caminos"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016896"}, {"id": 69, "card_number": "069", "song_number": 97, "title": "Nuestra vida depende de la Palabra de Dios", "excerpt": ["“No te debes alimentar", "solamente de pan,", "pues tu vida depende de", "lo que dice Jehová”."], "scripture": "Mateo 4:4", "difficulty": "Media", "options_4": ["Canción 97 — Nuestra vida depende de la Palabra de Dios", "Canción 88 — Hazme conocer tus caminos", "Canción 95 — La luz brilla más cada día", "Canción 96 — El libro de Dios es un tesoro"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016897"}, {"id": 70, "card_number": "070", "song_number": 99, "title": "Miles de fieles hermanos", "excerpt": ["Vienen de todo pueblo,", "idioma y nación,", "para dar gracias al Creador", "por darles salvación."], "scripture": "Apocalipsis 7:9, 10", "difficulty": "Fácil", "options_4": ["Canción 136 — Que Jehová te bendiga", "Canción 106 — Cultivemos amor verdadero", "Canción 90 — Animémonos unos a otros", "Canción 99 — Miles de fieles hermanos"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016899"}, {"id": 71, "card_number": "071", "song_number": 100, "title": "Seamos hospitalarios", "excerpt": ["A todos haz el bien,", "sin importar a quién,", "sin ocultar algún interés."], "scripture": "Hechos 17:7", "difficulty": "Avanzada", "options_4": ["Canción 105 — “Dios es amor”", "Canción 101 — Sirvamos a Dios en unidad", "Canción 106 — Cultivemos amor verdadero", "Canción 100 — Seamos hospitalarios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016900"}, {"id": 72, "card_number": "072", "song_number": 101, "title": "Sirvamos a Dios en unidad", "excerpt": ["En el mundo de Satanás", "hay rencor y rivalidad.", "Mas en el redil de Jehová", "hay paz y unidad."], "scripture": "Efesios 4:3", "difficulty": "Media", "options_4": ["Canción 101 — Sirvamos a Dios en unidad", "Canción 136 — Que Jehová te bendiga", "Canción 106 — Cultivemos amor verdadero", "Canción 99 — Miles de fieles hermanos"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016901"}, {"id": 73, "card_number": "073", "song_number": 103, "title": "Nuestros pastores son un regalo de Dios", "excerpt": ["Son hombres fieles, de gran valor,", "que cuidan bien del redil.", "Ellos merecen mayor honor,", "pues se desviven por mí."], "scripture": "Efesios 4:8", "difficulty": "Media", "options_4": ["Canción 91 — Una obra de amor", "Canción 86 — Necesitamos que Jehová nos enseñe", "Canción 103 — Nuestros pastores son un regalo de Dios", "Canción 95 — La luz brilla más cada día"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016903"}, {"id": 74, "card_number": "074", "song_number": 105, "title": "“Dios es amor”", "excerpt": ["Si donara cuanto tengo", "o la vida diera yo,", "para nada serviría", "si no fuera por amor."], "scripture": "1 Juan 4:7, 8", "difficulty": "Media", "options_4": ["Canción 99 — Miles de fieles hermanos", "Canción 105 — “Dios es amor”", "Canción 106 — Cultivemos amor verdadero", "Canción 136 — Que Jehová te bendiga"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016905"}, {"id": 75, "card_number": "075", "song_number": 106, "title": "Cultivemos amor verdadero", "excerpt": ["Conocimiento podré tener,", "mi fe montañas podrá mover,", "aun si por otros mi vida doy,", "sé bien que, sin amor, nada soy."], "scripture": "1 Corintios 13:1-8", "difficulty": "Avanzada", "options_4": ["Canción 136 — Que Jehová te bendiga", "Canción 100 — Seamos hospitalarios", "Canción 101 — Sirvamos a Dios en unidad", "Canción 106 — Cultivemos amor verdadero"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016906"}, {"id": 76, "card_number": "076", "song_number": 108, "title": "El amor leal de Jehová", "excerpt": ["¡Vengan, los que tienen sed,", "tomen agua de Jehová!", "Beban y podrán tener", "su gran amor leal."], "scripture": "Isaías 55:1-3", "difficulty": "Avanzada", "options_4": ["Canción 4 — “Jehová es mi Pastor”", "Canción 108 — El amor leal de Jehová", "Canción 2 — Tu nombre es Jehová", "Canción 1 — Las cualidades principales de Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016908"}, {"id": 77, "card_number": "077", "song_number": 110, "title": "El gozo de Jehová", "excerpt": ["¡El gozo de Dios es nuestra fuerza!", "Con firme voz hay que cantar.", "Felices por las promesas de Jehová,", "lo queremos siempre alabar."], "scripture": "Nehemías 8:10", "difficulty": "Fácil", "options_4": ["Canción 32 — ¡Ponte de parte de Dios!", "Canción 110 — El gozo de Jehová", "Canción 119 — Necesitamos una fe fuerte", "Canción 126 — Siempre fuertes, fieles y firmes"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016910"}, {"id": 78, "card_number": "078", "song_number": 115, "title": "Gratitud por la paciencia de Dios", "excerpt": ["Mil años son, a tu parecer,", "un solo día, un ayer.", "Pronto, tu juicio llegará;", "la hora no retrasarás."], "scripture": "2 Pedro 3:15", "difficulty": "Avanzada", "options_4": ["Canción 10 — ¡Alabemos a nuestro Dios, Jehová!", "Canción 4 — “Jehová es mi Pastor”", "Canción 115 — Gratitud por la paciencia de Dios", "Canción 62 — La nueva canción"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016915"}, {"id": 79, "card_number": "079", "song_number": 118, "title": "“Danos más fe”", "excerpt": ["Tenemos que luchar con un pecado", "que nos enreda con facilidad:", "a veces, nuestra fe se debilita.", "Por eso, le rogamos a Jehová:"], "scripture": "Lucas 17:5", "difficulty": "Fácil", "options_4": ["Canción 7 — Jehová es mi fuerza y mi salvación", "Canción 33 — Echa sobre Dios tu carga", "Canción 45 — “La meditación de mi corazón”", "Canción 118 — “Danos más fe”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016918"}, {"id": 80, "card_number": "080", "song_number": 119, "title": "Necesitamos una fe fuerte", "excerpt": ["Un ancla segura es nuestra fe", "en medio de la tempestad.", "Ningún enemigo nos vencerá;", "¡la salvación llegará!"], "scripture": "Hebreos 10:38, 39", "difficulty": "Avanzada", "options_4": ["Canción 32 — ¡Ponte de parte de Dios!", "Canción 73 — Danos fuerzas y valor", "Canción 71 — ¡Somos los guerreros de Jehová!", "Canción 119 — Necesitamos una fe fuerte"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016919"}, {"id": 81, "card_number": "081", "song_number": 120, "title": "Seamos apacibles y humildes como Cristo", "excerpt": ["“A mí vengan todos —nos dijo Jesús—,", "y los libraré de cualquier inquietud.", "Yo llevo sus cargas, aprendan de mí.", "Quien tome mi yugo será muy feliz”."], "scripture": "Mateo 11:28-30", "difficulty": "Avanzada", "options_4": ["Canción 20 — Enviaste a Jesús, tu Hijo amado", "Canción 18 — Gracias por el rescate", "Canción 120 — Seamos apacibles y humildes como Cristo", "Canción 17 — “Quiero”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016920"}, {"id": 82, "card_number": "082", "song_number": 126, "title": "Siempre fuertes, fieles y firmes", "excerpt": ["Lucharemos con denuedo,", "decididos a ganar.", "Listos para defender la fe,", "mantendremos nuestra posición."], "scripture": "1 Corintios 16:13", "difficulty": "Avanzada", "options_4": ["Canción 55 — ¡No los temas!", "Canción 110 — El gozo de Jehová", "Canción 149 — La canción de la victoria", "Canción 126 — Siempre fuertes, fieles y firmes"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016926"}, {"id": 83, "card_number": "083", "song_number": 129, "title": "Servimos con aguante", "excerpt": ["Hay que aguantar;", "cualquier dolor es temporal.", "No hay que dudar,", "ya casi vemos el final."], "scripture": "Mateo 24:13", "difficulty": "Fácil", "options_4": ["Canción 129 — Servimos con aguante", "Canción 149 — La canción de la victoria", "Canción 148 — Jehová es mi Roca de salvación", "Canción 119 — Necesitamos una fe fuerte"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016929"}, {"id": 84, "card_number": "084", "song_number": 130, "title": "Aprendamos a perdonar", "excerpt": ["Soportemos los defectos,", "olvidemos el rencor.", "Perdonemos las ofensas", "con paciencia y amor."], "scripture": "Salmo 86:5", "difficulty": "Media", "options_4": ["Canción 100 — Seamos hospitalarios", "Canción 130 — Aprendamos a perdonar", "Canción 101 — Sirvamos a Dios en unidad", "Canción 106 — Cultivemos amor verdadero"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016930"}, {"id": 85, "card_number": "085", "song_number": 131, "title": "“Lo que Dios ha unido”", "excerpt": ["La Biblia los guiará", "en toda decisión.", "La cuerda triple forman", "unidos a su Dios."], "scripture": "Mateo 19:5, 6", "difficulty": "Media", "options_4": ["Canción 135 — Jehová te pide: “Sé sabio, hijo mío”", "Canción 131 — “Lo que Dios ha unido”", "Canción 134 — Los hijos son un regalo de Dios", "Canción 132 — Ahora ya somos uno"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016931"}, {"id": 86, "card_number": "086", "song_number": 132, "title": "Ahora ya somos uno", "excerpt": ["Hoy eres ya parte de mí;", "hoy yo también soy parte de ti.", "Formamos una familia,", "¡me siento tan feliz!"], "scripture": "Génesis 2:23, 24", "difficulty": "Fácil", "options_4": ["Canción 132 — Ahora ya somos uno", "Canción 134 — Los hijos son un regalo de Dios", "Canción 137 — Fieles, valiosas, amadas", "Canción 138 — Los cabellos blancos, una hermosa corona"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016932"}, {"id": 87, "card_number": "087", "song_number": 134, "title": "Los hijos son un regalo de Dios", "excerpt": ["Si Jehová te dio un hijo,", "recibiste una gran bendición,", "un valiosísimo tesoro", "y una seria comisión."], "scripture": "Salmo 127:3-5", "difficulty": "Fácil", "options_4": ["Canción 132 — Ahora ya somos uno", "Canción 134 — Los hijos son un regalo de Dios", "Canción 138 — Los cabellos blancos, una hermosa corona", "Canción 131 — “Lo que Dios ha unido”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016934"}, {"id": 88, "card_number": "088", "song_number": 135, "title": "Jehová te pide: “Sé sabio, hijo mío”", "excerpt": ["Agarra mi mano,", "que yo te llevaré.", "Y, si te tropiezas,", "yo te levantaré."], "scripture": "Proverbios 27:11", "difficulty": "Media", "options_4": ["Canción 135 — Jehová te pide: “Sé sabio, hijo mío”", "Canción 137 — Fieles, valiosas, amadas", "Canción 132 — Ahora ya somos uno", "Canción 134 — Los hijos son un regalo de Dios"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016935"}, {"id": 89, "card_number": "089", "song_number": 136, "title": "Que Jehová te bendiga", "excerpt": ["Si dejas hermanos o casas por él,", "tu Dios te da cien veces más:", "serás parte de una fiel hermandad,", "y vida eterna tendrás."], "scripture": "Rut 2:12", "difficulty": "Media", "options_4": ["Canción 100 — Seamos hospitalarios", "Canción 99 — Miles de fieles hermanos", "Canción 105 — “Dios es amor”", "Canción 136 — Que Jehová te bendiga"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016936"}, {"id": 90, "card_number": "090", "song_number": 137, "title": "Fieles, valiosas, amadas", "excerpt": ["Sara, Rebeca, Rut, Ester, María...", "¡cuántas mujeres de gran amor leal!", "Ser fieles a Jehová fue lo principal.", "Su mayor adorno fue su corazón."], "scripture": "Romanos 16:2", "difficulty": "Fácil", "options_4": ["Canción 131 — “Lo que Dios ha unido”", "Canción 137 — Fieles, valiosas, amadas", "Canción 134 — Los hijos son un regalo de Dios", "Canción 138 — Los cabellos blancos, una hermosa corona"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016937"}, {"id": 91, "card_number": "091", "song_number": 138, "title": "Los cabellos blancos, una hermosa corona", "excerpt": ["Contemplamos con amor", "al anciano fiel.", "Débiles sus manos son;", "sólida su fe."], "scripture": "Proverbios 16:31", "difficulty": "Avanzada", "options_4": ["Canción 138 — Los cabellos blancos, una hermosa corona", "Canción 134 — Los hijos son un regalo de Dios", "Canción 135 — Jehová te pide: “Sé sabio, hijo mío”", "Canción 131 — “Lo que Dios ha unido”"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016938"}, {"id": 92, "card_number": "092", "song_number": 139, "title": "¿Te ves en el nuevo mundo?", "excerpt": ["¿Te ves allí? ¿Me ves allí?", "La Tierra pronto será un jardín.", "¿Qué sentirás al disfrutar", "de juventud, perfección y paz?"], "scripture": "Apocalipsis 21:1-5", "difficulty": "Fácil", "options_4": ["Canción 142 — Aferrémonos a nuestra esperanza", "Canción 144 — No dejes de mirar allí", "Canción 139 — ¿Te ves en el nuevo mundo?", "Canción 140 — ¡Vida sin fin, al fin!"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016939"}, {"id": 93, "card_number": "093", "song_number": 140, "title": "¡Vida sin fin, al fin!", "excerpt": ["¿Puedes ver el día que", "entres al Paraíso?", "No más luchar ni llorar,", "solo vivir en paz."], "scripture": "Juan 3:16", "difficulty": "Fácil", "options_4": ["Canción 142 — Aferrémonos a nuestra esperanza", "Canción 140 — ¡Vida sin fin, al fin!", "Canción 144 — No dejes de mirar allí", "Canción 145 — Dios prometió un Paraíso"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016940"}, {"id": 94, "card_number": "094", "song_number": 141, "title": "El maravilloso regalo de la vida", "excerpt": ["Un bebé feliz, un jardín en flor,", "el rocío matinal, la luz del Sol...", "Qué bonito es ver y disfrutar", "cada día gracias al amor de Jehová."], "scripture": "Salmo 36:9", "difficulty": "Avanzada", "options_4": ["Canción 5 — Las maravillosas obras de Dios", "Canción 141 — El maravilloso regalo de la vida", "Canción 46 — Gracias, Jehová", "Canción 11 — La creación alaba a Jehová"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016941"}, {"id": 95, "card_number": "095", "song_number": 142, "title": "Aferrémonos a nuestra esperanza", "excerpt": ["En la tormenta no perderé la calma;", "el nuevo mundo ya puedo divisar.", "Mi esperanza sostiene mi alma", "y me protege de naufragar."], "scripture": "Hebreos 6:18, 19", "difficulty": "Avanzada", "options_4": ["Canción 144 — No dejes de mirar allí", "Canción 139 — ¿Te ves en el nuevo mundo?", "Canción 145 — Dios prometió un Paraíso", "Canción 142 — Aferrémonos a nuestra esperanza"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016942"}, {"id": 96, "card_number": "096", "song_number": 144, "title": "No dejes de mirar allí", "excerpt": ["Lobos y corderos jugarán,", "los leones pasto comerán,", "un niñito los conducirá,", "con alegría cantará."], "scripture": "2 Corintios 4:18", "difficulty": "Fácil", "options_4": ["Canción 139 — ¿Te ves en el nuevo mundo?", "Canción 140 — ¡Vida sin fin, al fin!", "Canción 144 — No dejes de mirar allí", "Canción 151 — Jehová los llamará"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016944"}, {"id": 97, "card_number": "097", "song_number": 145, "title": "Dios prometió un Paraíso", "excerpt": ["Jesús habló al delincuente", "que suplicó su compasión.", "“Conmigo en el Paraíso", "tú estarás”, le prometió."], "scripture": "Lucas 23:43", "difficulty": "Media", "options_4": ["Canción 139 — ¿Te ves en el nuevo mundo?", "Canción 144 — No dejes de mirar allí", "Canción 151 — Jehová los llamará", "Canción 145 — Dios prometió un Paraíso"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016945"}, {"id": 98, "card_number": "098", "song_number": 148, "title": "Jehová es mi Roca de salvación", "excerpt": ["Jehová, tú siempre fuiste mi libertador,", "mi fuente de poder,", "mi firme defensor."], "scripture": "2 Samuel 22:1-8", "difficulty": "Media", "options_4": ["Canción 129 — Servimos con aguante", "Canción 119 — Necesitamos una fe fuerte", "Canción 148 — Jehová es mi Roca de salvación", "Canción 73 — Danos fuerzas y valor"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016948"}, {"id": 99, "card_number": "099", "song_number": 149, "title": "La canción de la victoria", "excerpt": ["¡Canten con gozo! ¡Alaben al Dios invencible!", "Hundió a Faraón y sus tropas en el mar.", "¡Qué gran victoria!"], "scripture": "Éxodo 15:1", "difficulty": "Avanzada", "options_4": ["Canción 71 — ¡Somos los guerreros de Jehová!", "Canción 73 — Danos fuerzas y valor", "Canción 149 — La canción de la victoria", "Canción 129 — Servimos con aguante"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016949"}, {"id": 100, "card_number": "100", "song_number": 151, "title": "Jehová los llamará", "excerpt": ["“Llamaré a los que duermen;", "ellos me responderán.", "Extraño tanto verlos...", "Ese día llegará”."], "scripture": "Job 14:13-15", "difficulty": "Fácil", "options_4": ["Canción 140 — ¡Vida sin fin, al fin!", "Canción 139 — ¿Te ves en el nuevo mundo?", "Canción 144 — No dejes de mirar allí", "Canción 151 — Jehová los llamará"], "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016951"}];
+
+function normText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function levenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+/* Autocalificación inteligente: acepta opción múltiple, número ("17", "Canción 17") o título ("Quiero") */
+function checkSongAnswer(inputRaw, card) {
+  const raw = String(inputRaw || "").trim();
+  if (!raw) return false;
+
+  // 1) Si contiene un número (ningún título de los 151 cánticos contiene dígitos), validar por número de canción
+  const numMatches = raw.match(/\d+/g);
+  if (numMatches && numMatches.length > 0) {
+    const guessedNum = parseInt(numMatches[0], 10);
+    return guessedNum === card.song_number;
+  }
+
+  // 2) Comparación flexible por título oficial ignorando comillas, signos y tildes
+  let guess = normText(raw)
+    .replace(/^(cancion|cantico|numero|num|la|el)\s+/, "")
+    .trim();
+  if (guess.length < 3) return false;
+
+  const target = normText(card.title);
+  if (!target) return false;
+  if (guess === target) return true;
+  if (target.length >= 5 && levenshtein(guess, target) <= 1) return true;
+  if (target.length >= 9 && levenshtein(guess, target) <= 2) return true;
+
+  // Coincidencia de palabras principales para títulos largos
+  const stop = new Set(["de", "la", "el", "los", "las", "un", "una", "en", "por", "para", "con", "que", "a", "y", "es", "mi", "tu", "su", "nos"]);
+  const tWords = target.split(" ").filter(w => w.length > 2 && !stop.has(w));
+  const gWords = guess.split(" ").filter(w => w.length > 2 && !stop.has(w));
+  if (tWords.length >= 3 && gWords.length >= Math.ceil(tWords.length * 0.75)) {
+    const hits = gWords.filter(gw => tWords.some(tw => tw === gw || (tw.length >= 5 && levenshtein(gw, tw) <= 1)));
+    if (hits.length >= Math.ceil(tWords.length * 0.75)) return true;
+  }
+  return false;
+}
+
+/* Efectos de sonido musicales suaves (WebAudio) */
+let audioCtx = null;
+function playTone(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'buzz') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.1);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.start(now); osc.stop(now + 0.37);
+    } else if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      osc.frequency.setValueAtTime(783.99, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+      osc.start(now); osc.stop(now + 0.46);
+    }
+  } catch (e) {}
+}
+
+/* Estado Base */
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let isFlipped = false;
+let multipleChoiceScreen = false;
+let screenPickedOption = null;
+let timerInterval = null;
+let timerEndTimestamp = 0;
+let teams = [
+  { name: "Equipo 1", score: 0 },
+  { name: "Equipo 2", score: 0 }
+];
+
+/* Estado Sala Multijugador */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const AVATARS = ["🎵", "🎶", "🎤", "🎸", "🎹", "🎻", "🎺", "🕊️", "⭐", "❤️", "😊", "🙌"];
+let selectedAvatar = AVATARS[0];
+let mp = {
+  active: false,
+  role: null,
+  code: "",
+  myId: localStorage.getItem("jb_pid") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myName: localStorage.getItem("jb_pname") || "",
+  client: null,
+  roundId: "r_1",
+  players: {},
+  buzzQueue: [],
+  roundCorrectCount: 0
+};
+localStorage.setItem("jb_pid", mp.myId);
+
+function initAvatarPicker() {
+  const grid = document.getElementById("joinAvatarGrid");
+  grid.innerHTML = AVATARS.map((av, idx) => `
+    <button type="button" class="avatar-opt ${idx === 0 ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</button>
+  `).join("");
+  if (mp.myName) {
+    document.getElementById("joinNameInput").value = mp.myName;
+    document.getElementById("hostNameInput").value = mp.myName;
+  }
+}
+function pickAvatar(av, btn) {
+  selectedAvatar = av;
+  document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* Marcador Equipos Local */
+function renderTeams() {
+  const bar = document.getElementById('teamsBar');
+  if (mp.active) {
+    bar.innerHTML = `<div style="font-weight:800; color:#88363c; font-size:0.9rem;">🌐 Modo Sala Musical Activo — Puntajes sincronizados en vivo en cada celular</div>`;
+    document.getElementById('addTeamBtn').style.display = 'none';
+    return;
+  }
+  document.getElementById('addTeamBtn').style.display = 'inline-flex';
+  bar.innerHTML = teams.map((t, idx) => `
+    <div class="team-chip">
+      <input class="team-name" value="${escapeHtml(t.name)}" onchange="teams[${idx}].name=this.value" aria-label="Nombre del equipo">
+      <button class="mini-btn" onclick="changeScore(${idx}, -1)">-</button>
+      <span class="team-score">${t.score}</span>
+      <button class="mini-btn plus" onclick="changeScore(${idx}, 1)">+</button>
+    </div>
+  `).join('');
+}
+function changeScore(idx, delta) {
+  teams[idx].score = Math.max(0, teams[idx].score + delta);
+  renderTeams();
+}
+function addTeam() {
+  if (teams.length >= 5) return;
+  teams.push({ name: "Equipo " + (teams.length + 1), score: 0 });
+  renderTeams();
+}
+
+/* Modo 4 Opciones / Modo Libre en Pantalla */
+function toggleAnswerMode() {
+  if (mp.active && mp.role === 'player') return;
+  multipleChoiceScreen = !multipleChoiceScreen;
+  screenPickedOption = null;
+  updateModeButtons();
+  renderScreenOptions();
+  if (mp.active && mp.role === 'host') broadcastRoomState();
+}
+
+function updateModeButtons() {
+  const topBtn = document.getElementById("modeToggleBtn");
+  const botBtn = document.getElementById("bottomModeBtn");
+  if (multipleChoiceScreen) {
+    topBtn.textContent = "🎯 Modo 4 Opciones";
+    topBtn.classList.add("btn-mode-active");
+    botBtn.textContent = "✍️ Cambiar a Modo Libre";
+    botBtn.classList.add("btn-mode-active");
+  } else {
+    topBtn.textContent = "🎯 Modo Libre";
+    topBtn.classList.remove("btn-mode-active");
+    botBtn.textContent = "🎯 Modo 4 Opciones";
+    botBtn.classList.remove("btn-mode-active");
+  }
+}
+
+function renderScreenOptions() {
+  const grid = document.getElementById("screenOptionsGrid");
+  const c = getCurrentCard();
+  if (!multipleChoiceScreen) {
+    grid.classList.remove("visible");
+    grid.innerHTML = "";
+    return;
+  }
+  grid.classList.add("visible");
+  const correctLabel = `Canción ${c.song_number} — ${c.title}`;
+  grid.innerHTML = (c.options_4 || []).map((opt, i) => {
+    let cls = "opt-choice-btn";
+    if (screenPickedOption !== null) {
+      if (opt === correctLabel) cls += " opt-correct";
+      else if (opt === screenPickedOption) cls += " opt-wrong";
+    }
+    const letters = ["A", "B", "C", "D"];
+    return `<button type="button" class="${cls}" ${screenPickedOption !== null || (mp.active && mp.role === 'player') ? 'disabled' : ''} data-idx="${i}" onclick="pickScreenOption(${i})">${letters[i]}. ${escapeHtml(opt)}</button>`;
+  }).join("");
+}
+
+function pickScreenOption(idx) {
+  if (mp.active && mp.role === 'player') return;
+  const c = getCurrentCard();
+  const opt = (c.options_4 || [])[idx];
+  if (!opt) return;
+  screenPickedOption = opt;
+  if (checkSongAnswer(opt, c)) playTone('correct');
+  renderScreenOptions();
+}
+
+function getCurrentCard() {
+  return deck[currentIndex] || ALL_CARDS[0];
+}
+
+function renderCard(fromSync = false) {
+  const c = getCurrentCard();
+  if (!fromSync) {
+    isFlipped = false;
+    screenPickedOption = null;
+    timerEndTimestamp = 0;
+  }
+  document.getElementById('card3d').classList.toggle('flipped', isFlipped);
+  document.getElementById('flipBtn').textContent = isFlipped ? '🔙 Volver a los Versos' : '🔄 Revelar Canción';
+
+  const hb = document.getElementById('hintBox');
+  if (!fromSync) hb.classList.remove('visible');
+  hb.textContent = `💡 Basado en ${c.scripture}`;
+
+  document.getElementById('frontNum').textContent = '#' + c.card_number;
+  const diffEl = document.getElementById('frontDiff');
+  diffEl.textContent = c.difficulty;
+  diffEl.className = 'diff-badge diff-' + c.difficulty;
+
+  document.getElementById('frontLyrics').innerHTML = c.excerpt.map(ln => escapeHtml(ln)).join('<br>');
+
+  document.getElementById('backCardNum').textContent = 'Carta #' + c.card_number;
+  const backDiffEl = document.getElementById('backDiff');
+  backDiffEl.textContent = c.difficulty;
+  backDiffEl.className = 'diff-badge diff-' + c.difficulty;
+  document.getElementById('backSongNum').textContent = `🎵 Canción ${c.song_number}`;
+  document.getElementById('backTitle').textContent = c.title;
+  document.getElementById('backScripture').textContent = `📖 Basado en ${c.scripture}`;
+  document.getElementById('backExcerpt').innerHTML = c.excerpt.map(ln => escapeHtml(ln)).join('<br>');
+  document.getElementById('backWol').href = c.wol_url;
+
+  document.getElementById('progressText').textContent = `Carta ${currentIndex + 1} de ${deck.length} (#${c.card_number})`;
+
+  renderScreenOptions();
+  renderPlayerMobileOptions();
+
+  if (!fromSync) {
+    resetTimerDisplay();
+    if (mp.active && mp.role === 'host') {
+      startNewMultiplayerRound();
+      broadcastRoomState();
+    }
+  }
+  updateRoundWinnersBanner();
+}
+
+function renderPlayerMobileOptions() {
+  const grid = document.getElementById("playerOptionsGrid");
+  if (!grid) return;
+  const c = getCurrentCard();
+  const me = mp.players[mp.myId];
+  const locked = isFlipped || (me && me.answered);
+  const letters = ["A", "B", "C", "D"];
+  grid.innerHTML = (c.options_4 || []).map((opt, idx) => {
+    const isSel = myLocalAnswerText === opt;
+    return `<button type="button" class="p-opt-btn ${isSel ? 'selected-opt' : ''}" ${locked ? 'disabled' : ''} onclick="submitPlayerOption(${idx})">${letters[idx]}. ${escapeHtml(opt)}</button>`;
+  }).join("");
+}
+
+function updateRoundWinnersBanner() {
+  const box = document.getElementById("roundWinnersBox");
+  if (!mp.active || !isFlipped) {
+    box.classList.remove("visible");
+    return;
+  }
+  const winners = Object.values(mp.players).filter(p => p.correct);
+  if (winners.length > 0) {
+    box.textContent = "🎉 ¡Acertaron esta canción: " + winners.map(w => `${w.avatar} ${w.name} (+${w.ptsRound || 10})`).join(", ") + "!";
+  } else {
+    box.textContent = "🎶 Nadie acertó en su celular en esta ronda. ¡Vamos con el siguiente cántico!";
+  }
+  box.classList.add("visible");
+}
+
+function flipCard() {
+  if (mp.active && mp.role === 'player') return;
+  isFlipped = !isFlipped;
+  document.getElementById('card3d').classList.toggle('flipped', isFlipped);
+  document.getElementById('flipBtn').textContent = isFlipped ? '🔙 Volver a los Versos' : '🔄 Revelar Canción';
+  if (isFlipped && timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerEndTimestamp = 0;
+  }
+  updateRoundWinnersBanner();
+  if (mp.active && mp.role === 'host') {
+    renderMpPlayers();
+    broadcastRoomState();
+  }
+}
+
+function showHint() {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('hintBox').classList.toggle('visible');
+  if (mp.active && mp.role === 'host') broadcastRoomState();
+}
+
+function nextCard() {
+  if (mp.active && mp.role === 'player') return;
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (mp.active && mp.role === 'player') return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function shuffleDeck() {
+  if (mp.active && mp.role === 'player') return;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+document.getElementById('diffFilter').addEventListener('change', (e) => {
+  if (mp.active && mp.role === 'player') return;
+  const val = e.target.value;
+  deck = val === 'ALL' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.difficulty === val);
+  currentIndex = 0;
+  renderCard();
+});
+
+/* Temporizador Sincronizado */
+function resetTimerDisplay() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const secs = parseInt(document.getElementById('timerSelect').value, 10);
+  const disp = document.getElementById('timerDisplay');
+  disp.classList.remove('urgent');
+  disp.textContent = secs > 0 ? secs + 's' : '--';
+}
+document.getElementById('timerSelect').addEventListener('change', resetTimerDisplay);
+
+function startTimer() {
+  if (mp.active && mp.role === 'player') return;
+  const secs = parseInt(document.getElementById('timerSelect').value, 10);
+  if (secs <= 0) return;
+  timerEndTimestamp = Date.now() + secs * 1000;
+  runTimerLoop();
+  if (mp.active && mp.role === 'host') broadcastRoomState();
+}
+
+function runTimerLoop() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const disp = document.getElementById('timerDisplay');
+  if (!timerEndTimestamp || timerEndTimestamp <= Date.now()) {
+    disp.classList.remove('urgent');
+    return;
+  }
+  const tick = () => {
+    const rem = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    disp.textContent = rem > 0 ? rem + 's' : '¡Tiempo!';
+    if (rem <= 5 && rem > 0) disp.classList.add('urgent');
+    else disp.classList.remove('urgent');
+    if (rem <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  };
+  tick();
+  timerInterval = setInterval(tick, 300);
+}
+
+/* =====================================================================
+   SALA MULTIJUGADOR EN TIEMPO REAL (MQTT • Tópicos esp-jb/q6/<CODE>/...)
+   ===================================================================== */
+const CHARS_BROKER0 = "ABCDEFGHJKLMN";
+const CHARS_BROKER1 = "PQRSTUVWXYZ";
+const CHARS_REST = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateRoomCode(brokerIdx) {
+  const firstPool = brokerIdx === 0 ? CHARS_BROKER0 : CHARS_BROKER1;
+  let code = firstPool[Math.floor(Math.random() * firstPool.length)];
+  for (let i = 0; i < 3; i++) {
+    code += CHARS_REST[Math.floor(Math.random() * CHARS_REST.length)];
+  }
+  return code;
+}
+
+function getBrokerForCode(code) {
+  const first = (code || "A")[0].toUpperCase();
+  return CHARS_BROKER1.includes(first) ? BROKERS[1] : BROKERS[0];
+}
+
+function topicState(code) { return `esp-jb/q6/${code}/state`; }
+function topicEvent(code) { return `esp-jb/q6/${code}/event`; }
+
+function openRoomModal() {
+  if (mp.active) {
+    openInviteModal();
+    return;
+  }
+  document.getElementById("roomStatusMsg").style.display = "none";
+  document.getElementById("roomModal").classList.add("open");
+}
+function closeRoomModal() {
+  document.getElementById("roomModal").classList.remove("open");
+}
+function switchRoomTab(tab) {
+  document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+  document.getElementById("tabHostBtn").classList.toggle("active", tab === "host");
+  document.getElementById("joinTabPane").style.display = tab === "join" ? "flex" : "none";
+  document.getElementById("hostTabPane").style.display = tab === "host" ? "flex" : "none";
+  document.getElementById("roomStatusMsg").style.display = "none";
+}
+
+function showRoomError(msg) {
+  const el = document.getElementById("roomStatusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function connectMqttClient(brokerUrl, onReady, onFail) {
+  if (typeof mqtt === "undefined") {
+    onFail("Cargando librería de sala... intenta de nuevo en 2 segundos.");
+    return;
+  }
+  let settled = false;
+  const client = mqtt.connect(brokerUrl, {
+    clientId: "jb6_" + Math.random().toString(36).slice(2, 10),
+    clean: true,
+    connectTimeout: 5000,
+    reconnectPeriod: 2500,
+    timerVariant: "native"
+  });
+  const timer = setTimeout(() => {
+    if (!settled) {
+      settled = true;
+      try { client.end(true); } catch (e) {}
+      onFail("Tiempo de espera agotado.");
+    }
+  }, 5500);
+
+  client.on("connect", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      onReady(client);
+    }
+  });
+  client.on("error", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      try { client.end(true); } catch (e) {}
+      onFail("Error de red.");
+    }
+  });
+}
+
+function createRoomNow() {
+  const hostName = (document.getElementById("hostNameInput").value || "Anfitrión").trim();
+  localStorage.setItem("jb_pname", hostName);
+  const btn = document.getElementById("connectHostBtn");
+  btn.disabled = true;
+  btn.textContent = "Conectando sala en vivo...";
+
+  const tryCreate = (brokerIdx) => {
+    const code = generateRoomCode(brokerIdx);
+    connectMqttClient(BROKERS[brokerIdx], (client) => {
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Sala Nueva Ahora";
+      setupHostSession(client, code, hostName);
+    }, () => {
+      if (brokerIdx === 0) {
+        tryCreate(1);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Crear Sala Nueva Ahora";
+        alert("No fue posible conectar con el servidor de salas. Verifica tu conexión a internet.");
+      }
+    });
+  };
+  tryCreate(0);
+}
+
+function setupHostSession(client, code, hostName) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "host";
+  mp.code = code;
+  mp.myName = hostName;
+  mp.client = client;
+  mp.players = {};
+  mp.buzzQueue = [];
+  startNewMultiplayerRound();
+
+  client.subscribe(topicEvent(code), { qos: 0 });
+  client.on("message", (topic, payload) => {
+    if (topic !== topicEvent(code)) return;
+    try {
+      const ev = JSON.parse(payload.toString());
+      handleHostIncomingEvent(ev);
+    } catch (e) {}
+  });
+
+  applyMultiplayerUI();
+  closeRoomModal();
+  broadcastRoomState();
+  openInviteModal();
+}
+
+function startNewMultiplayerRound() {
+  const c = getCurrentCard();
+  mp.roundId = `r_${c.id}_${Date.now()}`;
+  mp.roundCorrectCount = 0;
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => {
+    p.answered = false;
+    p.correct = false;
+    p.guess = "";
+    p.ptsRound = 0;
+    p.buzzRank = 0;
+  });
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function handleHostIncomingEvent(ev) {
+  if (!ev || !ev.type) return;
+  if (ev.type === "join" && ev.pid) {
+    const existing = mp.players[ev.pid];
+    mp.players[ev.pid] = {
+      pid: ev.pid,
+      name: (ev.name || "Jugador").slice(0, 22),
+      avatar: ev.avatar || "🎵",
+      score: existing ? existing.score : 0,
+      answered: existing ? existing.answered : false,
+      correct: existing ? existing.correct : false,
+      guess: existing ? existing.guess : "",
+      ptsRound: existing ? existing.ptsRound : 0,
+      buzzRank: existing ? existing.buzzRank : 0
+    };
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "leave" && ev.pid) {
+    delete mp.players[ev.pid];
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "answer" && ev.pid && ev.roundId === mp.roundId && !isFlipped) {
+    const p = mp.players[ev.pid];
+    if (!p || p.answered) return;
+    const card = getCurrentCard();
+    const ok = checkSongAnswer(ev.text, card);
+    p.answered = true;
+    p.guess = (ev.text || "").slice(0, 60);
+    p.correct = ok;
+    if (ok) {
+      mp.roundCorrectCount++;
+      const bonus = mp.roundCorrectCount === 1 ? 5 : (mp.roundCorrectCount === 2 ? 3 : (mp.roundCorrectCount === 3 ? 1 : 0));
+      p.ptsRound = 10 + bonus;
+      p.score += p.ptsRound;
+      playTone('correct');
+    }
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "buzz" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid];
+    if (!p) return;
+    if (!mp.buzzQueue.some(b => b.pid === ev.pid)) {
+      mp.buzzQueue.push({ pid: ev.pid, name: p.name, avatar: p.avatar, ts: Date.now() });
+      p.buzzRank = mp.buzzQueue.length;
+      if (mp.buzzQueue.length === 1) playTone('buzz');
+      renderBuzzBanner();
+      renderMpPlayers();
+      broadcastRoomState();
+    }
+  } else if (ev.type === "react" && ev.emoji) {
+    spawnFloatingReaction(ev.emoji, ev.name || "");
+  }
+}
+
+function broadcastRoomState() {
+  if (!mp.active || mp.role !== "host" || !mp.client) return;
+  const c = getCurrentCard();
+  const publicPlayers = {};
+  Object.entries(mp.players).forEach(([pid, p]) => {
+    publicPlayers[pid] = {
+      pid,
+      name: p.name,
+      avatar: p.avatar,
+      score: p.score,
+      answered: p.answered,
+      buzzRank: p.buzzRank,
+      correct: isFlipped ? p.correct : undefined,
+      ptsRound: isFlipped ? p.ptsRound : undefined
+    };
+  });
+  const state = {
+    v: 1,
+    ts: Date.now(),
+    code: mp.code,
+    cardId: c.id,
+    cardPos: currentIndex + 1,
+    deckLen: deck.length,
+    flipped: isFlipped,
+    mcMode: multipleChoiceScreen,
+    hint: document.getElementById("hintBox").classList.contains("visible"),
+    timerEnd: timerEndTimestamp,
+    roundId: mp.roundId,
+    buzzFirst: mp.buzzQueue[0] || null,
+    players: publicPlayers
+  };
+  mp.client.publish(topicState(mp.code), JSON.stringify(state), { qos: 1, retain: true });
+}
+
+function joinRoomNow() {
+  const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+  const name = (document.getElementById("joinNameInput").value || "").trim();
+  if (code.length !== 4) {
+    showRoomError("Escribe el código de 4 letras o números que muestra el anfitrión.");
+    return;
+  }
+  if (!name) {
+    showRoomError("Escribe tu nombre o familia para entrar a la sala.");
+    return;
+  }
+  localStorage.setItem("jb_pname", name);
+  const btn = document.getElementById("connectJoinBtn");
+  btn.disabled = true;
+  btn.textContent = "Entrando a la sala...";
+
+  const brokerUrl = getBrokerForCode(code);
+  connectMqttClient(brokerUrl, (client) => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    setupPlayerSession(client, code, name, selectedAvatar);
+  }, () => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    showRoomError("No se pudo conectar. Verifica tu conexión a internet e inténtalo de nuevo.");
+  });
+}
+
+let lastPlayerRoundId = "";
+let myLocalAnswerText = "";
+
+function setupPlayerSession(client, code, name, avatar) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "player";
+  mp.code = code;
+  mp.myName = name;
+  mp.client = client;
+  mp.players = {};
+  lastPlayerRoundId = "";
+  myLocalAnswerText = "";
+
+  client.subscribe(topicState(code), { qos: 1 });
+  client.subscribe(topicEvent(code), { qos: 0 });
+
+  client.on("message", (topic, payload) => {
+    try {
+      const data = JSON.parse(payload.toString());
+      if (topic === topicState(code)) {
+        handlePlayerIncomingState(data);
+      } else if (topic === topicEvent(code) && data.type === "react") {
+        spawnFloatingReaction(data.emoji, data.name || "");
+      }
+    } catch (e) {}
+  });
+
+  const sendJoin = () => {
+    client.publish(topicEvent(code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: name,
+      avatar: avatar
+    }), { qos: 1 });
+  };
+  sendJoin();
+  client.on("reconnect", sendJoin);
+
+  applyMultiplayerUI();
+  closeRoomModal();
+}
+
+function handlePlayerIncomingState(st) {
+  if (!st || st.closed) {
+    alert("El anfitrión cerró la sala.");
+    leaveRoom(true);
+    return;
+  }
+  if (st.ts && (Date.now() - st.ts > 6 * 3600 * 1000)) return;
+
+  if (st.players && !st.players[mp.myId]) {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: selectedAvatar
+    }), { qos: 1 });
+  }
+
+  mp.players = st.players || {};
+  mp.buzzQueue = st.buzzFirst ? [st.buzzFirst] : [];
+  multipleChoiceScreen = !!st.mcMode;
+
+  const targetIdx = ALL_CARDS.findIndex(c => c.id === st.cardId);
+  if (targetIdx >= 0) {
+    deck = [...ALL_CARDS];
+    currentIndex = targetIdx;
+  }
+  isFlipped = !!st.flipped;
+
+  if (st.roundId !== lastPlayerRoundId) {
+    lastPlayerRoundId = st.roundId;
+    mp.roundId = st.roundId;
+    myLocalAnswerText = "";
+    const inp = document.getElementById("playerAnswerInput");
+    inp.value = "";
+    inp.disabled = false;
+    document.getElementById("playerSendBtn").disabled = false;
+    document.getElementById("playerBuzzBtn").disabled = false;
+    const fb = document.getElementById("playerFeedback");
+    fb.className = "player-feedback";
+    fb.textContent = "";
+  }
+
+  renderCard(true);
+  document.getElementById("hintBox").classList.toggle("visible", !!st.hint);
+  document.getElementById("progressText").textContent = `Carta ${st.cardPos || 1} de ${st.deckLen || 100}`;
+
+  timerEndTimestamp = st.timerEnd || 0;
+  if (timerEndTimestamp > Date.now()) {
+    runTimerLoop();
+  } else {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    document.getElementById("timerDisplay").textContent = "--";
+    document.getElementById("timerDisplay").classList.remove("urgent");
+  }
+
+  const me = mp.players[mp.myId];
+  const fb = document.getElementById("playerFeedback");
+  const inp = document.getElementById("playerAnswerInput");
+  const sendBtn = document.getElementById("playerSendBtn");
+  const card = getCurrentCard();
+
+  if (isFlipped) {
+    inp.disabled = true;
+    sendBtn.disabled = true;
+    if (me && me.correct) {
+      fb.className = "player-feedback right";
+      fb.textContent = `🎉 ¡Excelente! Acertaste (+${me.ptsRound || 10} pts) — Canción ${card.song_number}: ${card.title}`;
+    } else if (me && me.answered) {
+      fb.className = "player-feedback wrong";
+      fb.textContent = `🎵 Era la Canción ${card.song_number} — ${card.title}`;
+    } else {
+      fb.className = "player-feedback sent";
+      fb.textContent = `🎵 Canción revelada: Canción ${card.song_number} — ${card.title}`;
+    }
+  } else if (me && me.answered) {
+    inp.disabled = true;
+    sendBtn.disabled = true;
+    fb.className = "player-feedback sent";
+    fb.textContent = `🔒 Respuesta enviada${myLocalAnswerText ? ' («' + myLocalAnswerText + '»)' : ''}. Esperando a que el anfitrión revele la canción...`;
+  }
+
+  renderPlayerMobileOptions();
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function sendAnswerToHost(text) {
+  if (!mp.active || mp.role !== "player" || isFlipped || !text) return;
+  myLocalAnswerText = text;
+  const inp = document.getElementById("playerAnswerInput");
+  inp.disabled = true;
+  document.getElementById("playerSendBtn").disabled = true;
+  renderPlayerMobileOptions();
+
+  const fb = document.getElementById("playerFeedback");
+  fb.className = "player-feedback sent";
+  fb.textContent = `🔒 Respuesta enviada («${text}»). Esperando revelación...`;
+
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "answer",
+    pid: mp.myId,
+    roundId: mp.roundId,
+    text: text
+  }), { qos: 1 });
+}
+
+function submitPlayerOption(idx) {
+  const c = getCurrentCard();
+  const opt = (c.options_4 || [])[idx];
+  if (opt) sendAnswerToHost(opt);
+}
+
+function submitPlayerAnswer(e) {
+  e.preventDefault();
+  const inp = document.getElementById("playerAnswerInput");
+  const text = inp.value.trim();
+  if (text) sendAnswerToHost(text);
+}
+
+function sendBuzz() {
+  if (!mp.active || mp.role !== "player" || isFlipped) return;
+  document.getElementById("playerBuzzBtn").disabled = true;
+  playTone('buzz');
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "buzz",
+    pid: mp.myId,
+    roundId: mp.roundId
+  }), { qos: 1 });
+}
+
+function sendReaction(emoji) {
+  if (!mp.active || !mp.client) return;
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "react",
+    pid: mp.myId,
+    name: mp.myName,
+    emoji: emoji
+  }), { qos: 0 });
+  if (mp.role === "host") spawnFloatingReaction(emoji, mp.myName);
+}
+
+function spawnFloatingReaction(emoji, name) {
+  const wrap = document.getElementById("floatingReactions");
+  const el = document.createElement("div");
+  el.className = "float-emoji";
+  el.style.right = (Math.floor(Math.random() * 50)) + "px";
+  el.textContent = name ? `${emoji} ${name}` : emoji;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2700);
+}
+
+function clearBuzz() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => p.buzzRank = 0);
+  renderBuzzBanner();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function adjustPlayerScore(pid, delta) {
+  if (!mp.active || mp.role !== "host") return;
+  const p = mp.players[pid];
+  if (!p) return;
+  p.score = Math.max(0, (p.score || 0) + delta);
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function resetMultiplayerScores() {
+  if (!mp.active || mp.role !== "host") return;
+  Object.values(mp.players).forEach(p => { p.score = 0; });
+  renderMpPlayers();
+  broadcastRoomState();
+  renderPodium();
+}
+
+function renderBuzzBanner() {
+  const b = document.getElementById("buzzBanner");
+  const first = mp.buzzQueue[0];
+  if (!first) {
+    b.classList.remove("visible");
+    return;
+  }
+  document.getElementById("buzzText").textContent = `🔔 ¡La sabe / La tararea primero: ${first.avatar} ${first.name}!`;
+  b.classList.add("visible");
+}
+
+function renderMpPlayers() {
+  const strip = document.getElementById("mpPlayersStrip");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  document.getElementById("mpCountLabel").textContent =
+    list.length === 0
+      ? "Esperando jugadores..."
+      : `${list.length} ${list.length === 1 ? 'jugador conectado' : 'jugadores conectados'}`;
+
+  if (list.length === 0) {
+    strip.innerHTML = `<span style="font-size:0.85rem; opacity:0.92;">Comparte el código <strong>${mp.code}</strong> o el QR para que los hermanos entren desde sus celulares.</span>`;
+    return;
+  }
+
+  strip.innerHTML = list.map(p => {
+    let cls = "mp-player-chip";
+    if (isFlipped && p.correct) cls += " correct-reveal";
+    else if (p.buzzRank === 1) cls += " buzzed-first";
+    else if (p.answered) cls += " answered";
+
+    const statusIcon = isFlipped
+      ? (p.correct ? "✅" : "")
+      : (p.buzzRank === 1 ? "🔔" : (p.answered ? "🔒" : ""));
+
+    const hostBtns = mp.role === "host"
+      ? `<button class="mp-host-mini minus" onclick="adjustPlayerScore('${p.pid}', -5)" title="Restar 5 pts">-5</button>
+         <button class="mp-host-mini" onclick="adjustPlayerScore('${p.pid}', 10)" title="Sumar 10 pts">+10</button>`
+      : "";
+
+    return `
+      <div class="${cls}">
+        <span>${p.avatar || '🎵'}</span>
+        <span>${escapeHtml(p.name)}</span>
+        ${statusIcon ? `<span>${statusIcon}</span>` : ''}
+        <span class="mp-p-score">${p.score || 0}</span>
+        ${hostBtns}
+      </div>
+    `;
+  }).join("");
+}
+
+function applyMultiplayerUI() {
+  const topBtn = document.getElementById("roomTopBtn");
+  const banner = document.getElementById("mpBanner");
+  const playerPanel = document.getElementById("playerPanel");
+  const hostActionBar = document.getElementById("hostActionBar");
+
+  if (!mp.active) {
+    topBtn.textContent = "🌐 Sala Online";
+    topBtn.classList.remove("active-room");
+    banner.classList.remove("visible");
+    playerPanel.classList.remove("visible");
+    hostActionBar.style.display = "flex";
+    document.querySelectorAll(".host-only-ctrl").forEach(el => el.style.display = "");
+    renderTeams();
+    return;
+  }
+
+  topBtn.textContent = `🟢 Sala ${mp.code}`;
+  topBtn.classList.add("active-room");
+  banner.classList.add("visible");
+  document.getElementById("mpCodeDisplay").textContent = mp.code;
+  document.getElementById("mpRoleLabel").textContent = mp.role === "host" ? "👑 Anfitrión • Sala:" : "📱 Jugador • Sala:";
+
+  const isPlayer = mp.role === "player";
+  playerPanel.classList.toggle("visible", isPlayer);
+  hostActionBar.style.display = isPlayer ? "none" : "flex";
+  document.querySelectorAll(".host-only-ctrl").forEach(el => {
+    el.style.display = isPlayer ? "none" : "";
+  });
+
+  renderTeams();
+  renderMpPlayers();
+  renderPlayerMobileOptions();
+}
+
+function leaveRoom(silent = false) {
+  if (!mp.active) return;
+  if (!silent && !confirm("¿Deseas salir de la sala multijugador?")) return;
+  try {
+    if (mp.client) {
+      if (mp.role === "host") {
+        mp.client.publish(topicState(mp.code), JSON.stringify({ closed: true, ts: Date.now() }), { qos: 1, retain: true });
+      } else {
+        mp.client.publish(topicEvent(mp.code), JSON.stringify({ type: "leave", pid: mp.myId }), { qos: 0 });
+      }
+      mp.client.end(true);
+    }
+  } catch (e) {}
+  mp.active = false;
+  mp.role = null;
+  mp.code = "";
+  mp.client = null;
+  mp.players = {};
+  mp.buzzQueue = [];
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.history.replaceState({}, document.title, cleanUrl);
+  applyMultiplayerUI();
+  renderCard();
+}
+
+/* Invitación QR + WhatsApp */
+function getShareableRoomUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?sala=${mp.code}`;
+}
+
+function openInviteModal() {
+  if (!mp.active) return;
+  document.getElementById("inviteCodeBig").textContent = mp.code;
+  const url = getShareableRoomUrl();
+  const qrBox = document.getElementById("qrContainer");
+  qrBox.innerHTML = "";
+  if (typeof qrcode !== "undefined") {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    qrBox.innerHTML = qr.createSvgTag(5, 4);
+  }
+  document.getElementById("inviteModal").classList.add("open");
+}
+function closeInviteModal() {
+  document.getElementById("inviteModal").classList.remove("open");
+}
+
+function copyRoomLink() {
+  const url = getShareableRoomUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("copyLinkBtn");
+    btn.textContent = "✅ ¡Enlace copiado!";
+    setTimeout(() => { btn.textContent = "🔗 Copiar enlace directo de la sala"; }, 2200);
+  });
+}
+
+function shareWhatsAppInvite() {
+  const url = getShareableRoomUrl();
+  const text = `🎵 ¡Únete a nuestra sala de *¿Cuál es la canción? — Cánticos*!\n🔑 Código de sala: *${mp.code}*\n👉 Entra directo desde tu celular aquí:\n${url}`;
+  if (navigator.share) {
+    navigator.share({ title: "¿Cuál es la canción? — Cánticos", text: text, url: url }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+}
+
+/* Tabla de Posiciones */
+function openPodiumModal() {
+  renderPodium();
+  document.getElementById("podiumModal").classList.add("open");
+}
+function closePodiumModal() {
+  document.getElementById("podiumModal").classList.remove("open");
+}
+function renderPodium() {
+  const box = document.getElementById("podiumList");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  if (!list.length) {
+    box.innerHTML = `<p style="text-align:center; color:#844a42; font-weight:700;">Aún no hay jugadores conectados en la sala.</p>`;
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  box.innerHTML = list.map((p, idx) => `
+    <div class="podium-row rank-${idx + 1}">
+      <span>${medals[idx] || (idx + 1) + '.'} ${p.avatar || '🎵'} ${escapeHtml(p.name)}</span>
+      <span>${p.score || 0} pts</span>
+    </div>
+  `).join("");
+}
+
+/* Catálogo Buscable de las 100 Canciones */
+function openCatalog() {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('catalogModal').classList.add('open');
+  renderCatalog();
+}
+function closeCatalog() {
+  document.getElementById('catalogModal').classList.remove('open');
+}
+function renderCatalog() {
+  const q = normText(document.getElementById('searchInput').value);
+  const filtered = ALL_CARDS.filter(c => {
+    if (!q) return true;
+    const hay = normText(`cancion ${c.song_number} ${c.card_number} ${c.title} ${c.scripture} ${c.excerpt.join(' ')}`);
+    return hay.includes(q);
+  });
+  document.getElementById('catalogGrid').innerHTML = filtered.map(c => `
+    <div class="cat-item" onclick="jumpToCard(${c.id})">
+      <div class="c-top">
+        <span>Carta #${c.card_number} • ${c.difficulty}</span>
+        <span>🎵 Canción ${c.song_number}</span>
+      </div>
+      <div class="c-title">${escapeHtml(c.title)}</div>
+      <div class="c-lyr">«${escapeHtml(c.excerpt[0])}…»</div>
+      <div class="c-ref">📖 ${escapeHtml(c.scripture)}</div>
+    </div>
+  `).join('');
+}
+function jumpToCard(id) {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('diffFilter').value = 'ALL';
+  deck = [...ALL_CARDS];
+  currentIndex = deck.findIndex(c => c.id === id);
+  if (currentIndex < 0) currentIndex = 0;
+  closeCatalog();
+  renderCard();
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('.modal-backdrop.open')) return;
+  if (e.target.tagName === 'INPUT') return;
+  if (mp.active && mp.role === 'player') return;
+  if (e.key === 'ArrowRight') nextCard();
+  else if (e.key === 'ArrowLeft') prevCard();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  else if (e.key.toLowerCase() === 'p') showHint();
+  else if (e.key.toLowerCase() === 'm') toggleAnswerMode();
+});
+
+/* Soporte automático para ?sala=XXXX, #sala y localStorage.getItem('open_room') */
+function checkUrlRoomParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get("sala") || "").trim().toUpperCase();
+  if (code && code.length === 4) {
+    document.getElementById("joinCodeInput").value = code;
+    switchRoomTab("join");
+    openRoomModal();
+    return;
+  }
+  if (window.location.hash === "#sala" || localStorage.getItem("open_room") === "1") {
+    localStorage.removeItem("open_room");
+    switchRoomTab("host");
+    openRoomModal();
+  }
+}
+
+initAvatarPicker();
+updateModeButtons();
+renderTeams();
+renderCard();
+checkUrlRoomParam();
+</script>
+</body>
+</html>

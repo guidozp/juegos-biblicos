@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Desafío de los 5 Segundos — Edición Bíblica | Juego Interactivo y Multijugador</title>
+<meta name="description" content="Juego bíblico interactivo con 120 retos de 5 segundos (Menciona 3, 4 o 5), cronómetro circular con sonido, modo sala multijugador en tiempo real y PDF imprimible.">
+<meta name="theme-color" content="#0d2247">
+<style>
+  :root {
+    --navy: #0d2247;
+    --navy-mid: #16376e;
+    --sky: #29b6f6;
+    --sky-soft: #e0f4ff;
+    --yellow: #f6c945;
+    --coral: #ef5350;
+    --ink: #0d2247;
+    --muted: #4b6182;
+    --card-bg: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(41, 182, 246, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(239, 83, 80, 0.16) 0%, transparent 40%),
+      radial-gradient(circle at 50% 95%, rgba(246, 201, 69, 0.16) 0%, transparent 45%),
+      linear-gradient(165deg, #091833 0%, #0d2247 52%, #133163 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 36px;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .top-bar {
+    width: 100%;
+    max-width: 1120px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.98);
+    border-radius: 22px;
+    padding: 11px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 12px 32px rgba(4, 12, 28, 0.34);
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-link {
+    text-decoration: none;
+    background: #eaf5ff;
+    color: #0d2247;
+    border: 1.5px solid #b5dcf7;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+  }
+  .home-link:hover { background: #d6ecff; transform: translateY(-1px); }
+  .brand-badge {
+    background: linear-gradient(135deg, #0d2247, #1c4488);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.12rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(13, 34, 71, 0.32);
+    border: 2.5px solid #29b6f6;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .brand-badge::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 6px;
+    right: 6px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #29b6f6 0 33%, #f6c945 33% 66%, #ef5350 66% 100%);
+  }
+  .brand h1 {
+    font-size: clamp(1.04rem, 2.4vw, 1.34rem);
+    line-height: 1.12;
+    color: #0d2247;
+    font-weight: 900;
+  }
+  .brand span {
+    font-size: 0.78rem;
+    color: #4b6182;
+    font-weight: 700;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  select, button, .btn-link {
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border-radius: 11px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-decoration: none;
+  }
+  select {
+    background: #f5f9ff;
+    color: var(--ink);
+    padding: 8px 9px;
+    border: 1.5px solid #c3d9f2;
+  }
+  .btn, .btn-link {
+    padding: 8px 12px;
+    background: #fff;
+    color: #0d2247;
+    border: 1.5px solid #c3d9f2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover, .btn-link:hover { background: #eef6ff; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, #163d7a, #0d2247);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(13, 34, 71, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.12); color: #fff; }
+  .btn-success {
+    background: linear-gradient(135deg, #1ea866, #127d49);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(18, 125, 73, 0.28);
+  }
+  .btn-success:hover { filter: brightness(1.07); color: #fff; }
+  .btn-danger {
+    background: linear-gradient(135deg, #ef5350, #c62828);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(198, 40, 40, 0.28);
+  }
+  .btn-danger:hover { filter: brightness(1.07); color: #fff; }
+  .btn-amber {
+    background: linear-gradient(135deg, #f6c945, #e0a010);
+    color: #0d2247;
+    border: none;
+    box-shadow: 0 4px 12px rgba(224, 160, 16, 0.28);
+  }
+  .btn-amber:hover { filter: brightness(1.06); color: #0d2247; }
+  .btn-room {
+    background: linear-gradient(135deg, #7b2ff7, #4a15ad);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(100, 35, 210, 0.3);
+  }
+  .btn-room:hover { filter: brightness(1.08); color: #fff; }
+  .btn-room.active-room {
+    background: linear-gradient(135deg, #139a5a, #0b6e3f);
+    box-shadow: 0 4px 14px rgba(19, 154, 90, 0.35);
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #ef5350, #b71c1c);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.25);
+  }
+  .btn-pdf:hover { filter: brightness(1.08); color: #fff; }
+
+  /* Multiplayer Live Banner */
+  .mp-banner {
+    width: 100%;
+    max-width: 1120px;
+    background: linear-gradient(135deg, rgba(16, 46, 94, 0.96), rgba(22, 65, 130, 0.96));
+    color: #fff;
+    border: 2px solid rgba(41, 182, 246, 0.65);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 12px 28px rgba(4, 12, 28, 0.35);
+  }
+  .mp-banner.visible { display: flex; }
+  .mp-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-room-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .mp-code-highlight {
+    background: #f6c945;
+    color: #0d2247;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-size: 1.04rem;
+  }
+  .dot-live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    display: inline-block;
+  }
+
+  /* Active Turn / Host Judge Bar */
+  .turn-banner {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(246, 201, 69, 0.7);
+    border-radius: 14px;
+    padding: 9px 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .turn-who {
+    font-weight: 900;
+    font-size: 0.96rem;
+    color: #fff9db;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .turn-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .submitted-answer-strip {
+    background: rgba(13, 34, 71, 0.6);
+    border: 1px solid rgba(41, 182, 246, 0.5);
+    border-radius: 11px;
+    padding: 7px 12px;
+    font-size: 0.88rem;
+    color: #e0f4ff;
+    display: none;
+  }
+  .submitted-answer-strip.visible { display: block; }
+
+  .buzz-banner {
+    background: linear-gradient(90deg, #fef08a, #fde047);
+    color: #713f12;
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.88rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .buzz-banner.visible { display: flex; }
+
+  .mp-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mp-player-chip {
+    background: rgba(255,255,255,0.94);
+    color: #0d2247;
+    border-radius: 13px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+    border: 2.5px solid transparent;
+    transition: transform 0.14s ease;
+  }
+  .mp-player-chip.clickable { cursor: pointer; }
+  .mp-player-chip.clickable:hover { transform: translateY(-1px); border-color: #29b6f6; }
+  .mp-player-chip.active-turn {
+    border-color: #f6c945;
+    background: #fffbeb;
+    box-shadow: 0 0 0 3px rgba(246, 201, 69, 0.35);
+  }
+  .mp-player-chip.won-round {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .mp-player-chip.buzzed-first {
+    border-color: #ef5350;
+    background: #fff1f2;
+  }
+  .mp-p-score {
+    background: #0d2247;
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+  .mp-host-mini {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.74rem;
+    font-weight: 900;
+    border: 1px solid #86efac;
+    cursor: pointer;
+  }
+  .mp-host-mini.minus {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+  }
+
+  /* Solo Scoreboard Strip */
+  .status-strip {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .teams-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  .team-chip {
+    background: rgba(255,255,255,0.94);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 5px 14px rgba(4, 12, 28, 0.2);
+  }
+  .team-name {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #0d2247;
+    border: none;
+    background: transparent;
+    width: 84px;
+  }
+  .team-score {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #127d49;
+    min-width: 28px;
+    text-align: center;
+  }
+  .mini-btn {
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: #e6f2ff;
+    color: #0d2247;
+    font-weight: 900;
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+  .mini-btn.plus { background: #dcfce7; color: #15803d; }
+
+  /* Main Stage: Card + Circular 5s Timer */
+  .stage-wrap {
+    width: 100%;
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 18px;
+    align-items: center;
+    margin: 2px auto 14px;
+  }
+  @media (max-width: 820px) {
+    .stage-wrap {
+      grid-template-columns: 1fr;
+      max-width: 640px;
+      gap: 14px;
+    }
+  }
+
+  /* 3D Flip Card (Fiel a la carta impresa de 5 segundos) */
+  .stage {
+    width: 100%;
+    perspective: 1500px;
+  }
+  .card-3d {
+    width: 100%;
+    min-height: 430px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-3d.flipped { transform: rotateY(180deg); }
+  .card-face {
+    width: 100%;
+    min-height: 430px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 22px 48px rgba(4, 12, 28, 0.45), 0 0 0 4px rgba(255,255,255,0.22);
+    border: 4px solid #dce9f8;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* FRONT FACE */
+  .card-front {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    padding: 20px 24px 18px;
+  }
+  .card-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-num-pill {
+    background: #0d2247;
+    color: #fff;
+    font-weight: 900;
+    font-size: 0.96rem;
+    padding: 6px 15px;
+    border-radius: 10px;
+    letter-spacing: 0.6px;
+  }
+  .card-pts-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    color: #0d2247;
+    background: #edf5ff;
+    border: 1.5px solid #c6def7;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  /* Barra tricolor celeste / amarillo / coral */
+  .tricolor-bar {
+    height: 8px;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #29b6f6 0% 33.3%, #f6c945 33.3% 66.6%, #ef5350 66.6% 100%);
+    margin-bottom: 18px;
+  }
+
+  .card-center-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px 14px;
+  }
+  .diff-pill {
+    display: inline-block;
+    padding: 6px 22px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .diff-Fácil { background: #d6f5e3; color: #116b3b; }
+  .diff-Medio { background: #fff0c2; color: #9a6200; }
+  .diff-Difícil { background: #fde0e0; color: #a81c1c; }
+
+  .menciona-title {
+    font-size: clamp(2.1rem, 6vw, 3.05rem);
+    font-weight: 900;
+    color: #0d2247;
+    letter-spacing: 0.8px;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+  .prompt-text {
+    font-size: clamp(1.22rem, 3.4vw, 1.62rem);
+    font-weight: 700;
+    color: #162b4d;
+    line-height: 1.38;
+    max-width: 520px;
+  }
+
+  .card-category-footer {
+    margin-top: 14px;
+    background: #f0f5fb;
+    border: 1.5px solid #d8e5f5;
+    border-radius: 14px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #0d2247;
+    font-weight: 900;
+    font-size: 0.88rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* BACK FACE (Ejemplos de Respuestas TNM 2019) */
+  .card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+  }
+  .answer-header {
+    background: #0d2247;
+    color: #fff;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .answer-header .num {
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.88rem;
+  }
+  .answer-header .cat-mini {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #bfe8ff;
+    letter-spacing: 0.8px;
+  }
+  .answer-body {
+    padding: 16px 22px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .answer-prompt-recap {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0d2247;
+    background: #edf5ff;
+    border-left: 4px solid #29b6f6;
+    padding: 8px 12px;
+    border-radius: 0 10px 10px 0;
+  }
+  .answers-label {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #4b6182;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+  .answers-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ans-chip {
+    background: #ffffff;
+    border: 1.5px solid #bcd7f5;
+    color: #0d2247;
+    padding: 7px 13px;
+    border-radius: 11px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    box-shadow: 0 2px 6px rgba(13, 34, 71, 0.06);
+  }
+  .scripture-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px dashed #cddff4;
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: #fdf0f0;
+    color: #8b0000;
+    border: 1.5px solid #efbcbc;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .wol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: #0d2247;
+    color: #fff;
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 700;
+  }
+  .wol-link:hover { background: #1a3d7a; }
+  .back-note {
+    background: #0d2247;
+    color: #d7e8ff;
+    text-align: center;
+    padding: 9px 14px;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 620px) {
+    .card-3d, .card-face { min-height: 390px; }
+    .card-back { position: relative; display: none; transform: none; }
+    .card-3d.flipped { transform: none; }
+    .card-3d.flipped .card-front { display: none; }
+    .card-3d.flipped .card-back { display: flex; animation: fadeIn 0.26s ease; }
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Circular 5-Second Timer Panel */
+  .timer-panel {
+    background: rgba(255, 255, 255, 0.96);
+    border: 3px solid rgba(41, 182, 246, 0.7);
+    border-radius: 26px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 18px 40px rgba(4, 12, 28, 0.36);
+  }
+  .timer-title {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: #4b6182;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .ring-wrap {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ring-svg {
+    width: 176px;
+    height: 176px;
+    transform: rotate(-90deg);
+  }
+  .ring-bg {
+    fill: none;
+    stroke: #e4eef9;
+    stroke-width: 13;
+  }
+  .ring-progress {
+    fill: none;
+    stroke: #29b6f6;
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-dasharray: 465;
+    stroke-dashoffset: 0;
+    transition: stroke 0.2s ease;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .ring-seconds {
+    font-size: 3.1rem;
+    font-weight: 900;
+    color: #0d2247;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ring-seconds.urgent {
+    color: #d32f2f;
+    animation: pulseUrgent 0.45s infinite alternate;
+  }
+  .ring-sub {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #4b6182;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+  @keyframes pulseUrgent { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  .timer-btn-big {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ef5350, #d32f2f);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(211, 47, 47, 0.34);
+  }
+  .timer-btn-big:hover { filter: brightness(1.07); }
+  .timer-btn-big.running {
+    background: linear-gradient(135deg, #f6c945, #e0a010);
+    color: #0d2247;
+    box-shadow: 0 6px 16px rgba(224, 160, 16, 0.34);
+  }
+  .timer-mini-row {
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+  }
+  .dur-pill {
+    flex: 1;
+    padding: 6px 4px;
+    border-radius: 9px;
+    background: #eef5fd;
+    color: #0d2247;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border: 1.5px solid #cfe0f5;
+  }
+  .dur-pill.active {
+    background: #0d2247;
+    color: #fff;
+    border-color: #0d2247;
+  }
+
+  /* Player Panel (Mobile Client in Room) */
+  .player-panel {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255,255,255,0.95);
+    border: 2px solid #fff;
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 12px 28px rgba(4, 12, 28, 0.28);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .player-panel.visible { display: flex; }
+  .answer-form-row {
+    display: flex;
+    gap: 8px;
+  }
+  .answer-input {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 13px;
+    border: 2px solid #b5d3f2;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #0d2247;
+    outline: none;
+  }
+  .answer-input:focus { border-color: #29b6f6; background: #f8fdff; }
+  .player-feedback {
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-align: center;
+    display: none;
+  }
+  .player-feedback.info { display: block; background: #e0f2fe; color: #075985; border: 1.5px solid #7dd3fc; }
+  .player-feedback.right { display: block; background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+  .player-feedback.turn { display: block; background: #fef9c3; color: #854d0e; border: 1.5px solid #fde047; }
+
+  .player-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-buzz {
+    background: linear-gradient(135deg, #ef5350, #d32f2f);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 13px;
+    font-weight: 900;
+    font-size: 0.93rem;
+    box-shadow: 0 4px 12px rgba(211, 47, 47, 0.34);
+  }
+  .reactions-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .react-btn {
+    font-size: 1.18rem;
+    background: #eef6ff;
+    border: 1.5px solid #c3dcf7;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .react-btn:active { transform: scale(1.22); }
+
+  /* Floating Reactions */
+  .floating-reactions {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    pointer-events: none;
+    z-index: 250;
+  }
+  .float-emoji {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    color: #0d2247;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    animation: floatUp 2.6s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-170px) scale(1.05); }
+  }
+
+  /* Host / Solo Bottom Action Bar */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .action-bar .btn {
+    font-size: 0.95rem;
+    padding: 11px 18px;
+    border-radius: 14px;
+  }
+  .progress-text {
+    font-weight: 800;
+    color: #d7e8ff;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 18, 40, 0.72);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 150;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+  .modal.modal-sm { max-width: 520px; }
+  .modal-head {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #0d2247, #1c4488);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .room-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #eef5fc;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .room-tab {
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    background: transparent;
+    color: #36527a;
+  }
+  .room-tab.active {
+    background: #fff;
+    color: #0d2247;
+    box-shadow: 0 3px 10px rgba(13, 34, 71, 0.12);
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-group label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0d2247;
+  }
+  .field-group input {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #bfd6f0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0d2247;
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.35rem !important;
+    text-align: center;
+  }
+  .avatar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .avatar-opt {
+    font-size: 1.42rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f0f6fd;
+    border: 2px solid #d5e4f7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-opt.selected {
+    border-color: #29b6f6;
+    background: #dff3fe;
+    transform: scale(1.08);
+  }
+
+  .qr-box {
+    background: #f5f9ff;
+    border: 2px dashed #9fc5ec;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-code-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #0d2247;
+    background: #f6c945;
+    padding: 4px 18px;
+    border-radius: 12px;
+  }
+  #qrContainer img, #qrContainer svg {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(13, 34, 71, 0.14);
+  }
+
+  /* Catalog Grid */
+  .modal-search {
+    padding: 12px 20px;
+    background: #f0f6fd;
+    border-bottom: 1px solid #d5e4f7;
+    display: flex;
+    gap: 10px;
+  }
+  .modal-search input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #aac9ec;
+    font-size: 0.94rem;
+  }
+  .catalog-grid {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 11px;
+  }
+  .cat-item {
+    border: 1.5px solid #d5e4f7;
+    border-radius: 14px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .cat-item:hover { background: #eef6ff; border-color: #29b6f6; }
+  .cat-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cat-num { font-weight: 900; color: #0d2247; font-size: 0.85rem; }
+  .cat-badge { font-size: 0.72rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+  .cat-prompt { font-weight: 800; color: #162b4d; font-size: 0.92rem; line-height: 1.3; }
+  .cat-ref { font-size: 0.77rem; color: #8b0000; font-weight: 700; }
+
+  /* Podium */
+  .podium-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .podium-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 15px;
+    border-radius: 14px;
+    background: #f4f9ff;
+    border: 1.5px solid #d5e4f7;
+    font-weight: 800;
+  }
+  .podium-row.rank-1 { background: #fef9c3; border-color: #facc15; font-size: 1.08rem; }
+  .podium-row.rank-2 { background: #f1f5f9; border-color: #cbd5e1; }
+  .podium-row.rank-3 { background: #ffedd5; border-color: #fdba74; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <a class="home-link" href="../index.html" title="Volver al menú de Juegos Bíblicos">🏠</a>
+    <div class="brand-badge">05</div>
+    <div>
+      <h1>Desafío de los 5 Segundos</h1>
+      <span>120 retos bíblicos • Traducción del Nuevo Mundo (2019)</span>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn btn-room" id="roomTopBtn" onclick="openRoomModal()">🌐 Sala Online</button>
+    <a class="btn-link btn-pdf" href="./Juego_03_Desafio_5_Segundos_Imprimible.pdf" download title="Descargar las 120 cartas, caja armable y guía de respuestas en PDF A4">🖨️ PDF Imprimible</a>
+    <select id="diffFilter" class="host-only-ctrl" title="Filtrar por dificultad">
+      <option value="ALL">Nivel: Todos (120)</option>
+      <option value="Fácil">Fácil — Menciona 3</option>
+      <option value="Medio">Medio — Menciona 4</option>
+      <option value="Difícil">Difícil — Menciona 5</option>
+    </select>
+    <select id="catFilter" class="host-only-ctrl" title="Filtrar por categoría">
+      <option value="ALL">Categoría: Todas</option>
+      <option value="PERSONAJES BÍBLICOS">Personajes Bíblicos</option>
+      <option value="LIBROS DE LA BIBLIA">Libros de la Biblia</option>
+      <option value="RELATOS Y LUGARES">Relatos y Lugares</option>
+      <option value="ENSEÑANZAS BÍBLICAS">Enseñanzas Bíblicas</option>
+    </select>
+    <button class="btn host-only-ctrl" onclick="shuffleDeck()" title="Barajar mazo">🔀 Barajar</button>
+    <button class="btn host-only-ctrl" onclick="openCatalog()" title="Ver catálogo de 120 cartas">📚 120 Cartas</button>
+    <button class="btn" id="soundToggleBtn" onclick="toggleSound()" title="Activar o silenciar sonido tic-tac">🔊</button>
+    <button class="btn" onclick="toggleFullScreen()" title="Pantalla completa / Modo TV">⛶ TV</button>
+  </div>
+</header>
+
+<!-- Banner de Sala Multijugador en Tiempo Real -->
+<section class="mp-banner" id="mpBanner">
+  <div class="mp-top-row">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="mp-room-pill">
+        <span class="dot-live"></span>
+        <span id="mpRoleLabel">Sala en vivo:</span>
+        <span class="mp-code-highlight" id="mpCodeDisplay">----</span>
+      </div>
+      <span id="mpCountLabel" style="font-size:0.86rem; font-weight:700; opacity:0.92;">Esperando jugadores...</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+      <button class="btn host-only-ctrl btn-amber" style="padding:6px 11px; font-size:0.82rem;" onclick="pickRandomTurn()">🎲 Turno al azar</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openInviteModal()">📲 Invitar / QR</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openPodiumModal()">🏆 Posiciones</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="leaveRoom()">✖ Salir</button>
+    </div>
+  </div>
+
+  <div class="turn-banner" id="turnBanner">
+    <div class="turn-who" id="turnWhoText">🎯 Elige un jugador al azar (🎲) o espera a que alguien toque «🔔 ¡Acepto el reto!»</div>
+    <div class="turn-actions host-only-ctrl" id="hostJudgeBtns" style="display:none;">
+      <button class="btn btn-success" style="padding:6px 12px; font-size:0.84rem;" id="awardTurnBtn" onclick="judgeTurn(true)">✅ ¡Reto superado! (+10)</button>
+      <button class="btn btn-danger" style="padding:6px 11px; font-size:0.82rem;" onclick="judgeTurn(false)">❌ Pasar rebote</button>
+    </div>
+  </div>
+
+  <div class="submitted-answer-strip" id="submittedAnswerStrip"></div>
+
+  <div class="buzz-banner" id="buzzBanner">
+    <span id="buzzText">🔔 ¡Aceptó el reto!</span>
+    <div style="display:flex; gap:6px;" class="host-only-ctrl">
+      <button class="btn btn-primary" style="padding:3px 9px; font-size:0.78rem;" onclick="assignFirstBuzzer()">Dar turno</button>
+      <button class="btn" style="padding:3px 9px; font-size:0.78rem;" onclick="clearBuzz()">Limpiar</button>
+    </div>
+  </div>
+
+  <div class="mp-players-strip" id="mpPlayersStrip"></div>
+</section>
+
+<!-- Marcador Local de Equipos -->
+<section class="status-strip" id="soloStatusStrip">
+  <div class="teams-bar" id="teamsBar"></div>
+  <button class="btn" id="addTeamBtn" style="padding:6px 12px;" onclick="addTeam()" title="Añadir equipo">+ Equipo</button>
+</section>
+
+<!-- Escenario Principal: Carta 3D + Cronómetro Circular 5s -->
+<main class="stage-wrap">
+  <div class="stage">
+    <div class="card-3d" id="card3d">
+      <!-- FRENTE -->
+      <div class="card-face card-front">
+        <div>
+          <div class="card-top-meta">
+            <div class="card-num-pill" id="frontNum">N.° 001</div>
+            <div class="card-pts-pill" id="frontPts">⏱️ +10 pts</div>
+          </div>
+          <div class="tricolor-bar"></div>
+        </div>
+
+        <div class="card-center-content">
+          <div class="diff-pill diff-Fácil" id="frontDiff">FÁCIL</div>
+          <h2 class="menciona-title" id="frontMenciona">MENCIONA 3</h2>
+          <p class="prompt-text" id="frontPrompt">Evangelios de las Escrituras Griegas Cristianas.</p>
+        </div>
+
+        <div class="card-category-footer">
+          <span>📖</span>
+          <span id="frontCategory">LIBROS DE LA BIBLIA</span>
+        </div>
+      </div>
+
+      <!-- DORSO / EJEMPLOS DE RESPUESTAS TNM 2019 -->
+      <div class="card-face card-back">
+        <div>
+          <div class="answer-header">
+            <span class="num" id="backNum">Carta N.° 001</span>
+            <span class="cat-mini" id="backCat">LIBROS DE LA BIBLIA</span>
+          </div>
+          <div class="tricolor-bar" style="border-radius:0; margin-bottom:0; height:6px;"></div>
+        </div>
+
+        <div class="answer-body">
+          <div class="answer-prompt-recap" id="backPromptRecap">Menciona 3: Evangelios de las Escrituras Griegas Cristianas.</div>
+          <div class="answers-label">Ejemplos válidos de respuestas (TNM 2019):</div>
+          <div class="answers-grid" id="backAnswersGrid"></div>
+
+          <div class="scripture-row">
+            <span class="scripture-tag" id="backScripture">📖 Mateo 1:1</span>
+            <a id="backWol" class="wol-link" href="#" target="_blank" rel="noopener">🔗 Ver en wol.jw.org</a>
+          </div>
+        </div>
+
+        <div class="back-note">Cualquier otra respuesta bíblica exacta según la Traducción del Nuevo Mundo (2019) también es válida.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cronómetro Circular Animado -->
+  <aside class="timer-panel">
+    <div class="timer-title">Cronómetro de Reto</div>
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 176 176">
+        <circle class="ring-bg" cx="88" cy="88" r="74"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="88" cy="88" r="74"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-seconds" id="ringSeconds">5</div>
+        <div class="ring-sub" id="ringSub">segundos</div>
+      </div>
+    </div>
+    <button class="timer-btn-big host-only-ctrl" id="timerStartBtn" onclick="toggleCountdown()">▶ ¡YA! Iniciar 5 s</button>
+    <div class="timer-mini-row host-only-ctrl">
+      <button class="dur-pill active" id="dur5" onclick="setDuration(5)">5 s</button>
+      <button class="dur-pill" id="dur7" onclick="setDuration(7)">7 s</button>
+      <button class="dur-pill" id="dur10" onclick="setDuration(10)">10 s</button>
+    </div>
+  </aside>
+</main>
+
+<!-- Panel Interactivo del Jugador en Celular (Modo Sala) -->
+<section class="player-panel" id="playerPanel">
+  <div class="player-feedback" id="playerFeedback"></div>
+  <form class="answer-form-row" id="answerForm" onsubmit="submitPlayerAnswer(event)">
+    <input type="text" class="answer-input" id="playerAnswerInput" placeholder="Opcional: escribe tus respuestas aquí (o dilas en voz alta)..." autocomplete="off">
+    <button type="submit" class="btn btn-primary" id="playerSendBtn" style="padding:0 16px;">📩 Enviar</button>
+  </form>
+  <div class="player-quick-row">
+    <button type="button" class="btn-buzz" id="playerBuzzBtn" onclick="sendBuzz()">🔔 ¡Acepto el reto!</button>
+    <div class="reactions-bar">
+      <button type="button" class="react-btn" onclick="sendReaction('👏')" title="Aplauso">👏</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🔥')" title="¡Qué rápido!">🔥</button>
+      <button type="button" class="react-btn" onclick="sendReaction('⏱️')" title="¡Corre el tiempo!">⏱️</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🎉')" title="Celebrar">🎉</button>
+      <button type="button" class="react-btn" onclick="sendReaction('😅')" title="¡Casi!">😅</button>
+    </div>
+  </div>
+</section>
+
+<!-- Controles del Anfitrión / Modo Individual -->
+<div class="action-bar" id="hostActionBar">
+  <button class="btn" onclick="prevCard()">⬅ Anterior</button>
+  <button class="btn btn-primary" onclick="flipCard()" id="flipBtn">🔄 Ver Ejemplos TNM</button>
+  <button class="btn btn-success" onclick="nextCard()">Siguiente Carta ➡</button>
+</div>
+<div class="progress-text" id="progressText">Carta 1 de 120</div>
+
+<div class="floating-reactions" id="floatingReactions"></div>
+
+<!-- Modal Crear / Unirse a Sala Online -->
+<div class="modal-backdrop" id="roomModal" onclick="if(event.target===this)closeRoomModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🌐 Sala Multijugador en Tiempo Real</h3>
+      <button class="btn" onclick="closeRoomModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-tabs">
+        <button class="room-tab active" id="tabJoinBtn" onclick="switchRoomTab('join')">📱 Unirme con Código</button>
+        <button class="room-tab" id="tabHostBtn" onclick="switchRoomTab('host')">👑 Crear Sala (Anfitrión)</button>
+      </div>
+
+      <div id="joinTabPane" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field-group">
+          <label>Código de la Sala (4 letras/números)</label>
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="4" placeholder="EJ: FE24">
+        </div>
+        <div class="field-group">
+          <label>Tu nombre o familia</label>
+          <input type="text" id="joinNameInput" maxlength="22" placeholder="Ej: Sofía / Fam. Torres">
+        </div>
+        <div class="field-group">
+          <label>Elige tu ícono</label>
+          <div class="avatar-grid" id="joinAvatarGrid"></div>
+        </div>
+        <div id="roomStatusMsg" style="font-size:0.88rem; font-weight:700; color:#b91c1c; display:none;"></div>
+        <button class="btn btn-primary" style="padding:13px; font-size:1rem;" id="connectJoinBtn" onclick="joinRoomNow()">🚀 Entrar a la Sala</button>
+      </div>
+
+      <div id="hostTabPane" style="display:none; flex-direction:column; gap:13px;">
+        <p style="font-size:0.92rem; line-height:1.45; color:#234066;">
+          Como <strong>Anfitrión</strong>, controlas las 120 cartas, sorteas el turno al azar (🎲), activas el cronómetro sincronizado de 5 segundos y evalúas en vivo si el jugador superó el reto (+10/+15/+20 pts).
+        </p>
+        <div class="field-group">
+          <label>Tu nombre (Anfitrión)</label>
+          <input type="text" id="hostNameInput" maxlength="22" placeholder="Ej: Anfitrión">
+        </div>
+        <button class="btn btn-success" style="padding:13px; font-size:1rem;" id="connectHostBtn" onclick="createRoomNow()">✨ Crear Sala Nueva Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Invitación QR + Enlace WhatsApp -->
+<div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📲 Invitar Hermanos a la Sala</h3>
+      <button class="btn" onclick="closeInviteModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <div style="font-size:0.86rem; font-weight:800; color:#36527a;">CÓDIGO DE SALA</div>
+        <div class="qr-code-big" id="inviteCodeBig">----</div>
+        <div id="qrContainer"></div>
+        <div style="font-size:0.84rem; color:#234066; font-weight:600;">Escanea el código QR con la cámara del celular o comparte el enlace directo:</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-success" style="padding:12px; font-size:0.96rem;" onclick="shareWhatsAppInvite()">💬 Compartir invitación por WhatsApp</button>
+        <button class="btn" style="padding:11px; font-size:0.92rem;" onclick="copyRoomLink()" id="copyLinkBtn">🔗 Copiar enlace directo de la sala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tabla de Posiciones / Podio -->
+<div class="modal-backdrop" id="podiumModal" onclick="if(event.target===this)closePodiumModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🏆 Tabla de Posiciones en Vivo</h3>
+      <button class="btn" onclick="closePodiumModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="podium-list" id="podiumList"></div>
+      <button class="btn host-only-ctrl" style="align-self:center; font-size:0.84rem;" onclick="resetMultiplayerScores()">🔄 Reiniciar puntajes a cero</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo de las 120 Cartas -->
+<div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this)closeCatalog()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 Catálogo Completo (120 Cartas • Desafío de los 5 Segundos)</h3>
+      <button class="btn" onclick="closeCatalog()">✖ Cerrar</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="searchInput" placeholder="Buscar por reto, categoría, respuesta o cita bíblica..." oninput="renderCatalog()">
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<script src="../assets/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="../assets/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+
+<script>
+const ALL_CARDS = [{"id": 1, "number": "001", "difficulty": "Fácil", "count_required": 3, "prompt": "Evangelios de las Escrituras Griegas Cristianas.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Mateo", "Marcos", "Lucas", "Juan"], "scripture": "Mateo 1:1; Marcos 1:1; Lucas 1:1-4; Juan 20:31", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/1#study=discover&v=40:1:1"}, {"id": 2, "number": "002", "difficulty": "Fácil", "count_required": 3, "prompt": "Hijos de Noé.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Sem", "Cam", "Jafet"], "scripture": "Génesis 5:32; 6:10; 9:18, 19", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/6#study=discover&v=1:6:10"}, {"id": 3, "number": "003", "difficulty": "Fácil", "count_required": 3, "prompt": "Cosas que Jehová creó según Génesis capítulo 1.", "category": "RELATOS Y LUGARES", "sample_answers": ["La luz", "Los mares y la tierra seca", "Las plantas y los árboles frutales", "El Sol, la Luna y las estrellas", "Los peces y las aves", "Los animales terrestres", "El hombre y la mujer"], "scripture": "Génesis 1:3-27", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/1#study=discover&v=1:1:3"}, {"id": 4, "number": "004", "difficulty": "Fácil", "count_required": 3, "prompt": "Cualidades hermosas de Jehová.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Amor", "Sabiduría", "Justicia", "Poder", "Misericordia", "Compasión", "Paciencia", "Amor leal"], "scripture": "Éxodo 34:6; Job 37:23; 1 Juan 4:8", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/34#study=discover&v=2:34:6"}, {"id": 5, "number": "005", "difficulty": "Fácil", "count_required": 3, "prompt": "Hombres fieles mencionados en el libro de Génesis.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Abel", "Enoc", "Noé", "Abrahán", "Isaac", "Jacob", "José"], "scripture": "Génesis 4:4; 5:24; 6:9; 12:1; 39:2", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/6#study=discover&v=1:6:9"}, {"id": 6, "number": "006", "difficulty": "Fácil", "count_required": 3, "prompt": "Libros de la Biblia que empiezan con la letra J.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Josué", "Jueces", "Job", "Jeremías", "Joel", "Jonás", "Juan", "Judas"], "scripture": "Josué 1:1; Juan 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/6/1#study=discover&v=6:1:1"}, {"id": 7, "number": "007", "difficulty": "Fácil", "count_required": 3, "prompt": "Animales que se mencionan con frecuencia en la Biblia.", "category": "RELATOS Y LUGARES", "sample_answers": ["Oveja", "León", "Paloma", "Burro", "Camello", "Águila", "Caballo", "Pez"], "scripture": "Isaías 11:6; Mateo 10:16", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/23/11#study=discover&v=23:11:6"}, {"id": 8, "number": "008", "difficulty": "Fácil", "count_required": 3, "prompt": "Peticiones que Jesús incluyó en la oración modelo.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Que sea santificado el nombre de Dios", "Que venga su Reino", "Que se haga su voluntad en la tierra", "El pan para cada día", "El perdón de nuestros pecados", "No caer en la tentación y ser librados del Maligno"], "scripture": "Mateo 6:9-13", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/6#study=discover&v=40:6:9"}, {"id": 9, "number": "009", "difficulty": "Fácil", "count_required": 3, "prompt": "Personas que vivieron antes del Diluvio.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Adán", "Eva", "Abel", "Caín", "Set", "Enoc", "Matusalén", "Lamec", "Noé"], "scripture": "Génesis 4:1, 2, 25; 5:21-29", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/5#study=discover&v=1:5:21"}, {"id": 10, "number": "010", "difficulty": "Fácil", "count_required": 3, "prompt": "Objetos que llevó David cuando se enfrentó a Goliat.", "category": "RELATOS Y LUGARES", "sample_answers": ["Su bastón de pastor", "Cinco piedras lisas", "Su bolsa de pastor (zurrón)", "Su honda"], "scripture": "1 Samuel 17:40", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/9/17#study=discover&v=9:17:40"}, {"id": 11, "number": "011", "difficulty": "Fácil", "count_required": 3, "prompt": "Libros de la Biblia que empiezan con la letra M.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Miqueas", "Malaquías", "Mateo", "Marcos"], "scripture": "Miqueas 1:1; Mateo 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/33/1#study=discover&v=33:1:1"}, {"id": 12, "number": "012", "difficulty": "Fácil", "count_required": 3, "prompt": "Amigos cercanos de Jesús que vivían en Betania.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Lázaro", "Marta", "María", "Simón el leproso"], "scripture": "Juan 11:1, 5; Marcos 14:3", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/11#study=discover&v=43:11:5"}, {"id": 13, "number": "013", "difficulty": "Fácil", "count_required": 3, "prompt": "Formas prácticas de mostrar amor a nuestros hermanos.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Perdonar con generosidad", "Escuchar y consolar con cariño", "Ser hospitalarios", "Compartir con quien pasa necesidad", "Orar unos por otros", "Animar en las reuniones"], "scripture": "Romanos 12:10-13; Colosenses 3:13, 14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/45/12#study=discover&v=45:12:10"}, {"id": 14, "number": "014", "difficulty": "Fácil", "count_required": 3, "prompt": "Ríos o mares mencionados en la Biblia.", "category": "RELATOS Y LUGARES", "sample_answers": ["Río Jordán", "Río Nilo", "Río Éufrates", "Mar Rojo", "Mar de Galilea", "Mar Muerto (mar Salado)", "Mar Grande (Mediterráneo)"], "scripture": "Génesis 2:14; Éxodo 2:3; 14:21; Mateo 4:18", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/14#study=discover&v=2:14:21"}, {"id": 15, "number": "015", "difficulty": "Fácil", "count_required": 3, "prompt": "Profetas fieles de Jehová muy conocidos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Moisés", "Samuel", "Elías", "Eliseo", "Isaías", "Jeremías", "Ezequiel", "Daniel", "Jonás"], "scripture": "Hechos 3:22, 24; Santiago 5:10, 17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/3#study=discover&v=44:3:22"}, {"id": 16, "number": "016", "difficulty": "Fácil", "count_required": 3, "prompt": "Libros bíblicos divididos en Primera y Segunda parte.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["1 y 2 Samuel", "1 y 2 Reyes", "1 y 2 Crónicas", "1 y 2 Corintios", "1 y 2 Tesalonicenses", "1 y 2 Timoteo", "1 y 2 Pedro"], "scripture": "1 Samuel 1:1; 1 Corintios 1:1; 1 Pedro 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/9/1#study=discover&v=9:1:1"}, {"id": 17, "number": "017", "difficulty": "Fácil", "count_required": 3, "prompt": "Bendiciones que traerá el Reino de Dios a la tierra.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["No habrá más muerte ni dolor", "Salud perfecta para todos", "Abundancia de alimentos", "Paz verdadera en toda la tierra", "La resurrección de nuestros seres queridos", "Casas y trabajo que darán alegría"], "scripture": "Salmo 72:16; Isaías 33:24; 65:21, 22; Apocalipsis 21:4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/21#study=discover&v=66:21:4"}, {"id": 18, "number": "018", "difficulty": "Fácil", "count_required": 3, "prompt": "Ciudades o pueblos por donde estuvo Jesús.", "category": "RELATOS Y LUGARES", "sample_answers": ["Belén", "Nazaret", "Capernaúm", "Caná", "Jerusalén", "Betania", "Jericó", "Naín"], "scripture": "Mateo 2:1, 23; 4:13; Juan 2:1; Lucas 7:11", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/4#study=discover&v=40:4:13"}, {"id": 19, "number": "019", "difficulty": "Fácil", "count_required": 3, "prompt": "Personas que fueron resucitadas en tiempos bíblicos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["El hijo de la viuda de Sarepta", "El hijo de la mujer sunamita", "El hijo de la viuda de Naín", "La hija de Jairo", "Lázaro", "Dorcas (Tabita)", "Eutico", "Jesús"], "scripture": "Lucas 7:14, 15; Juan 11:43, 44; Hechos 9:40; 20:9-12", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/11#study=discover&v=43:11:43"}, {"id": 20, "number": "020", "difficulty": "Fácil", "count_required": 3, "prompt": "Mandamientos de los Diez Mandamientos.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["No tener otros dioses aparte de Jehová", "No hacerse ídolos", "No usar el nombre de Jehová de manera indigna", "Guardar el día de sábado", "Honrar al padre y a la madre", "No asesinar", "No cometer adulterio", "No robar", "No dar falso testimonio", "No codiciar"], "scripture": "Éxodo 20:3-17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/20#study=discover&v=2:20:3"}, {"id": 21, "number": "021", "difficulty": "Fácil", "count_required": 3, "prompt": "De los 12 apóstoles de Jesús.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Simón (Pedro)", "Andrés", "Santiago hijo de Zebedeo", "Juan", "Felipe", "Bartolomé", "Tomás", "Mateo", "Santiago hijo de Alfeo", "Tadeo"], "scripture": "Mateo 10:2-4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/10#study=discover&v=40:10:2"}, {"id": 22, "number": "022", "difficulty": "Fácil", "count_required": 3, "prompt": "De los primeros cinco libros de la Biblia.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Génesis", "Éxodo", "Levítico", "Números", "Deuteronomio"], "scripture": "Josué 1:8; Lucas 24:44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/1#study=discover&v=1:1:1"}, {"id": 23, "number": "023", "difficulty": "Fácil", "count_required": 3, "prompt": "Partes del cuerpo mencionadas cuando alabamos o servimos a Jehová.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["El corazón", "La mente", "Los labios y la lengua", "Las manos", "Los ojos", "Los oídos", "Los pies"], "scripture": "Salmo 63:3, 4; Proverbios 4:23-27; Mateo 22:37", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/22#study=discover&v=40:22:37"}, {"id": 24, "number": "024", "difficulty": "Fácil", "count_required": 3, "prompt": "Reyes muy conocidos de Israel o de Judá.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Saúl", "David", "Salomón", "Asá", "Jehosafat", "Ezequías", "Josías"], "scripture": "1 Samuel 10:24; 2 Samuel 5:3; 1 Reyes 1:39; 2 Reyes 22:1, 2", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/10/5#study=discover&v=10:5:3"}, {"id": 25, "number": "025", "difficulty": "Fácil", "count_required": 3, "prompt": "Buenos hábitos espirituales que nos acercan a Jehová.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Orar a Jehová de corazón", "Leer y meditar en la Biblia a diario", "Asistir a las reuniones", "Predicar las buenas noticias del Reino", "Cantar canciones de alabanza", "Realizar la adoración en familia"], "scripture": "Salmo 1:2; Mateo 24:14; Filipenses 4:6; Hebreos 10:24, 25", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/58/10#study=discover&v=58:10:24"}, {"id": 26, "number": "026", "difficulty": "Fácil", "count_required": 3, "prompt": "Montes importantes mencionados en la Biblia.", "category": "RELATOS Y LUGARES", "sample_answers": ["Monte Sinaí", "Montañas de Ararat", "Monte Carmelo", "Monte Sión", "Monte de los Olivos", "Monte Moria", "Monte Hermón"], "scripture": "Génesis 8:4; Éxodo 19:20; 1 Reyes 18:19; Hechos 1:12", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/19#study=discover&v=2:19:20"}, {"id": 27, "number": "027", "difficulty": "Fácil", "count_required": 3, "prompt": "Libros poéticos o de sabiduría de las Escrituras Hebreas.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Job", "Salmos", "Proverbios", "Eclesiastés", "El Cantar de los Cantares"], "scripture": "Salmo 1:1; Proverbios 1:1-4; Eclesiastés 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/1#study=discover&v=19:1:1"}, {"id": 28, "number": "028", "difficulty": "Fácil", "count_required": 3, "prompt": "Familiares cercanos de Moisés.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Aarón (hermano)", "Míriam (hermana)", "Amram (padre)", "Jokébed (madre)", "Ziporá (esposa)", "Guersom (hijo)", "Eliézer (hijo)"], "scripture": "Éxodo 6:20; 15:20; 18:2-4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/6#study=discover&v=2:6:20"}, {"id": 29, "number": "029", "difficulty": "Fácil", "count_required": 3, "prompt": "Títulos o funciones que la Biblia le da a Jesús.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Hijo de Dios", "Cristo (Mesías)", "El buen pastor", "Rey de reyes", "Sumo sacerdote", "Príncipe de Paz", "La Palabra", "Cordero de Dios"], "scripture": "Isaías 9:6; Juan 1:1, 29; 10:11; Hebreos 4:14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/10#study=discover&v=43:10:11"}, {"id": 30, "number": "030", "difficulty": "Fácil", "count_required": 3, "prompt": "Alimentos mencionados en relatos bíblicos.", "category": "RELATOS Y LUGARES", "sample_answers": ["Pan", "Pescado", "Miel", "Aceite de oliva", "Higos", "Uvas", "Leche", "Guiso de lentejas", "Maná"], "scripture": "Génesis 25:34; Éxodo 16:31; Deuteronomio 8:8; Mateo 14:17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/5/8#study=discover&v=5:8:8"}, {"id": 31, "number": "031", "difficulty": "Fácil", "count_required": 3, "prompt": "Matrimonios siervos de Jehová mencionados en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Abrahán y Sara", "Isaac y Rebeca", "Elcaná y Ana", "Boaz y Rut", "José y María", "Zacarías y Elisabet", "Áquila y Priscila"], "scripture": "Génesis 17:15, 19; Rut 4:13; Lucas 1:5, 6; Hechos 18:2", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/18#study=discover&v=44:18:2"}, {"id": 32, "number": "032", "difficulty": "Fácil", "count_required": 3, "prompt": "De los últimos siete libros de la Biblia.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["1 Pedro", "2 Pedro", "1 Juan", "2 Juan", "3 Juan", "Judas", "Apocalipsis"], "scripture": "1 Pedro 1:1; 1 Juan 1:1; Apocalipsis 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/1#study=discover&v=66:1:1"}, {"id": 33, "number": "033", "difficulty": "Fácil", "count_required": 3, "prompt": "Milagros muy conocidos que realizó Jesús.", "category": "RELATOS Y LUGARES", "sample_answers": ["Convertir el agua en vino", "Calmar una tormenta en el mar", "Alimentar a miles de personas", "Caminar sobre el agua", "Devolver la vista a los ciegos", "Curar a los leprosos", "Resucitar a Lázaro"], "scripture": "Juan 2:1-11; Marcos 4:39; Mateo 14:19-25; Juan 11:43, 44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/2#study=discover&v=43:2:11"}, {"id": 34, "number": "034", "difficulty": "Fácil", "count_required": 3, "prompt": "Regalos maravillosos por los que damos gracias a Jehová.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["La vida", "El rescate de su Hijo Jesucristo", "La Biblia", "El privilegio de la oración", "La creación", "Nuestra familia espiritual", "La esperanza del Paraíso"], "scripture": "Salmo 100:4, 5; Juan 3:16; Santiago 1:17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/59/1#study=discover&v=59:1:17"}, {"id": 35, "number": "035", "difficulty": "Fácil", "count_required": 3, "prompt": "Niños o jóvenes fieles de tiempos bíblicos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["José", "Samuel", "David", "La niña israelita en Siria", "Josías", "Daniel", "Ananías, Misael y Azarías", "Jesús de joven", "Timoteo"], "scripture": "1 Samuel 3:1, 19; 2 Reyes 5:2, 3; Lucas 2:52; 2 Timoteo 3:15", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/9/3#study=discover&v=9:3:19"}, {"id": 36, "number": "036", "difficulty": "Fácil", "count_required": 3, "prompt": "Libros de la Biblia que empiezan con la letra E.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Éxodo", "Esdras", "Ester", "Eclesiastés", "Ezequiel", "Efesios"], "scripture": "Éxodo 1:1; Esdras 1:1; Efesios 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/49/1#study=discover&v=49:1:1"}, {"id": 37, "number": "037", "difficulty": "Fácil", "count_required": 3, "prompt": "Instrumentos musicales mencionados en los Salmos.", "category": "RELATOS Y LUGARES", "sample_answers": ["Cuerno (bocina)", "Arpa", "Instrumento de cuerda", "Pandereta", "Flauta", "Platillos sonoros"], "scripture": "Salmo 150:3-5", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/150#study=discover&v=19:150:3"}, {"id": 38, "number": "038", "difficulty": "Fácil", "count_required": 3, "prompt": "Consejos de la Biblia para tener una familia unida y feliz.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Mostrarse amor y profundo respeto", "Hablar con apacibilidad y bondad", "Educar a los hijos con cariño y paciencia", "Perdonarse con generosidad", "Ser obedientes y honrar a los padres", "Poner a Jehová en primer lugar"], "scripture": "Efesios 5:28, 33; 6:1-4; Colosenses 3:12-14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/49/5#study=discover&v=49:5:33"}, {"id": 39, "number": "039", "difficulty": "Fácil", "count_required": 3, "prompt": "Escritores de las Escrituras Griegas Cristianas.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Mateo", "Marcos", "Lucas", "Juan", "Pablo", "Santiago", "Pedro", "Judas"], "scripture": "Lucas 1:3; Juan 21:24; 2 Timoteo 3:16; 2 Pedro 1:21", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/55/3#study=discover&v=55:3:16"}, {"id": 40, "number": "040", "difficulty": "Fácil", "count_required": 3, "prompt": "Objetos sagrados que había en el tabernáculo.", "category": "RELATOS Y LUGARES", "sample_answers": ["El arca del pacto", "El candelabro de oro", "La mesa del pan de la presentación", "El altar de oro del incienso", "El altar de la ofrenda quemada", "La fuente de cobre"], "scripture": "Éxodo 40:20-30; Hebreos 9:2-5", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/40#study=discover&v=2:40:20"}, {"id": 41, "number": "041", "difficulty": "Medio", "count_required": 4, "prompt": "Plagas que Jehová envió sobre Egipto.", "category": "RELATOS Y LUGARES", "sample_answers": ["Agua convertida en sangre", "Ranas", "Mosquitos", "Tábanos", "Enfermedad mortífera en el ganado", "Úlceras llenas de pus", "Granizo y fuego", "Langostas", "Oscuridad", "Muerte de los primogénitos"], "scripture": "Éxodo 7:20–12:29", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/7#study=discover&v=2:7:20"}, {"id": 42, "number": "042", "difficulty": "Medio", "count_required": 4, "prompt": "Libros del Pentateuco (la Ley).", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Génesis", "Éxodo", "Levítico", "Números", "Deuteronomio"], "scripture": "Deuteronomio 31:24-26; Lucas 24:44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/5/31#study=discover&v=5:31:24"}, {"id": 43, "number": "043", "difficulty": "Medio", "count_required": 4, "prompt": "Mujeres fieles de tiempos bíblicos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Sara", "Rebeca", "Rahab", "Débora", "Rut", "Ana", "Abigaíl", "Ester", "María", "Lidia"], "scripture": "Rut 1:16; 1 Samuel 1:20; Ester 4:16; Hebreos 11:11, 31", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/58/11#study=discover&v=58:11:11"}, {"id": 44, "number": "044", "difficulty": "Medio", "count_required": 4, "prompt": "Milagros que hizo Jesús durante su ministerio en la tierra.", "category": "RELATOS Y LUGARES", "sample_answers": ["Convertir el agua en vino en Caná", "Multiplicar cinco panes y dos pescados", "Calmar el viento y el mar", "Caminar sobre el mar de Galilea", "Devolver la vista a Bartimeo", "Curar a diez leprosos", "Resucitar al hijo de la viuda de Naín", "Resucitar a su amigo Lázaro"], "scripture": "Mateo 11:4, 5; Marcos 10:46-52; Lucas 17:12-14; Juan 11:43, 44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/11#study=discover&v=40:11:4"}, {"id": 45, "number": "045", "difficulty": "Medio", "count_required": 4, "prompt": "Animales o grupos de seres vivos del relato de la creación.", "category": "RELATOS Y LUGARES", "sample_answers": ["Grandes animales marinos", "Peces y seres vivos del agua", "Aves que vuelan por el cielo", "Animales domésticos", "Animales salvajes de la tierra", "Animales que se arrastran"], "scripture": "Génesis 1:20-25", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/1#study=discover&v=1:1:20"}, {"id": 46, "number": "046", "difficulty": "Medio", "count_required": 4, "prompt": "Piezas de la armadura completa que Dios da.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["El cinturón de la verdad", "La coraza de la justicia", "Los pies calzados para anunciar las buenas noticias de la paz", "El escudo grande de la fe", "El casco de la salvación", "La espada del espíritu (la palabra de Dios)"], "scripture": "Efesios 6:14-17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/49/6#study=discover&v=49:6:14"}, {"id": 47, "number": "047", "difficulty": "Medio", "count_required": 4, "prompt": "Hijos de Jacob (antepasados de las tribus de Israel).", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Rubén", "Simeón", "Leví", "Judá", "Dan", "Neftalí", "Gad", "Aser", "Isacar", "Zabulón"], "scripture": "Génesis 35:23-26 (también José y Benjamín)", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/1/35#study=discover&v=1:35:23"}, {"id": 48, "number": "048", "difficulty": "Medio", "count_required": 4, "prompt": "Libros proféticos extensos (Isaías a Daniel).", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Isaías", "Jeremías", "Lamentaciones", "Ezequiel", "Daniel"], "scripture": "Isaías 1:1; Jeremías 1:1; Ezequiel 1:3; Daniel 1:6", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/23/1#study=discover&v=23:1:1"}, {"id": 49, "number": "049", "difficulty": "Medio", "count_required": 4, "prompt": "Características del amor según 1 Corintios capítulo 13.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Es paciente y bondadoso", "No es celoso", "No es presumido ni orgulloso", "No se porta de forma indecente", "No busca sus propios intereses", "No se irrita ni lleva cuenta del daño", "Se alegra con la verdad", "Todo lo soporta y todo lo espera", "El amor nunca falla"], "scripture": "1 Corintios 13:4-8", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/46/13#study=discover&v=46:13:4"}, {"id": 50, "number": "050", "difficulty": "Medio", "count_required": 4, "prompt": "Parábolas o comparaciones que enseñó Jesús.", "category": "RELATOS Y LUGARES", "sample_answers": ["El buen samaritano", "El hijo perdido (pródigo)", "El sembrador", "Las diez vírgenes", "Los talentos", "La oveja perdida", "El trigo y la mala hierba", "La perla de gran valor"], "scripture": "Mateo 13:3-8, 24, 45; 25:1, 14; Lucas 10:30-37; 15:4, 11", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/42/15#study=discover&v=42:15:11"}, {"id": 51, "number": "051", "difficulty": "Medio", "count_required": 4, "prompt": "Colaboradores o compañeros de viaje del apóstol Pablo.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Bernabé", "Silas", "Timoteo", "Lucas", "Tito", "Marcos", "Áquila", "Priscila", "Epafrodito"], "scripture": "Hechos 13:2; 15:40; 16:1-3; Colosenses 4:10, 14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/16#study=discover&v=44:16:1"}, {"id": 52, "number": "052", "difficulty": "Medio", "count_required": 4, "prompt": "Libros históricos de las Escrituras Hebreas.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Josué", "Jueces", "Rut", "1 Samuel", "2 Samuel", "1 Reyes", "2 Reyes", "1 Crónicas", "2 Crónicas", "Esdras"], "scripture": "Josué 1:1; Rut 1:1; Nehemías 1:1; Ester 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/6/1#study=discover&v=6:1:1"}, {"id": 53, "number": "053", "difficulty": "Medio", "count_required": 4, "prompt": "Razones para ser felices en el Sermón del Monte.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Reconocer sus necesidades espirituales", "Lamentarse, porque serán consolados", "Ser apacibles", "Tener hambre y sed de justicia", "Ser misericordiosos", "Tener un corazón puro", "Fomentar la paz", "Aguantar persecución por causa de la justicia"], "scripture": "Mateo 5:3-10", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/5#study=discover&v=40:5:3"}, {"id": 54, "number": "054", "difficulty": "Medio", "count_required": 4, "prompt": "Frutos o cultivos típicos de la Tierra Prometida.", "category": "RELATOS Y LUGARES", "sample_answers": ["Trigo", "Cebada", "Uvas (vides)", "Higos", "Granadas", "Aceitunas (aceite de oliva)", "Miel", "Dátiles"], "scripture": "Deuteronomio 8:7, 8; Números 13:23", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/5/8#study=discover&v=5:8:7"}, {"id": 55, "number": "055", "difficulty": "Medio", "count_required": 4, "prompt": "Siervos fieles nombrados en Hebreos capítulo 11.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Abel", "Enoc", "Noé", "Abrahán", "Sara", "Isaac", "Jacob", "José", "Moisés", "Rahab"], "scripture": "Hebreos 11:4-32", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/58/11#study=discover&v=58:11:4"}, {"id": 56, "number": "056", "difficulty": "Medio", "count_required": 4, "prompt": "Cartas bíblicas que llevan el nombre de una ciudad o región.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Romanos", "1 Corintios", "2 Corintios", "Gálatas", "Efesios", "Filipenses", "Colosenses", "1 Tesalonicenses", "2 Tesalonicenses"], "scripture": "Romanos 1:7; Gálatas 1:2; Filipenses 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/45/1#study=discover&v=45:1:7"}, {"id": 57, "number": "057", "difficulty": "Medio", "count_required": 4, "prompt": "Milagros realizados mediante los profetas Elías o Eliseo.", "category": "RELATOS Y LUGARES", "sample_answers": ["Harina y aceite que no se acababan", "Resurrección del hijo de la viuda de Sarepta", "Fuego de Jehová en el monte Carmelo", "Dividir las aguas del Jordán con el manto", "Curación de la lepra de Naamán", "Hacer flotar el hierro de un hacha"], "scripture": "1 Reyes 17:14-23; 18:38; 2 Reyes 2:8; 5:14; 6:6", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/11/18#study=discover&v=11:18:38"}, {"id": 58, "number": "058", "difficulty": "Medio", "count_required": 4, "prompt": "Cualidades de la sabiduría de arriba según Santiago 3:17.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Pura", "Pacífica", "Razonable", "Lista para obedecer", "Llena de misericordia", "Llena de buenos frutos", "Imparcial", "No es hipócrita"], "scripture": "Santiago 3:17", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/59/3#study=discover&v=59:3:17"}, {"id": 59, "number": "059", "difficulty": "Medio", "count_required": 4, "prompt": "Pastores de ovejas mencionados en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Abel", "Abrahán", "Isaac", "Jacob", "Raquel", "Moisés", "David", "Amós"], "scripture": "Génesis 4:2; 29:9; Éxodo 3:1; 1 Samuel 16:11; Amós 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/3#study=discover&v=2:3:1"}, {"id": 60, "number": "060", "difficulty": "Medio", "count_required": 4, "prompt": "Libros de la Biblia que tienen un solo capítulo.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Abdías", "Filemón", "2 Juan", "3 Juan", "Judas"], "scripture": "Abdías 1; Filemón 1; 2 Juan 1; 3 Juan 1; Judas 1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/31/1#study=discover&v=31:1:1"}, {"id": 61, "number": "061", "difficulty": "Medio", "count_required": 4, "prompt": "Pruebas difíciles que sufrió Job manteniendo su integridad.", "category": "RELATOS Y LUGARES", "sample_answers": ["Perdió su ganado y sus siervos", "Murieron sus diez hijos", "Sufrió úlceras malignas desde la cabeza hasta los pies", "Su esposa le dijo que maldijera a Dios", "Sus tres compañeros lo acusaron injustamente"], "scripture": "Job 1:13-19; 2:7-9; 16:2", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/18/1#study=discover&v=18:1:13"}, {"id": 62, "number": "062", "difficulty": "Medio", "count_required": 4, "prompt": "Cosas que Jehová odia según Proverbios 6:16-19.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Ojos orgullosos", "Lengua mentirosa", "Manos que derraman sangre inocente", "Corazón que trama planes malvados", "Pies que corren rápido a la maldad", "Testigo falso que dice mentiras", "Todo el que siembra discordias entre hermanos"], "scripture": "Proverbios 6:16-19", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/20/6#study=discover&v=20:6:16"}, {"id": 63, "number": "063", "difficulty": "Medio", "count_required": 4, "prompt": "Mujeres discípulas o familiares que estuvieron cerca de Jesús.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["María (su madre)", "María Magdalena", "Marta", "María de Betania", "Juana", "Susana", "Salomé"], "scripture": "Lucas 8:1-3; Marcos 15:40; Juan 19:25", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/42/8#study=discover&v=42:8:1"}, {"id": 64, "number": "064", "difficulty": "Medio", "count_required": 4, "prompt": "Ciudades del antiguo Israel o Judá.", "category": "RELATOS Y LUGARES", "sample_answers": ["Jerusalén", "Belén", "Hebrón", "Jericó", "Samaria", "Nazaret", "Capernaúm", "Berseba", "Silo"], "scripture": "Josué 6:1; 1 Samuel 1:3; Mateo 2:1, 23", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/6/6#study=discover&v=6:6:1"}, {"id": 65, "number": "065", "difficulty": "Medio", "count_required": 4, "prompt": "Cartas bíblicas dirigidas a un cristiano específico.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["1 Timoteo", "2 Timoteo", "Tito", "Filemón", "3 Juan (a Gayo)"], "scripture": "1 Timoteo 1:2; Tito 1:4; Filemón 1; 3 Juan 1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/54/1#study=discover&v=54:1:2"}, {"id": 66, "number": "066", "difficulty": "Medio", "count_required": 4, "prompt": "Actitudes de la gente en los últimos días según 2 Timoteo 3.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Se amarán solo a sí mismos", "Amantes del dinero", "Fanfarrones y arrogantes", "Desobedientes a los padres", "Desagradecidos y desleales", "Sin cariño natural", "Sin autocontrol", "Amarán los placeres en vez de a Dios"], "scripture": "2 Timoteo 3:1-4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/55/3#study=discover&v=55:3:1"}, {"id": 67, "number": "067", "difficulty": "Medio", "count_required": 4, "prompt": "Sacerdotes o levitas mencionados por nombre en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Melquisedec", "Aarón", "Eleazar", "Finehás", "Elí", "Samuel", "Jehoiadá", "Esdras", "Zacarías (padre de Juan)"], "scripture": "Génesis 14:18; Éxodo 28:1; Esdras 7:1-5; Lucas 1:5", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/28#study=discover&v=2:28:1"}, {"id": 68, "number": "068", "difficulty": "Medio", "count_required": 4, "prompt": "Sucesos ocurridos durante el viaje de Israel por el desierto.", "category": "RELATOS Y LUGARES", "sample_answers": ["Jehová les dio maná del cielo", "Salió agua de la roca", "Recibieron la Ley en el monte Sinaí", "Construyeron el tabernáculo", "Enviaron a 12 espías a Canaán", "Brotó y dio almendras la vara de Aarón", "No se gastaron su ropa ni sus sandalias"], "scripture": "Éxodo 16:14, 15; Números 13:2; 17:8; Deuteronomio 29:5", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/4/17#study=discover&v=4:17:8"}, {"id": 69, "number": "069", "difficulty": "Medio", "count_required": 4, "prompt": "Lecciones sobre Jehová que aprendemos al observar la creación.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Su inmenso poder en las estrellas y galaxias", "Su sabiduría en el diseño del cuerpo humano", "Su generosidad en la variedad de alimentos", "Su amor por la belleza y los colores", "Su orden y precisión en las estaciones"], "scripture": "Salmo 19:1; 104:24; 139:14; Romanos 1:20", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/45/1#study=discover&v=45:1:20"}, {"id": 70, "number": "070", "difficulty": "Medio", "count_required": 4, "prompt": "Reyes o gobernantes extranjeros mencionados en relatos bíblicos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Faraón de Egipto", "Nabucodonosor", "Darío el medo", "Ciro de Persia", "Artajerjes", "Asuero", "César Augusto", "Poncio Pilato", "Félix", "Herodes Agripa II"], "scripture": "Éxodo 5:1; Daniel 2:1; Esdras 1:1; Ester 1:1; Hechos 26:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/27/2#study=discover&v=27:2:1"}, {"id": 71, "number": "071", "difficulty": "Medio", "count_required": 4, "prompt": "Libros de la Biblia que empiezan con la letra A o con la letra S.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Amós", "Abdías", "Ageo", "Apocalipsis", "Salmos", "Sofonías", "Santiago"], "scripture": "Salmo 1:1; Ageo 1:1; Santiago 1:1; Apocalipsis 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/37/1#study=discover&v=37:1:1"}, {"id": 72, "number": "072", "difficulty": "Medio", "count_required": 4, "prompt": "Árboles o plantas mencionados en las Escrituras.", "category": "RELATOS Y LUGARES", "sample_answers": ["Olivo", "Higuera", "Vid", "Cedro del Líbano", "Palmera", "Almendro", "Acacia", "Granado", "Mostaza"], "scripture": "Jueces 9:8-15; Salmo 92:12; Jeremías 1:11; Mateo 13:31", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/92#study=discover&v=19:92:12"}, {"id": 73, "number": "073", "difficulty": "Medio", "count_required": 4, "prompt": "Principios bíblicos para ser buenos amigos y pacificadores.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Amar en todo momento y ayudar en la angustia", "Ser rápidos para escuchar y lentos para hablar", "No devolver mal por mal a nadie", "Guardar confidencias y no calumniar", "Hablar siempre la verdad con bondad", "Perdonar las faltas con amor"], "scripture": "Proverbios 17:9, 17; Romanos 12:17, 18; Santiago 1:19", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/20/17#study=discover&v=20:17:17"}, {"id": 74, "number": "074", "difficulty": "Medio", "count_required": 4, "prompt": "Ángeles o grupos de criaturas espirituales fieles en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Miguel el arcángel", "Gabriel", "Querubines", "Serafines", "El ángel de Jehová"], "scripture": "Génesis 3:24; Isaías 6:2; Lucas 1:19, 26; Judas 9", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/42/1#study=discover&v=42:1:19"}, {"id": 75, "number": "075", "difficulty": "Medio", "count_required": 4, "prompt": "Oficios o trabajos que ejercieron personajes bíblicos.", "category": "RELATOS Y LUGARES", "sample_answers": ["Carpintero", "Pescador", "Pastor de ovejas", "Agricultor", "Fabricante de tiendas de campaña", "Alfarero", "Médico", "Copista (escriba)", "Cobrador de impuestos"], "scripture": "Mateo 4:18; 9:9; Marcos 6:3; Hechos 18:3; Colosenses 4:14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/18#study=discover&v=44:18:3"}, {"id": 76, "number": "076", "difficulty": "Medio", "count_required": 4, "prompt": "Libros escritos tras el regreso de los judíos desde Babilonia.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Esdras", "Nehemías", "Ester", "Ageo", "Zacarías", "Malaquías", "1 Crónicas", "2 Crónicas"], "scripture": "Esdras 1:1-3; Nehemías 1:1; Ageo 1:1; Zacarías 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/15/1#study=discover&v=15:1:1"}, {"id": 77, "number": "077", "difficulty": "Medio", "count_required": 4, "prompt": "Comparaciones con «Yo soy» que usó Jesús en el libro de Juan.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["El pan de la vida", "La luz del mundo", "La puerta de las ovejas", "El buen pastor", "La resurrección y la vida", "El camino, la verdad y la vida", "La vid verdadera"], "scripture": "Juan 6:35; 8:12; 10:7, 11; 11:25; 14:6; 15:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/14#study=discover&v=43:14:6"}, {"id": 78, "number": "078", "difficulty": "Medio", "count_required": 4, "prompt": "Compositores de salmos nombrados en el libro de los Salmos.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Moisés", "David", "Salomón", "Asaf", "Los hijos de Coré", "Hemán", "Etán"], "scripture": "Salmos 42, 72, 73, 88, 89 y 90", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/90#study=discover&v=19:90:1"}, {"id": 79, "number": "079", "difficulty": "Medio", "count_required": 4, "prompt": "Sucesos ocurridos en la fiesta de Pentecostés del año 33.", "category": "RELATOS Y LUGARES", "sample_answers": ["Sonó un ruido del cielo como un viento fuerte", "Aparecieron lenguas como de fuego", "Llenos de espíritu santo hablaron en otros idiomas", "El apóstol Pedro dio un discurso con las Escrituras", "Unas 3.000 personas se bautizaron ese día"], "scripture": "Hechos 2:1-4, 14, 41", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/2#study=discover&v=44:2:1"}, {"id": 80, "number": "080", "difficulty": "Medio", "count_required": 4, "prompt": "Pruebas de que la Biblia es inspirada por Dios.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["El cumplimiento exacto de sus profecías", "Su exactitud histórica y arqueológica", "Su armonía científica", "La unidad perfecta entre unos 40 escritores", "La sinceridad de sus escritores", "Su poder para cambiar vidas para bien"], "scripture": "Isaías 40:8, 22; 46:10; 2 Timoteo 3:16, 17; Hebreos 4:12", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/23/46#study=discover&v=23:46:10"}, {"id": 81, "number": "081", "difficulty": "Difícil", "count_required": 5, "prompt": "Jueces de Israel.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Otniel", "Ehúd", "Samgar", "Barac", "Gedeón", "Tolá", "Jaír", "Jefté", "Sansón", "Samuel"], "scripture": "Jueces 3:9, 15, 31; 4:6; 6:12; 10:1, 3; 11:1; 15:20; 1 Samuel 7:15", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/7/3#study=discover&v=7:3:9"}, {"id": 82, "number": "082", "difficulty": "Difícil", "count_required": 5, "prompt": "Reyes del reino de Judá.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Rehoboam", "Abías", "Asá", "Jehosafat", "Jehoás", "Uzías", "Jotán", "Acaz", "Ezequías", "Josías"], "scripture": "1 Reyes 14:21; 15:8, 11; 2 Crónicas 17:1; 26:1; 29:1; 34:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/14/17#study=discover&v=14:17:1"}, {"id": 83, "number": "083", "difficulty": "Difícil", "count_required": 5, "prompt": "Cartas que escribió el apóstol Pablo.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Romanos", "1 Corintios", "2 Corintios", "Gálatas", "Efesios", "Filipenses", "Colosenses", "1 Tesalonicenses", "1 Timoteo", "Tito"], "scripture": "Romanos 1:1; Efesios 1:1; 1 Timoteo 1:1; Filemón 1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/45/1#study=discover&v=45:1:1"}, {"id": 84, "number": "084", "difficulty": "Difícil", "count_required": 5, "prompt": "De los 12 libros de los llamados profetas menores.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Oseas", "Joel", "Amós", "Abdías", "Jonás", "Miqueas", "Nahúm", "Habacuc", "Sofonías", "Ageo"], "scripture": "Oseas 1:1 a Malaquías 1:1 (también Zacarías y Malaquías)", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/28/1#study=discover&v=28:1:1"}, {"id": 85, "number": "085", "difficulty": "Difícil", "count_required": 5, "prompt": "Ciudades mencionadas en el libro de Hechos.", "category": "RELATOS Y LUGARES", "sample_answers": ["Jerusalén", "Antioquía", "Filipos", "Tesalónica", "Berea", "Atenas", "Corinto", "Éfeso", "Cesarea", "Roma"], "scripture": "Hechos 11:26; 16:12; 17:1, 10, 16; 18:1; 19:1; 28:16", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/17#study=discover&v=44:17:10"}, {"id": 86, "number": "086", "difficulty": "Difícil", "count_required": 5, "prompt": "De las siete congregaciones de Apocalipsis capítulos 1 a 3.", "category": "RELATOS Y LUGARES", "sample_answers": ["Éfeso", "Esmirna", "Pérgamo", "Tiatira", "Sardis", "Filadelfia", "Laodicea"], "scripture": "Apocalipsis 1:11", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/1#study=discover&v=66:1:11"}, {"id": 87, "number": "087", "difficulty": "Difícil", "count_required": 5, "prompt": "Profetisas o mujeres con don de profecía en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Míriam", "Débora", "Huldá", "La esposa de Isaías", "Ana (hija de Fanuel)", "Las cuatro hijas solteras de Felipe"], "scripture": "Éxodo 15:20; Jueces 4:4; 2 Reyes 22:14; Isaías 8:3; Lucas 2:36; Hechos 21:9", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/7/4#study=discover&v=7:4:4"}, {"id": 88, "number": "088", "difficulty": "Difícil", "count_required": 5, "prompt": "Obras de la carne que debemos rechazar según Gálatas 5.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Inmoralidad sexual", "Impureza", "Conducta descarada", "Idolatría", "Espiritismo", "Enemistades y peleas", "Celos y arrebatos de ira", "Disputas y divisiones", "Envidias y borracheras"], "scripture": "Gálatas 5:19-21", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/48/5#study=discover&v=48:5:19"}, {"id": 89, "number": "089", "difficulty": "Difícil", "count_required": 5, "prompt": "Piedras preciosas mencionadas en Éxodo 28 o Apocalipsis 21.", "category": "RELATOS Y LUGARES", "sample_answers": ["Rubí", "Topacio", "Esmeralda", "Turquesa", "Zafiro", "Jaspe", "Ágata", "Amatista", "Crisólito", "Ónice"], "scripture": "Éxodo 28:17-20; Apocalipsis 21:19, 20", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/21#study=discover&v=66:21:19"}, {"id": 90, "number": "090", "difficulty": "Difícil", "count_required": 5, "prompt": "Guerreros valientes o jefes militares del rey David.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Joab", "Abisái", "Asahel", "Benaya", "Urías el hitita", "Joseb-Basébet", "Eleazar hijo de Dodó", "Samá"], "scripture": "2 Samuel 23:8-39", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/10/23#study=discover&v=10:23:8"}, {"id": 91, "number": "091", "difficulty": "Difícil", "count_required": 5, "prompt": "Aspectos del fruto del espíritu.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Amor", "Felicidad", "Paz", "Paciencia", "Amabilidad", "Bondad", "Fe", "Apacibilidad", "Autocontrol"], "scripture": "Gálatas 5:22, 23", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/48/5#study=discover&v=48:5:22"}, {"id": 92, "number": "092", "difficulty": "Difícil", "count_required": 5, "prompt": "Pueblos o naciones vecinas del antiguo Israel.", "category": "RELATOS Y LUGARES", "sample_answers": ["Filisteos", "Moabitas", "Amonitas", "Edomitas", "Madianitas", "Sirios", "Sidonios (fenicios)", "Amalequitas"], "scripture": "Jueces 3:1-5; 6:1; 10:6, 7", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/7/10#study=discover&v=7:10:6"}, {"id": 93, "number": "093", "difficulty": "Difícil", "count_required": 5, "prompt": "Antepasados de Jesús nombrados en Mateo capítulo 1.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Abrahán", "Isaac", "Jacob", "Judá", "Boaz", "Obed", "Jesé", "David", "Salomón", "Ezequías"], "scripture": "Mateo 1:1-16", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/1#study=discover&v=40:1:1"}, {"id": 94, "number": "094", "difficulty": "Difícil", "count_required": 5, "prompt": "Libros de las Escrituras Hebreas que NO están en el Pentateuco.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Josué", "Jueces", "Rut", "Salmos", "Proverbios", "Eclesiastés", "Isaías", "Jeremías", "Ezequiel", "Daniel"], "scripture": "Lucas 24:44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/42/24#study=discover&v=42:24:44"}, {"id": 95, "number": "095", "difficulty": "Difícil", "count_required": 5, "prompt": "Cualidades que debemos añadir a nuestra fe según 2 Pedro 1:5-7.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Virtud", "Conocimiento", "Autocontrol", "Aguante", "Devoción a Dios", "Cariño fraternal", "Amor"], "scripture": "2 Pedro 1:5-7", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/61/1#study=discover&v=61:1:5"}, {"id": 96, "number": "096", "difficulty": "Difícil", "count_required": 5, "prompt": "Fiestas o celebraciones sagradas de la Ley mosaica.", "category": "RELATOS Y LUGARES", "sample_answers": ["La Pascua", "La Fiesta de los Panes sin Levadura", "La Fiesta de las Semanas (Pentecostés)", "El Día del Toque de Trompeta", "El Día de la Expiación", "La Fiesta de las Cabañas (de la Recolección)"], "scripture": "Levítico 23:4-36", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/3/23#study=discover&v=3:23:4"}, {"id": 97, "number": "097", "difficulty": "Difícil", "count_required": 5, "prompt": "Cristianos a quienes Pablo envía saludos en Romanos capítulo 16.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Febe", "Prisca (Priscila)", "Áquila", "Epéneto", "María", "Andrónico", "Junias", "Rufo", "Urbano", "Apeles"], "scripture": "Romanos 16:1-15", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/45/16#study=discover&v=45:16:1"}, {"id": 98, "number": "098", "difficulty": "Difícil", "count_required": 5, "prompt": "Islas o provincias visitadas en los viajes del apóstol Pablo.", "category": "RELATOS Y LUGARES", "sample_answers": ["Chipre", "Galacia", "Macedonia", "Acaya", "Asia", "Creta", "Malta", "Rodas", "Sicilia"], "scripture": "Hechos 13:4; 16:9, 10; 18:12; 27:7; 28:1, 12", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/28#study=discover&v=44:28:1"}, {"id": 99, "number": "099", "difficulty": "Difícil", "count_required": 5, "prompt": "Rasgos de la nueva personalidad cristiana en Colosenses 3:12-15.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Tierna compasión", "Bondad", "Humildad", "Apacibilidad", "Paciencia", "Soportarse unos a otros", "Perdonarse con generosidad", "Amor (lazo de unión perfecto)", "Ser agradecidos"], "scripture": "Colosenses 3:12-15", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/51/3#study=discover&v=51:3:12"}, {"id": 100, "number": "100", "difficulty": "Difícil", "count_required": 5, "prompt": "Reyes del reino norteño de diez tribus de Israel.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Jeroboán", "Nadab", "Baasá", "Elá", "Omrí", "Acab", "Jehoram", "Jehú", "Jehoás", "Oseas"], "scripture": "1 Reyes 12:20; 15:25, 33; 16:23, 29; 2 Reyes 9:2; 17:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/11/12#study=discover&v=11:12:20"}, {"id": 101, "number": "101", "difficulty": "Difícil", "count_required": 5, "prompt": "Libros de la Biblia cuyo nombre termina en la letra S.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Génesis", "Números", "Jueces", "Esdras", "Nehemías", "Salmos", "Proverbios", "Hechos", "Romanos", "Hebreos"], "scripture": "Génesis 1:1; Salmo 1:1; Hechos 1:1; Hebreos 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/1#study=discover&v=44:1:1"}, {"id": 102, "number": "102", "difficulty": "Difícil", "count_required": 5, "prompt": "Puertas de la muralla de Jerusalén reparadas en Nehemías 3.", "category": "RELATOS Y LUGARES", "sample_answers": ["Puerta de las Ovejas", "Puerta del Pescado", "Puerta de la Ciudad Vieja", "Puerta del Valle", "Puerta de los Montones de Ceniza", "Puerta de la Fuente", "Puerta del Agua", "Puerta de los Caballos"], "scripture": "Nehemías 3:1, 3, 6, 13-15, 26, 28", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/16/3#study=discover&v=16:3:1"}, {"id": 103, "number": "103", "difficulty": "Difícil", "count_required": 5, "prompt": "Profecías mesiánicas que se cumplieron en la vida y muerte de Jesús.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Nació en Belén (Miqueas 5:2)", "Entró en Jerusalén sobre un burro (Zacarías 9:9)", "Traicionado por 30 piezas de plata (Zacarías 11:12)", "Echaron suertes sobre su ropa (Salmo 22:18)", "No le rompieron ningún hueso (Salmo 34:20)", "Fue enterrado con los ricos (Isaías 53:9)"], "scripture": "Mateo 2:5, 6; 21:4, 5; Juan 19:24, 36; Lucas 24:44", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/43/19#study=discover&v=43:19:36"}, {"id": 104, "number": "104", "difficulty": "Difícil", "count_required": 5, "prompt": "Hijos del rey David mencionados en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Amnón", "Quileab (Daniel)", "Absalón", "Adonías", "Sefatías", "Itream", "Salomón", "Natán"], "scripture": "2 Samuel 3:2-5; 5:14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/10/3#study=discover&v=10:3:2"}, {"id": 105, "number": "105", "difficulty": "Difícil", "count_required": 5, "prompt": "Potencias mundiales de la historia y la profecía bíblica.", "category": "RELATOS Y LUGARES", "sample_answers": ["Egipto", "Asiria", "Babilonia", "Medopersia", "Grecia", "Roma", "La potencia mundial angloamericana"], "scripture": "Daniel 2:37-40; 8:20, 21; Apocalipsis 17:10", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/17#study=discover&v=66:17:10"}, {"id": 106, "number": "106", "difficulty": "Difícil", "count_required": 5, "prompt": "Requisitos para los superintendentes según 1 Timoteo 3:2, 3.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Irreprochable", "Moderado en sus hábitos", "Tener buen juicio", "Ser ordenado", "Ser hospitalario", "Capacitado para enseñar", "Ser razonable y no violento", "No ser conflictivo ni amar el dinero"], "scripture": "1 Timoteo 3:2, 3", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/54/3#study=discover&v=54:3:2"}, {"id": 107, "number": "107", "difficulty": "Difícil", "count_required": 5, "prompt": "De los siete varones de buena reputación escogidos en Hechos 6:5.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Esteban", "Felipe", "Prócoro", "Nicanor", "Timón", "Parmenas", "Nicolás de Antioquía"], "scripture": "Hechos 6:5", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/6#study=discover&v=44:6:5"}, {"id": 108, "number": "108", "difficulty": "Difícil", "count_required": 5, "prompt": "Libros proféticos de las Escrituras Hebreas que empiezan con vocal.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Isaías", "Ezequiel", "Oseas", "Amós", "Abdías", "Ageo"], "scripture": "Isaías 1:1; Ezequiel 1:3; Oseas 1:1; Amós 1:1; Abdías 1; Ageo 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/26/1#study=discover&v=26:1:3"}, {"id": 109, "number": "109", "difficulty": "Difícil", "count_required": 5, "prompt": "Ocasiones en que Jesús resucitado se apareció a sus discípulos.", "category": "RELATOS Y LUGARES", "sample_answers": ["A María Magdalena junto a la tumba", "A las otras mujeres fieles", "A Simón Pedro", "A dos discípulos camino de Emaús", "A los apóstoles sin Tomás", "A los apóstoles estando Tomás presente", "En el mar de Galilea", "A más de 500 hermanos a la vez"], "scripture": "Lucas 24:13-34; Juan 20:14-29; 21:1; 1 Corintios 15:5-7", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/46/15#study=discover&v=46:15:5"}, {"id": 110, "number": "110", "difficulty": "Difícil", "count_required": 5, "prompt": "Promesas de Jesús «al que venza» en Apocalipsis capítulos 2 y 3.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Comer del árbol de la vida", "No sufrir daño de la muerte segunda", "Recibir del maná escondido y una piedrecita blanca", "Autoridad sobre las naciones", "Vestirse con prendas blancas", "Ser columna en el templo de Dios", "Sentarse con Jesús en su trono"], "scripture": "Apocalipsis 2:7, 11, 17, 26; 3:5, 12, 21", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/66/2#study=discover&v=66:2:7"}, {"id": 111, "number": "111", "difficulty": "Difícil", "count_required": 5, "prompt": "Secretarios, copistas o escribas nombrados en las Escrituras.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Safán", "Guemarías", "Elnatán", "Elisamá", "Baruc", "Esdras", "Tercio"], "scripture": "2 Reyes 22:3; Jeremías 36:4, 10, 12; Esdras 7:6; Romanos 16:22", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/24/36#study=discover&v=24:36:4"}, {"id": 112, "number": "112", "difficulty": "Difícil", "count_required": 5, "prompt": "Tipos de ofrendas o sacrificios regulados en el libro de Levítico.", "category": "RELATOS Y LUGARES", "sample_answers": ["Ofrenda quemada", "Ofrenda de grano", "Sacrificio de comunión", "Ofrenda por el pecado", "Ofrenda por la culpa", "Ofrenda mecida"], "scripture": "Levítico 1:3; 2:1; 3:1; 4:3; 5:15; 7:30", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/3/1#study=discover&v=3:1:3"}, {"id": 113, "number": "113", "difficulty": "Difícil", "count_required": 5, "prompt": "Libros de las Escrituras Griegas Cristianas que NO escribió Pablo.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Mateo", "Marcos", "Lucas", "Juan", "Hechos", "Santiago", "1 Pedro", "2 Pedro", "1 Juan", "Apocalipsis"], "scripture": "Hechos 1:1; Santiago 1:1; 1 Pedro 1:1; Apocalipsis 1:1", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/59/1#study=discover&v=59:1:1"}, {"id": 114, "number": "114", "difficulty": "Difícil", "count_required": 5, "prompt": "Rasgos de la señal compuesta de los últimos días.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Guerras de nación contra nación", "Escasez de alimentos", "Grandes terremotos", "Epidemias en un lugar tras otro", "Aumento de la maldad y enfriamiento del amor", "Predicación de las buenas noticias del Reino en toda la tierra"], "scripture": "Mateo 24:7-14; Lucas 21:10, 11", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/24#study=discover&v=40:24:7"}, {"id": 115, "number": "115", "difficulty": "Difícil", "count_required": 5, "prompt": "Siervos fieles de Dios que estuvieron encarcelados por su fe.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["José", "Micaías", "Jeremías", "Juan el Bautista", "Pedro", "Juan", "Pablo", "Silas", "Aristarco"], "scripture": "Génesis 39:20; 1 Reyes 22:27; Jeremías 37:15; Hechos 5:18; 16:23; Colosenses 4:10", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/44/16#study=discover&v=44:16:25"}, {"id": 116, "number": "116", "difficulty": "Difícil", "count_required": 5, "prompt": "Regiones o provincias recorridas durante el ministerio de Jesús.", "category": "RELATOS Y LUGARES", "sample_answers": ["Galilea", "Judea", "Samaria", "Perea (al otro lado del Jordán)", "Decápolis", "Fenicia (Tiro y Sidón)", "Región de Cesarea de Filipo"], "scripture": "Mateo 4:25; 15:21; 16:13; 19:1; Juan 4:3, 4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/40/4#study=discover&v=40:4:25"}, {"id": 117, "number": "117", "difficulty": "Difícil", "count_required": 5, "prompt": "Libros de la Biblia con nombres cortos de cinco letras o menos.", "category": "LIBROS DE LA BIBLIA", "sample_answers": ["Rut", "Job", "Ester", "Joel", "Amós", "Jonás", "Nahúm", "Ageo", "Mateo", "Tito"], "scripture": "Rut 1:1; Job 1:1; Ageo 1:1; Tito 1:1 (también Lucas, Juan y Judas)", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/8/1#study=discover&v=8:1:1"}, {"id": 118, "number": "118", "difficulty": "Difícil", "count_required": 5, "prompt": "Comparaciones que la Biblia usa para describir la Palabra de Dios.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["Lámpara para el pie y luz para el camino", "Espada de dos filos", "Leche pura de la palabra", "Alimento sólido", "Semilla que da fruto", "Espejo", "Fuego y martillo que destroza la roca"], "scripture": "Salmo 119:105; Jeremías 23:29; Lucas 8:11; Hebreos 4:12; 5:14; Santiago 1:23; 1 Pedro 2:2", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/119#study=discover&v=19:119:105"}, {"id": 119, "number": "119", "difficulty": "Difícil", "count_required": 5, "prompt": "Artesanos, médicos o trabajadores mencionados por nombre en la Biblia.", "category": "PERSONAJES BÍBLICOS", "sample_answers": ["Bezalel", "Oholiab", "Hiram", "Jesús (carpintero)", "Simón el curtidor", "Pablo", "Áquila", "Priscila", "Lidia", "Lucas (el médico amado)"], "scripture": "Éxodo 31:2, 6; Marcos 6:3; Hechos 10:6; 16:14; 18:2, 3; Colosenses 4:14", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/2/31#study=discover&v=2:31:2"}, {"id": 120, "number": "120", "difficulty": "Difícil", "count_required": 5, "prompt": "Cosas que desaparecerán para siempre bajo el Reino de Dios.", "category": "ENSEÑANZAS BÍBLICAS", "sample_answers": ["La muerte", "El lamento y la tristeza", "El llanto", "El dolor", "Las enfermedades", "Las guerras y las armas", "Los malvados", "La escasez de alimento"], "scripture": "Salmo 37:10; 46:9; 72:16; Isaías 33:24; Apocalipsis 21:4", "wol_url": "https://wol.jw.org/es/wol/b/r4/lp-s/nwt/19/46#study=discover&v=19:46:9"}];
+
+function pointsForCard(card) {
+  if (!card) return 10;
+  if (card.difficulty === "Difícil" || card.count_required >= 5) return 20;
+  if (card.difficulty === "Medio" || card.count_required === 4) return 15;
+  return 10;
+}
+
+/* =====================================================================
+   AUDIO WEBAUDIO (Tic-tac de 5 segundos, bocina de tiempo, timbre y acierto)
+   ===================================================================== */
+let audioCtx = null;
+let soundEnabled = true;
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊" : "🔇";
+}
+
+function playTone(type) {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === "tick") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.055);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now); osc.stop(now + 0.075);
+    } else if (type === "tickUrgent") {
+      osc.type = "square";
+      osc.frequency.setValueAtTime(1180, now);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.start(now); osc.stop(now + 0.095);
+    } else if (type === "timeup") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(310, now);
+      osc.frequency.linearRampToValueAtTime(185, now + 0.55);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+      osc.start(now); osc.stop(now + 0.64);
+    } else if (type === "buzz") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.08);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.35);
+    } else if (type === "correct") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      osc.frequency.setValueAtTime(1046.5, now + 0.24);
+      gain.gain.setValueAtTime(0.17, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+      osc.start(now); osc.stop(now + 0.5);
+    }
+  } catch (e) {}
+}
+
+/* =====================================================================
+   ESTADO BASE DEL JUEGO Y CRONÓMETRO CIRCULAR
+   ===================================================================== */
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let isFlipped = false;
+
+let timerDuration = 5; // 5, 7 o 10 s
+let timerEndTs = 0;
+let timerRaf = null;
+let lastWholeSecSpoken = -1;
+const RING_CIRC = 2 * Math.PI * 74; // ~464.96
+
+let teams = [
+  { name: "Equipo 1", score: 0 },
+  { name: "Equipo 2", score: 0 }
+];
+
+/* Estado Sala Multijugador */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const AVATARS = ["⏱️", "🦁", "🕊️", "👑", "🌿", "⭐", "🐑", "⛵", "🔥", "🌈", "😊", "🙌"];
+let selectedAvatar = AVATARS[0];
+let mp = {
+  active: false,
+  role: null, // 'host' | 'player'
+  code: "",
+  myId: localStorage.getItem("jb_pid") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myName: localStorage.getItem("jb_pname") || "",
+  client: null,
+  roundId: "r_1",
+  players: {}, // pid -> { pid, name, avatar, score, buzzRank, wonRound, lastText }
+  buzzQueue: [], // [{ pid, name, avatar, ts }]
+  activeTurnPid: null,
+  roundWinnerPid: null,
+  roundWinnerPts: 0
+};
+localStorage.setItem("jb_pid", mp.myId);
+
+function initAvatarPicker() {
+  const grid = document.getElementById("joinAvatarGrid");
+  grid.innerHTML = AVATARS.map((av, idx) => `
+    <button type="button" class="avatar-opt ${idx === 0 ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</button>
+  `).join("");
+  if (mp.myName) {
+    document.getElementById("joinNameInput").value = mp.myName;
+    document.getElementById("hostNameInput").value = mp.myName;
+  }
+}
+function pickAvatar(av, btn) {
+  selectedAvatar = av;
+  document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+/* Marcador Local de Equipos */
+function renderTeams() {
+  const bar = document.getElementById("teamsBar");
+  const addBtn = document.getElementById("addTeamBtn");
+  if (mp.active) {
+    bar.innerHTML = `<div style="font-weight:800; color:#e0f4ff; font-size:0.9rem;">🌐 Modo Sala Activo — Cronómetro y puntajes sincronizados en vivo</div>`;
+    addBtn.style.display = "none";
+    return;
+  }
+  addBtn.style.display = "inline-flex";
+  const pts = pointsForCard(getCurrentCard());
+  bar.innerHTML = teams.map((t, idx) => `
+    <div class="team-chip">
+      <input class="team-name" value="${escapeHtml(t.name)}" onchange="teams[${idx}].name=this.value" aria-label="Nombre del equipo">
+      <button class="mini-btn" onclick="changeScore(${idx}, -5)" title="Restar 5 pts">-5</button>
+      <span class="team-score">${t.score}</span>
+      <button class="mini-btn plus" onclick="changeScore(${idx}, ${pts})" title="Sumar puntos de esta carta (+${pts})">+${pts}</button>
+    </div>
+  `).join("");
+}
+function changeScore(idx, delta) {
+  teams[idx].score = Math.max(0, teams[idx].score + delta);
+  renderTeams();
+}
+function addTeam() {
+  if (teams.length >= 5) return;
+  teams.push({ name: "Equipo " + (teams.length + 1), score: 0 });
+  renderTeams();
+}
+
+/* =====================================================================
+   CRONÓMETRO CIRCULAR ANIMADO
+   ===================================================================== */
+function setDuration(secs) {
+  if (mp.active && mp.role === "player") return;
+  timerDuration = secs;
+  [5, 7, 10].forEach(s => {
+    const el = document.getElementById("dur" + s);
+    if (el) el.classList.toggle("active", s === secs);
+  });
+  stopCountdown(true);
+  if (mp.active && mp.role === "host") broadcastRoomState();
+}
+
+function stopCountdown(resetVisual = true) {
+  if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = null; }
+  timerEndTs = 0;
+  lastWholeSecSpoken = -1;
+  const btn = document.getElementById("timerStartBtn");
+  btn.classList.remove("running");
+  btn.textContent = `▶ ¡YA! Iniciar ${timerDuration} s`;
+  if (resetVisual) {
+    updateRingVisual(timerDuration, timerDuration, false);
+  }
+}
+
+function toggleCountdown() {
+  if (mp.active && mp.role === "player") return;
+  if (timerEndTs > Date.now()) {
+    stopCountdown(true);
+    if (mp.active && mp.role === "host") broadcastRoomState();
+    return;
+  }
+  timerEndTs = Date.now() + timerDuration * 1000;
+  lastWholeSecSpoken = timerDuration;
+  playTone("tick");
+  startCountdownLoop();
+  if (mp.active && mp.role === "host") broadcastRoomState();
+}
+
+function startCountdownLoop() {
+  if (timerRaf) { cancelAnimationFrame(timerRaf); timerRaf = null; }
+  const btn = document.getElementById("timerStartBtn");
+  btn.classList.add("running");
+  btn.textContent = "⏹ Detener / Reiniciar";
+
+  const frame = () => {
+    const now = Date.now();
+    const remMs = Math.max(0, timerEndTs - now);
+    const remSec = remMs / 1000;
+    const wholeSec = Math.ceil(remSec);
+
+    if (wholeSec < lastWholeSecSpoken && wholeSec > 0) {
+      lastWholeSecSpoken = wholeSec;
+      playTone(wholeSec <= 2 ? "tickUrgent" : "tick");
+    }
+
+    updateRingVisual(remSec, timerDuration, true);
+
+    if (remMs <= 0) {
+      timerEndTs = 0;
+      timerRaf = null;
+      lastWholeSecSpoken = -1;
+      playTone("timeup");
+      btn.classList.remove("running");
+      btn.textContent = `🔁 Repetir ${timerDuration} s`;
+      document.getElementById("ringSeconds").textContent = "0";
+      document.getElementById("ringSeconds").classList.add("urgent");
+      document.getElementById("ringSub").textContent = "¡TIEMPO!";
+      return;
+    }
+    timerRaf = requestAnimationFrame(frame);
+  };
+  timerRaf = requestAnimationFrame(frame);
+}
+
+function updateRingVisual(remSec, totalSec, isRunning) {
+  const prog = document.getElementById("ringProgress");
+  const secEl = document.getElementById("ringSeconds");
+  const subEl = document.getElementById("ringSub");
+
+  const ratio = Math.max(0, Math.min(1, remSec / (totalSec || 5)));
+  prog.style.strokeDasharray = RING_CIRC.toFixed(2);
+  prog.style.strokeDashoffset = (RING_CIRC * (1 - ratio)).toFixed(2);
+
+  if (ratio <= 0.35) prog.style.stroke = "#ef5350";
+  else if (ratio <= 0.65) prog.style.stroke = "#f6c945";
+  else prog.style.stroke = "#29b6f6";
+
+  const displayNum = isRunning ? Math.ceil(remSec) : totalSec;
+  secEl.textContent = String(displayNum);
+  secEl.classList.toggle("urgent", isRunning && displayNum <= 2);
+  subEl.textContent = isRunning ? (displayNum === 1 ? "segundo" : "segundos") : "listo";
+}
+
+/* =====================================================================
+   RENDERIZADO DE CARTA Y FILTROS
+   ===================================================================== */
+function getCurrentCard() {
+  return deck[currentIndex] || ALL_CARDS[0];
+}
+
+function renderCard(fromSync = false) {
+  const c = getCurrentCard();
+  const pts = pointsForCard(c);
+  if (!fromSync) {
+    isFlipped = false;
+    stopCountdown(true);
+  }
+  document.getElementById("card3d").classList.toggle("flipped", isFlipped);
+  document.getElementById("flipBtn").textContent = isFlipped ? "🔙 Volver al Reto" : "🔄 Ver Ejemplos TNM";
+
+  document.getElementById("frontNum").textContent = "N.° " + c.number;
+  document.getElementById("frontPts").textContent = `⏱️ +${pts} pts`;
+
+  const diffEl = document.getElementById("frontDiff");
+  diffEl.textContent = c.difficulty.toUpperCase();
+  diffEl.className = "diff-pill diff-" + c.difficulty;
+
+  document.getElementById("frontMenciona").textContent = `MENCIONA ${c.count_required}`;
+  document.getElementById("frontPrompt").textContent = c.prompt;
+  document.getElementById("frontCategory").textContent = c.category;
+
+  document.getElementById("backNum").textContent = `Carta N.° ${c.number} • ${c.difficulty}`;
+  document.getElementById("backCat").textContent = c.category;
+  document.getElementById("backPromptRecap").textContent = `Menciona ${c.count_required}: ${c.prompt}`;
+  document.getElementById("backAnswersGrid").innerHTML = (c.sample_answers || [])
+    .map(ans => `<span class="ans-chip">✓ ${escapeHtml(ans)}</span>`).join("");
+  document.getElementById("backScripture").textContent = "📖 " + c.scripture;
+  document.getElementById("backWol").href = c.wol_url || "https://wol.jw.org/es";
+
+  document.getElementById("progressText").textContent = `Carta ${currentIndex + 1} de ${deck.length} (N.° ${c.number} • ${c.difficulty})`;
+
+  const awardBtn = document.getElementById("awardTurnBtn");
+  if (awardBtn) awardBtn.textContent = `✅ ¡Reto superado! (+${pts})`;
+
+  renderTeams();
+
+  if (!fromSync && mp.active && mp.role === "host") {
+    startNewMultiplayerRound();
+    broadcastRoomState();
+  }
+}
+
+function flipCard() {
+  if (mp.active && mp.role === "player") return;
+  isFlipped = !isFlipped;
+  document.getElementById("card3d").classList.toggle("flipped", isFlipped);
+  document.getElementById("flipBtn").textContent = isFlipped ? "🔙 Volver al Reto" : "🔄 Ver Ejemplos TNM";
+  if (isFlipped && timerEndTs > Date.now()) {
+    stopCountdown(false);
+  }
+  if (mp.active && mp.role === "host") broadcastRoomState();
+}
+
+function nextCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function shuffleDeck() {
+  if (mp.active && mp.role === "player") return;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+function applyFilters() {
+  if (mp.active && mp.role === "player") return;
+  const diffVal = document.getElementById("diffFilter").value;
+  const catVal = document.getElementById("catFilter").value;
+  deck = ALL_CARDS.filter(c =>
+    (diffVal === "ALL" || c.difficulty === diffVal) &&
+    (catVal === "ALL" || c.category === catVal)
+  );
+  if (!deck.length) deck = [...ALL_CARDS];
+  currentIndex = 0;
+  renderCard();
+}
+document.getElementById("diffFilter").addEventListener("change", applyFilters);
+document.getElementById("catFilter").addEventListener("change", applyFilters);
+
+/* =====================================================================
+   SALA MULTIJUGADOR EN TIEMPO REAL (MQTT sobre WebSockets TLS)
+   Tópicos: esp-jb/q3/<CODE>/state y esp-jb/q3/<CODE>/event
+   ===================================================================== */
+const CHARS_BROKER0 = "ABCDEFGHJKLMN";
+const CHARS_BROKER1 = "PQRSTUVWXYZ";
+const CHARS_REST = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateRoomCode(brokerIdx) {
+  const firstPool = brokerIdx === 0 ? CHARS_BROKER0 : CHARS_BROKER1;
+  let code = firstPool[Math.floor(Math.random() * firstPool.length)];
+  for (let i = 0; i < 3; i++) {
+    code += CHARS_REST[Math.floor(Math.random() * CHARS_REST.length)];
+  }
+  return code;
+}
+
+function getBrokerForCode(code) {
+  const first = (code || "A")[0].toUpperCase();
+  return CHARS_BROKER1.includes(first) ? BROKERS[1] : BROKERS[0];
+}
+
+function topicState(code) { return `esp-jb/q3/${code}/state`; }
+function topicEvent(code) { return `esp-jb/q3/${code}/event`; }
+
+function openRoomModal() {
+  if (mp.active) {
+    openInviteModal();
+    return;
+  }
+  document.getElementById("roomStatusMsg").style.display = "none";
+  document.getElementById("roomModal").classList.add("open");
+}
+function closeRoomModal() {
+  document.getElementById("roomModal").classList.remove("open");
+}
+function switchRoomTab(tab) {
+  document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+  document.getElementById("tabHostBtn").classList.toggle("active", tab === "host");
+  document.getElementById("joinTabPane").style.display = tab === "join" ? "flex" : "none";
+  document.getElementById("hostTabPane").style.display = tab === "host" ? "flex" : "none";
+  document.getElementById("roomStatusMsg").style.display = "none";
+}
+
+function showRoomError(msg) {
+  const el = document.getElementById("roomStatusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function connectMqttClient(brokerUrl, onReady, onFail) {
+  if (typeof mqtt === "undefined") {
+    onFail("Cargando librería de conexión... intenta de nuevo en 2 segundos.");
+    return;
+  }
+  let settled = false;
+  const client = mqtt.connect(brokerUrl, {
+    clientId: "jb3_" + Math.random().toString(36).slice(2, 10),
+    clean: true,
+    connectTimeout: 5000,
+    reconnectPeriod: 2500,
+    timerVariant: "native"
+  });
+  const timer = setTimeout(() => {
+    if (!settled) {
+      settled = true;
+      try { client.end(true); } catch (e) {}
+      onFail("Tiempo de espera agotado.");
+    }
+  }, 5500);
+
+  client.on("connect", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      onReady(client);
+    }
+  });
+  client.on("error", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      try { client.end(true); } catch (e) {}
+      onFail("Error de red.");
+    }
+  });
+}
+
+function createRoomNow() {
+  const hostName = (document.getElementById("hostNameInput").value || "Anfitrión").trim();
+  localStorage.setItem("jb_pname", hostName);
+  const btn = document.getElementById("connectHostBtn");
+  btn.disabled = true;
+  btn.textContent = "Conectando sala en vivo...";
+
+  const tryCreate = (brokerIdx) => {
+    const code = generateRoomCode(brokerIdx);
+    connectMqttClient(BROKERS[brokerIdx], (client) => {
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Sala Nueva Ahora";
+      setupHostSession(client, code, hostName);
+    }, () => {
+      if (brokerIdx === 0) {
+        tryCreate(1);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Crear Sala Nueva Ahora";
+        alert("No fue posible conectar con el servidor de salas. Verifica tu conexión a internet.");
+      }
+    });
+  };
+  tryCreate(0);
+}
+
+function setupHostSession(client, code, hostName) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "host";
+  mp.code = code;
+  mp.myName = hostName;
+  mp.client = client;
+  mp.players = {};
+  mp.buzzQueue = [];
+  mp.activeTurnPid = null;
+  mp.roundWinnerPid = null;
+  mp.roundWinnerPts = 0;
+  startNewMultiplayerRound();
+
+  client.subscribe(topicEvent(code), { qos: 0 });
+  client.on("message", (topic, payload) => {
+    if (topic !== topicEvent(code)) return;
+    try {
+      const ev = JSON.parse(payload.toString());
+      handleHostIncomingEvent(ev);
+    } catch (e) {}
+  });
+
+  applyMultiplayerUI();
+  closeRoomModal();
+  broadcastRoomState();
+  openInviteModal();
+}
+
+function startNewMultiplayerRound() {
+  const c = getCurrentCard();
+  mp.roundId = `r3_${c.id}_${Date.now()}`;
+  mp.buzzQueue = [];
+  mp.roundWinnerPid = null;
+  mp.roundWinnerPts = 0;
+  Object.values(mp.players).forEach(p => {
+    p.buzzRank = 0;
+    p.wonRound = false;
+    p.lastText = "";
+  });
+  renderTurnBanner();
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function pickRandomTurn() {
+  if (!mp.active || mp.role !== "host") return;
+  const pids = Object.keys(mp.players);
+  if (!pids.length) {
+    alert("Aún no hay jugadores conectados. Comparte el código o QR de la sala.");
+    return;
+  }
+  const pool = pids.length > 1 ? pids.filter(id => id !== mp.activeTurnPid) : pids;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  setActiveTurn(chosen);
+}
+
+function setActiveTurn(pid) {
+  if (!mp.active || mp.role !== "host") return;
+  if (!mp.players[pid]) return;
+  mp.activeTurnPid = pid;
+  mp.roundWinnerPid = null;
+  playTone("buzz");
+  renderTurnBanner();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function assignFirstBuzzer() {
+  if (!mp.active || mp.role !== "host" || !mp.buzzQueue.length) return;
+  const first = mp.buzzQueue[0];
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => p.buzzRank = 0);
+  setActiveTurn(first.pid);
+  renderBuzzBanner();
+}
+
+function judgeTurn(passed) {
+  if (!mp.active || mp.role !== "host" || !mp.activeTurnPid) return;
+  const p = mp.players[mp.activeTurnPid];
+  if (!p) return;
+  stopCountdown(false);
+  if (passed) {
+    const pts = pointsForCard(getCurrentCard());
+    p.score = (p.score || 0) + pts;
+    p.wonRound = true;
+    mp.roundWinnerPid = p.pid;
+    mp.roundWinnerPts = pts;
+    playTone("correct");
+  } else {
+    mp.activeTurnPid = null;
+  }
+  renderTurnBanner();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function handleHostIncomingEvent(ev) {
+  if (!ev || !ev.type) return;
+  if (ev.type === "join" && ev.pid) {
+    const existing = mp.players[ev.pid];
+    mp.players[ev.pid] = {
+      pid: ev.pid,
+      name: (ev.name || "Jugador").slice(0, 22),
+      avatar: ev.avatar || "⏱️",
+      score: existing ? existing.score : 0,
+      buzzRank: existing ? existing.buzzRank : 0,
+      wonRound: existing ? existing.wonRound : false,
+      lastText: existing ? existing.lastText : ""
+    };
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "leave" && ev.pid) {
+    delete mp.players[ev.pid];
+    if (mp.activeTurnPid === ev.pid) mp.activeTurnPid = null;
+    renderTurnBanner();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "buzz" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid];
+    if (!p) return;
+    if (!mp.buzzQueue.some(b => b.pid === ev.pid)) {
+      mp.buzzQueue.push({ pid: ev.pid, name: p.name, avatar: p.avatar, ts: Date.now() });
+      p.buzzRank = mp.buzzQueue.length;
+      if (mp.buzzQueue.length === 1) {
+        playTone("buzz");
+        if (!mp.activeTurnPid) mp.activeTurnPid = ev.pid;
+      }
+      renderTurnBanner();
+      renderBuzzBanner();
+      renderMpPlayers();
+      broadcastRoomState();
+    }
+  } else if (ev.type === "answer" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid];
+    if (!p) return;
+    p.lastText = (ev.text || "").slice(0, 120);
+    if (!mp.activeTurnPid) mp.activeTurnPid = ev.pid;
+    renderTurnBanner();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "react" && ev.emoji) {
+    spawnFloatingReaction(ev.emoji, ev.name || "");
+  }
+}
+
+function broadcastRoomState() {
+  if (!mp.active || mp.role !== "host" || !mp.client) return;
+  const c = getCurrentCard();
+  const state = {
+    v: 1,
+    ts: Date.now(),
+    code: mp.code,
+    cardId: c.id,
+    cardPos: currentIndex + 1,
+    deckLen: deck.length,
+    flipped: isFlipped,
+    timerDur: timerDuration,
+    timerEnd: timerEndTs,
+    roundId: mp.roundId,
+    activeTurnPid: mp.activeTurnPid,
+    roundWinnerPid: mp.roundWinnerPid,
+    roundWinnerPts: mp.roundWinnerPts,
+    buzzFirst: mp.buzzQueue[0] || null,
+    players: mp.players
+  };
+  mp.client.publish(topicState(mp.code), JSON.stringify(state), { qos: 1, retain: true });
+}
+
+/* Unirse como Jugador desde Celular */
+function joinRoomNow() {
+  const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+  const name = (document.getElementById("joinNameInput").value || "").trim();
+  if (code.length !== 4) {
+    showRoomError("Escribe el código de 4 letras o números que aparece en la pantalla del anfitrión.");
+    return;
+  }
+  if (!name) {
+    showRoomError("Escribe tu nombre o familia para entrar a la sala.");
+    return;
+  }
+  localStorage.setItem("jb_pname", name);
+  const btn = document.getElementById("connectJoinBtn");
+  btn.disabled = true;
+  btn.textContent = "Entrando a la sala...";
+
+  const brokerUrl = getBrokerForCode(code);
+  connectMqttClient(brokerUrl, (client) => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    setupPlayerSession(client, code, name, selectedAvatar);
+  }, () => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    showRoomError("No se pudo conectar. Verifica tu conexión a internet e inténtalo de nuevo.");
+  });
+}
+
+let lastPlayerRoundId = "";
+
+function setupPlayerSession(client, code, name, avatar) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "player";
+  mp.code = code;
+  mp.myName = name;
+  mp.client = client;
+  mp.players = {};
+  mp.activeTurnPid = null;
+  mp.roundWinnerPid = null;
+  lastPlayerRoundId = "";
+
+  client.subscribe(topicState(code), { qos: 1 });
+  client.subscribe(topicEvent(code), { qos: 0 });
+
+  client.on("message", (topic, payload) => {
+    try {
+      const data = JSON.parse(payload.toString());
+      if (topic === topicState(code)) {
+        handlePlayerIncomingState(data);
+      } else if (topic === topicEvent(code) && data.type === "react") {
+        spawnFloatingReaction(data.emoji, data.name || "");
+      }
+    } catch (e) {}
+  });
+
+  const sendJoin = () => {
+    client.publish(topicEvent(code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: name,
+      avatar: avatar
+    }), { qos: 1 });
+  };
+  sendJoin();
+  client.on("reconnect", sendJoin);
+
+  applyMultiplayerUI();
+  closeRoomModal();
+}
+
+function handlePlayerIncomingState(st) {
+  if (!st || st.closed) {
+    alert("El anfitrión cerró la sala.");
+    leaveRoom(true);
+    return;
+  }
+  if (st.ts && (Date.now() - st.ts > 6 * 3600 * 1000)) return;
+
+  if (st.players && !st.players[mp.myId]) {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: selectedAvatar
+    }), { qos: 1 });
+  }
+
+  mp.players = st.players || {};
+  mp.buzzQueue = st.buzzFirst ? [st.buzzFirst] : [];
+  mp.activeTurnPid = st.activeTurnPid || null;
+  mp.roundWinnerPid = st.roundWinnerPid || null;
+  mp.roundWinnerPts = st.roundWinnerPts || 0;
+
+  const targetIdx = ALL_CARDS.findIndex(c => c.id === st.cardId);
+  if (targetIdx >= 0) {
+    deck = [...ALL_CARDS];
+    currentIndex = targetIdx;
+  }
+  isFlipped = !!st.flipped;
+
+  if (st.roundId !== lastPlayerRoundId) {
+    lastPlayerRoundId = st.roundId;
+    mp.roundId = st.roundId;
+    document.getElementById("playerAnswerInput").value = "";
+    document.getElementById("playerBuzzBtn").disabled = false;
+  }
+
+  renderCard(true);
+  document.getElementById("progressText").textContent = `Carta ${st.cardPos || 1} de ${st.deckLen || 120}`;
+
+  timerDuration = st.timerDur || 5;
+  const incomingEnd = st.timerEnd || 0;
+  if (incomingEnd > Date.now()) {
+    if (Math.abs(incomingEnd - timerEndTs) > 400) {
+      timerEndTs = incomingEnd;
+      lastWholeSecSpoken = Math.ceil((timerEndTs - Date.now()) / 1000);
+      startCountdownLoop();
+    }
+  } else {
+    stopCountdown(true);
+  }
+
+  // Feedback del jugador
+  const fb = document.getElementById("playerFeedback");
+  if (mp.roundWinnerPid === mp.myId) {
+    fb.className = "player-feedback right";
+    fb.textContent = `🎉 ¡Reto superado! Ganaste +${mp.roundWinnerPts || 10} puntos`;
+  } else if (mp.activeTurnPid === mp.myId) {
+    fb.className = "player-feedback turn";
+    fb.textContent = "🎤 ¡ES TU TURNO! Di tus respuestas rápido antes de que acabe el tiempo";
+  } else if (mp.roundWinnerPid && mp.players[mp.roundWinnerPid]) {
+    const w = mp.players[mp.roundWinnerPid];
+    fb.className = "player-feedback info";
+    fb.textContent = `✅ ${w.avatar} ${w.name} superó este reto (+${mp.roundWinnerPts || 10} pts)`;
+  } else {
+    fb.className = "player-feedback";
+    fb.textContent = "";
+  }
+
+  renderTurnBanner();
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function submitPlayerAnswer(e) {
+  e.preventDefault();
+  if (!mp.active || mp.role !== "player") return;
+  const inp = document.getElementById("playerAnswerInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  const fb = document.getElementById("playerFeedback");
+  fb.className = "player-feedback info";
+  fb.textContent = `📩 Respuestas enviadas al anfitrión: «${text}»`;
+
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "answer",
+    pid: mp.myId,
+    roundId: mp.roundId,
+    text: text
+  }), { qos: 1 });
+}
+
+function sendBuzz() {
+  if (!mp.active || mp.role !== "player") return;
+  document.getElementById("playerBuzzBtn").disabled = true;
+  playTone("buzz");
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "buzz",
+    pid: mp.myId,
+    roundId: mp.roundId
+  }), { qos: 1 });
+}
+
+function sendReaction(emoji) {
+  if (!mp.active || !mp.client) return;
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "react",
+    pid: mp.myId,
+    name: mp.myName,
+    emoji: emoji
+  }), { qos: 0 });
+  if (mp.role === "host") spawnFloatingReaction(emoji, mp.myName);
+}
+
+function spawnFloatingReaction(emoji, name) {
+  const wrap = document.getElementById("floatingReactions");
+  const el = document.createElement("div");
+  el.className = "float-emoji";
+  el.style.right = (Math.floor(Math.random() * 50)) + "px";
+  el.textContent = name ? `${emoji} ${name}` : emoji;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2700);
+}
+
+function clearBuzz() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => p.buzzRank = 0);
+  renderBuzzBanner();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function adjustPlayerScore(pid, delta) {
+  if (!mp.active || mp.role !== "host") return;
+  const p = mp.players[pid];
+  if (!p) return;
+  p.score = Math.max(0, (p.score || 0) + delta);
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function resetMultiplayerScores() {
+  if (!mp.active || mp.role !== "host") return;
+  Object.values(mp.players).forEach(p => { p.score = 0; });
+  renderMpPlayers();
+  broadcastRoomState();
+  renderPodium();
+}
+
+function renderTurnBanner() {
+  const whoEl = document.getElementById("turnWhoText");
+  const judgeBtns = document.getElementById("hostJudgeBtns");
+  const subStrip = document.getElementById("submittedAnswerStrip");
+  const pts = pointsForCard(getCurrentCard());
+
+  if (mp.roundWinnerPid && mp.players[mp.roundWinnerPid]) {
+    const w = mp.players[mp.roundWinnerPid];
+    whoEl.textContent = `🎉 ¡Reto superado por ${w.avatar} ${w.name}! (+${mp.roundWinnerPts || pts} pts)`;
+    judgeBtns.style.display = "none";
+  } else if (mp.activeTurnPid && mp.players[mp.activeTurnPid]) {
+    const p = mp.players[mp.activeTurnPid];
+    whoEl.textContent = `🎤 En turno ahora: ${p.avatar} ${p.name}`;
+    judgeBtns.style.display = mp.role === "host" ? "flex" : "none";
+    const awardBtn = document.getElementById("awardTurnBtn");
+    if (awardBtn) awardBtn.textContent = `✅ ¡Reto superado! (+${pts})`;
+  } else {
+    whoEl.textContent = mp.role === "host"
+      ? "🎯 Pulsa «🎲 Turno al azar», toca un jugador o espera a que alguien pulse «🔔 ¡Acepto el reto!»"
+      : "⏳ Esperando asignación de turno o toca «🔔 ¡Acepto el reto!»";
+    judgeBtns.style.display = "none";
+  }
+
+  // Mostrar respuestas enviadas por texto en esta ronda
+  const withText = Object.values(mp.players).filter(p => p.lastText);
+  if (withText.length) {
+    subStrip.innerHTML = "📩 <strong>Respuestas escritas:</strong> " + withText
+      .map(p => `${p.avatar} <strong>${escapeHtml(p.name)}:</strong> «${escapeHtml(p.lastText)}»`)
+      .join(" &nbsp;|&nbsp; ");
+    subStrip.classList.add("visible");
+  } else {
+    subStrip.classList.remove("visible");
+  }
+}
+
+function renderBuzzBanner() {
+  const b = document.getElementById("buzzBanner");
+  const first = mp.buzzQueue[0];
+  if (!first) {
+    b.classList.remove("visible");
+    return;
+  }
+  document.getElementById("buzzText").textContent = `🔔 ¡Aceptó el reto primero: ${first.avatar} ${first.name}!`;
+  b.classList.add("visible");
+}
+
+function renderMpPlayers() {
+  const strip = document.getElementById("mpPlayersStrip");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  document.getElementById("mpCountLabel").textContent =
+    list.length === 0
+      ? "Esperando jugadores..."
+      : `${list.length} ${list.length === 1 ? 'jugador conectado' : 'jugadores conectados'}`;
+
+  if (!list.length) {
+    strip.innerHTML = `<span style="font-size:0.85rem; opacity:0.88;">Comparte el código <strong>${mp.code}</strong> o el código QR para que los hermanos entren desde sus celulares.</span>`;
+    return;
+  }
+
+  strip.innerHTML = list.map(p => {
+    let cls = "mp-player-chip";
+    if (mp.role === "host") cls += " clickable";
+    if (p.wonRound) cls += " won-round";
+    else if (mp.activeTurnPid === p.pid) cls += " active-turn";
+    else if (p.buzzRank === 1) cls += " buzzed-first";
+
+    const icon = p.wonRound ? "✅" : (mp.activeTurnPid === p.pid ? "🎤" : (p.buzzRank === 1 ? "🔔" : ""));
+    const clickAttr = mp.role === "host" ? `onclick="setActiveTurn('${p.pid}')" title="Dar el turno a ${escapeHtml(p.name)}"` : "";
+    const hostBtns = mp.role === "host"
+      ? `<button class="mp-host-mini minus" onclick="event.stopPropagation();adjustPlayerScore('${p.pid}', -5)">-5</button>
+         <button class="mp-host-mini" onclick="event.stopPropagation();adjustPlayerScore('${p.pid}', 5)">+5</button>`
+      : "";
+
+    return `
+      <div class="${cls}" ${clickAttr}>
+        <span>${p.avatar || '⏱️'}</span>
+        <span>${escapeHtml(p.name)}</span>
+        ${icon ? `<span>${icon}</span>` : ''}
+        <span class="mp-p-score">${p.score || 0}</span>
+        ${hostBtns}
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function applyMultiplayerUI() {
+  const topBtn = document.getElementById("roomTopBtn");
+  const banner = document.getElementById("mpBanner");
+  const playerPanel = document.getElementById("playerPanel");
+  const hostActionBar = document.getElementById("hostActionBar");
+
+  if (!mp.active) {
+    topBtn.textContent = "🌐 Sala Online";
+    topBtn.classList.remove("active-room");
+    banner.classList.remove("visible");
+    playerPanel.classList.remove("visible");
+    hostActionBar.style.display = "flex";
+    document.querySelectorAll(".host-only-ctrl").forEach(el => el.style.display = "");
+    renderTeams();
+    return;
+  }
+
+  topBtn.textContent = `🟢 Sala ${mp.code}`;
+  topBtn.classList.add("active-room");
+  banner.classList.add("visible");
+  document.getElementById("mpCodeDisplay").textContent = mp.code;
+  document.getElementById("mpRoleLabel").textContent = mp.role === "host" ? "👑 Anfitrión • Sala:" : "📱 Jugador • Sala:";
+
+  const isPlayer = mp.role === "player";
+  playerPanel.classList.toggle("visible", isPlayer);
+  hostActionBar.style.display = isPlayer ? "none" : "flex";
+  document.querySelectorAll(".host-only-ctrl").forEach(el => {
+    el.style.display = isPlayer ? "none" : "";
+  });
+
+  renderTeams();
+  renderTurnBanner();
+  renderMpPlayers();
+}
+
+function leaveRoom(silent = false) {
+  if (!mp.active) return;
+  if (!silent && !confirm("¿Deseas salir de la sala multijugador?")) return;
+  try {
+    if (mp.client) {
+      if (mp.role === "host") {
+        mp.client.publish(topicState(mp.code), JSON.stringify({ closed: true, ts: Date.now() }), { qos: 1, retain: true });
+      } else {
+        mp.client.publish(topicEvent(mp.code), JSON.stringify({ type: "leave", pid: mp.myId }), { qos: 0 });
+      }
+      mp.client.end(true);
+    }
+  } catch (e) {}
+  mp.active = false;
+  mp.role = null;
+  mp.code = "";
+  mp.client = null;
+  mp.players = {};
+  mp.buzzQueue = [];
+  mp.activeTurnPid = null;
+  mp.roundWinnerPid = null;
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.history.replaceState({}, document.title, cleanUrl);
+  applyMultiplayerUI();
+  renderCard();
+}
+
+/* Invitación QR + WhatsApp */
+function getShareableRoomUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?sala=${mp.code}`;
+}
+function openInviteModal() {
+  if (!mp.active) return;
+  document.getElementById("inviteCodeBig").textContent = mp.code;
+  const url = getShareableRoomUrl();
+  const qrBox = document.getElementById("qrContainer");
+  qrBox.innerHTML = "";
+  if (typeof qrcode !== "undefined") {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    qrBox.innerHTML = qr.createSvgTag(5, 4);
+  }
+  document.getElementById("inviteModal").classList.add("open");
+}
+function closeInviteModal() {
+  document.getElementById("inviteModal").classList.remove("open");
+}
+function copyRoomLink() {
+  const url = getShareableRoomUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("copyLinkBtn");
+    btn.textContent = "✅ ¡Enlace copiado!";
+    setTimeout(() => { btn.textContent = "🔗 Copiar enlace directo de la sala"; }, 2200);
+  });
+}
+function shareWhatsAppInvite() {
+  const url = getShareableRoomUrl();
+  const text = `⏱️ ¡Únete a nuestra sala de *Desafío de los 5 Segundos — Edición Bíblica*!\n🔑 Código de sala: *${mp.code}*\n👉 Entra directo desde tu celular aquí:\n${url}`;
+  if (navigator.share) {
+    navigator.share({ title: "Desafío de los 5 Segundos — Edición Bíblica", text: text, url: url }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+}
+
+/* Podio / Tabla de Posiciones */
+function openPodiumModal() {
+  renderPodium();
+  document.getElementById("podiumModal").classList.add("open");
+}
+function closePodiumModal() {
+  document.getElementById("podiumModal").classList.remove("open");
+}
+function renderPodium() {
+  const box = document.getElementById("podiumList");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  if (!list.length) {
+    box.innerHTML = `<p style="text-align:center; color:#36527a; font-weight:700;">Aún no hay jugadores en la sala.</p>`;
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  box.innerHTML = list.map((p, idx) => `
+    <div class="podium-row rank-${idx + 1}">
+      <span>${medals[idx] || (idx + 1) + '.'} ${p.avatar || '⏱️'} ${escapeHtml(p.name)}</span>
+      <span>${p.score || 0} pts</span>
+    </div>
+  `).join("");
+}
+
+/* Catálogo de las 120 Cartas */
+function openCatalog() {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("catalogModal").classList.add("open");
+  renderCatalog();
+}
+function closeCatalog() {
+  document.getElementById("catalogModal").classList.remove("open");
+}
+function renderCatalog() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const filtered = ALL_CARDS.filter(c =>
+    !q ||
+    c.prompt.toLowerCase().includes(q) ||
+    c.category.toLowerCase().includes(q) ||
+    c.scripture.toLowerCase().includes(q) ||
+    c.number.includes(q) ||
+    (c.sample_answers || []).some(a => a.toLowerCase().includes(q))
+  );
+  document.getElementById("catalogGrid").innerHTML = filtered.map(c => `
+    <div class="cat-item" onclick="jumpToCard(${c.id})">
+      <div class="cat-item-top">
+        <span class="cat-num">N.° ${c.number} • Menciona ${c.count_required}</span>
+        <span class="cat-badge diff-${c.difficulty}">${c.difficulty}</span>
+      </div>
+      <div class="cat-prompt">${escapeHtml(c.prompt)}</div>
+      <div class="cat-ref">📖 ${escapeHtml(c.scripture)}</div>
+    </div>
+  `).join("");
+}
+function jumpToCard(id) {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("diffFilter").value = "ALL";
+  document.getElementById("catFilter").value = "ALL";
+  deck = [...ALL_CARDS];
+  currentIndex = deck.findIndex(c => c.id === id);
+  if (currentIndex < 0) currentIndex = 0;
+  closeCatalog();
+  renderCard();
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-backdrop.open")) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (mp.active && mp.role === "player") return;
+  if (e.key === "ArrowRight") nextCard();
+  else if (e.key === "ArrowLeft") prevCard();
+  else if (e.key === " ") { e.preventDefault(); toggleCountdown(); }
+  else if (e.key === "Enter") { e.preventDefault(); flipCard(); }
+});
+
+/* Auto-abrir modal de sala si entró por ?sala=XXXX, #sala o localStorage('open_room') */
+function checkUrlRoomParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get("sala") || "").trim().toUpperCase();
+  if (code && code.length === 4) {
+    document.getElementById("joinCodeInput").value = code;
+    switchRoomTab("join");
+    openRoomModal();
+    return;
+  }
+  if (window.location.hash === "#sala" || localStorage.getItem("open_room") === "1") {
+    localStorage.removeItem("open_room");
+    switchRoomTab("host");
+    openRoomModal();
+  }
+}
+
+initAvatarPicker();
+updateRingVisual(5, 5, false);
+renderCard();
+checkUrlRoomParam();
+</script>
+</body>
+</html>

@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Conversaciones Edificantes: Completa la Frase — Edición Bíblica</title>
+<meta name="description" content="100 cartas de conversación edificante en 5 categorías bíblicas (TNM 2019), con modo sala multijugador en tiempo real, muro de respuestas en vivo y PDF A4 imprimible.">
+<meta name="theme-color" content="#674ea7">
+<style>
+  :root {
+    --lav-deep: #4a357a;
+    --lav-royal: #674ea7;
+    --lav-card: #7d63ad;
+    --lav-mid: #967cc7;
+    --lav-pill: #e2d5f5;
+    --lav-soft: #f3ecfc;
+    --cream: #fdf7ee;
+    --cream-border: #f1e5d2;
+    --ink: #261942;
+    --ink-muted: #5c4984;
+    --wine: #8b0000;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, #ffffff 0%, rgba(255,255,255,0) 45%),
+      radial-gradient(circle at 85% 15%, #e8dcf8 0%, rgba(232,220,248,0) 48%),
+      linear-gradient(180deg, #f5effc 0%, #ebe1f8 52%, #f9f2e8 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 36px;
+    overflow-x: hidden;
+  }
+
+  /* Barra Superior */
+  .top-bar {
+    width: 100%;
+    max-width: 1120px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 28px rgba(103, 78, 167, 0.14);
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-link {
+    text-decoration: none;
+    background: var(--lav-soft);
+    color: var(--lav-deep);
+    border: 1.5px solid #d5c3f0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+  }
+  .home-link:hover { background: var(--lav-pill); transform: translateY(-1px); }
+  .brand-badge {
+    background: linear-gradient(135deg, #8b6fc0, #5e449b);
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(103, 78, 167, 0.28);
+    flex-shrink: 0;
+    padding: 5px;
+  }
+  .brand-badge svg { width: 100%; height: 100%; }
+  .brand h1 {
+    font-size: clamp(1.02rem, 2.3vw, 1.32rem);
+    line-height: 1.12;
+    color: var(--ink);
+    font-weight: 900;
+  }
+  .brand span {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  select, button, .btn-link {
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+  select {
+    background: #fff;
+    color: var(--ink);
+    padding: 8px 11px;
+    border: 1.5px solid #cbb8ea;
+    max-width: 220px;
+  }
+  .btn, .btn-link {
+    padding: 8px 13px;
+    background: #fff;
+    color: var(--lav-deep);
+    border: 1.5px solid #cbb8ea;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover, .btn-link:hover { background: var(--lav-soft); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #8267b6, #5e439c);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(94, 67, 156, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.07); color: #fff; }
+
+  .btn-warm {
+    background: linear-gradient(135deg, #9d6fe8, #7347c4);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(115, 71, 196, 0.28);
+  }
+  .btn-warm:hover { filter: brightness(1.07); color: #fff; }
+
+  .btn-room {
+    background: linear-gradient(135deg, #6d3fd1, #4a1fb8);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(88, 38, 196, 0.28);
+  }
+  .btn-room:hover { filter: brightness(1.08); color: #fff; }
+  .btn-room.active-room {
+    background: linear-gradient(135deg, #139a5a, #0b6e3f);
+    box-shadow: 0 4px 14px rgba(19, 154, 90, 0.35);
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #c94b63, #9e2a42);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(158, 42, 66, 0.24);
+  }
+  .btn-pdf:hover { filter: brightness(1.08); color: #fff; }
+
+  /* Banner Sala Multijugador */
+  .mp-banner {
+    width: 100%;
+    max-width: 1120px;
+    background: linear-gradient(135deg, #563d8d, #7459af);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.82);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(74, 53, 122, 0.26);
+  }
+  .mp-banner.visible { display: flex; }
+  .mp-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-room-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.16);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .mp-code-highlight {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    font-size: 1.05rem;
+  }
+  .dot-live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    display: inline-block;
+  }
+  .mp-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mp-player-chip {
+    background: rgba(255,255,255,0.94);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 5px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    border: 2px solid transparent;
+  }
+  .mp-player-chip.shared {
+    border-color: #a855f7;
+    background: #faf5ff;
+  }
+  .mp-player-chip.hand-up {
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+  .mp-player-chip.picked-now {
+    border-color: #10b981;
+    background: #ecfdf5;
+  }
+
+  /* Avisos de Mano Levantada y Turno al Azar */
+  .alert-strip {
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .alert-strip.visible { display: flex; animation: fadeIn 0.25s ease; }
+  .alert-hand {
+    background: linear-gradient(90deg, #fef3c7, #fde68a);
+    color: #78350f;
+  }
+  .alert-picked {
+    background: linear-gradient(90deg, #ede9fe, #ddd6fe);
+    color: #3b1d7a;
+    border: 1.5px solid #c4b5fd;
+  }
+
+  /* Anuncio local "¿Quién responde?" */
+  .family-turn-banner {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(135deg, #ffffff, #f6f0fd);
+    border: 2px solid #c9b4ec;
+    border-radius: 18px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(103, 78, 167, 0.14);
+  }
+  .family-turn-banner.visible { display: flex; animation: fadeIn 0.25s ease; }
+
+  /* Layout Principal (Carta Vertical + Paneles / Muro en Vivo) */
+  .workspace-grid {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .workspace-grid.with-wall {
+    display: grid;
+    grid-template-columns: minmax(320px, 410px) 1fr;
+    align-items: start;
+    gap: 22px;
+  }
+  @media (max-width: 860px) {
+    .workspace-grid.with-wall {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Escenario de la Carta Vertical (Fiel a la foto de referencia) */
+  .card-stage {
+    width: 100%;
+    max-width: 370px;
+    perspective: 1500px;
+    margin: 2px auto 12px;
+  }
+  .vline-card-3d {
+    width: 100%;
+    aspect-ratio: 58 / 84;
+    min-height: 455px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vline-card-3d.flipped {
+    transform: rotateY(180deg);
+  }
+  .vline-card-3d.draw-anim {
+    animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardPop {
+    0% { opacity: 0.55; transform: translateY(10px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .vface {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    box-shadow:
+      0 20px 44px rgba(74, 53, 122, 0.25),
+      0 4px 12px rgba(74, 53, 122, 0.12);
+    user-select: none;
+  }
+
+  /* FRENTE: Marco lavanda real (#7d63ad) + interior crema cálido (#fdf7ee) */
+  .vface-front {
+    background: linear-gradient(160deg, #866cb7 0%, #7358a4 100%);
+    padding: 15px;
+    display: flex;
+  }
+  .vface-front-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--cream);
+    border-radius: 19px;
+    padding: 22px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: inset 0 0 0 1px rgba(125, 99, 173, 0.12);
+  }
+  .vf-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .vf-number {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.8px;
+    line-height: 1;
+  }
+  .vf-top-pill {
+    background: var(--lav-pill);
+    color: #2d1f4b;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .vf-phrase {
+    font-size: clamp(1.32rem, 3.2vw, 1.62rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.28;
+    padding: 8px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .vf-phrase.long-phrase {
+    font-size: clamp(1.14rem, 2.7vw, 1.36rem);
+  }
+  .vf-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .vf-bubble-svg {
+    width: 108px;
+    height: 82px;
+    filter: drop-shadow(0 4px 8px rgba(74, 53, 122, 0.1));
+  }
+  .vf-cat-pill {
+    background: var(--lav-pill);
+    color: #2d1f4b;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 7px 18px;
+    border-radius: 999px;
+    width: 94%;
+    max-width: 290px;
+  }
+
+  /* DORSO DE LA CARTA (Lavanda #755ca6 fiel a la foto) */
+  .vface-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(165deg, #7d63ad 0%, #6b519d 100%);
+    padding: 14px;
+    display: flex;
+    cursor: pointer;
+  }
+  .vface-back-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 2px solid rgba(253, 247, 238, 0.58);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 18px;
+  }
+  .vb-svg { width: 118px; height: 90px; margin-bottom: 14px; }
+  .vb-title {
+    color: var(--cream);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1.06;
+  }
+  .vb-pill {
+    margin-top: 14px;
+    background: var(--cream);
+    color: #392560;
+    font-size: 1.05rem;
+    font-weight: 800;
+    padding: 7px 24px;
+    border-radius: 999px;
+  }
+  .vb-ed {
+    margin-top: 28px;
+    color: var(--cream);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+  }
+
+  /* Panel desplegable opcional: Texto bíblico para meditar (TNM 2019) */
+  .meditation-drawer {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #d9c8f3;
+    border-radius: 20px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(103, 78, 167, 0.12);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .meditation-drawer.visible {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .med-cite-pill {
+    align-self: flex-start;
+    background: #fdf0f0;
+    color: var(--wine);
+    border: 1.5px solid #efbcbc;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .med-quote {
+    color: var(--wine);
+    font-style: italic;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .med-followup {
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px dashed #e3d6f6;
+    font-size: 0.92rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .med-followup strong {
+    color: var(--lav-deep);
+  }
+
+  /* Controles Inferiores del Anfitrión / Individual */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .action-bar .btn {
+    font-size: 0.94rem;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+  .progress-text {
+    font-weight: 800;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Columna Derecha / Inferior: Panel de Participante + Muro de Respuestas Edificantes en Vivo */
+  .wall-column {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wall-column.visible {
+    display: flex;
+  }
+
+  /* Panel para escribir cómo completan la frase (Anfitrión y Hermanos en su celular) */
+  .share-composer {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #ffffff;
+    border-radius: 22px;
+    padding: 15px 18px;
+    box-shadow: 0 10px 26px rgba(103, 78, 167, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .composer-lead {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--lav-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .composer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .composer-textarea {
+    width: 100%;
+    min-height: 72px;
+    max-height: 150px;
+    resize: vertical;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 2px solid #d5c3f0;
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    line-height: 1.38;
+  }
+  .composer-textarea:focus {
+    border-color: var(--lav-royal);
+    background: #ffffff;
+  }
+  .composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-hand {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.26);
+  }
+  .btn-hand.raised {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+  .reactions-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .react-btn {
+    font-size: 1.18rem;
+    background: var(--lav-soft);
+    border: 1.5px solid #d8c6f3;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .react-btn:active { transform: scale(1.22); }
+
+  /* Muro de Respuestas Edificantes en Vivo */
+  .live-wall {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffffff;
+    border-radius: 24px;
+    padding: 16px 18px;
+    box-shadow: 0 12px 30px rgba(103, 78, 167, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .live-wall-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #ece2fa;
+  }
+  .live-wall-head h3 {
+    font-size: 1.06rem;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .wall-count-badge {
+    background: var(--lav-pill);
+    color: var(--lav-deep);
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .wall-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 11px;
+  }
+  .wall-empty {
+    background: var(--cream);
+    border: 1.5px dashed #d6c4f0;
+    border-radius: 16px;
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .wall-item {
+    background: var(--cream);
+    border: 2px solid #e6daf7;
+    border-radius: 18px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    box-shadow: 0 5px 14px rgba(103, 78, 167, 0.08);
+    animation: fadeIn 0.28s ease;
+    transition: all 0.2s ease;
+  }
+  .wall-item.spotlight {
+    background: linear-gradient(160deg, #fffdf9 0%, #f3ebff 100%);
+    border-color: #8b5cf6;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.22);
+    transform: translateY(-2px);
+  }
+  .wi-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .wi-who {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .wi-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--lav-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  .wi-text {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .wi-text .lead-dots {
+    color: var(--lav-royal);
+    font-weight: 900;
+  }
+  .wi-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .wi-heart-btn {
+    background: #fff;
+    border: 1.5px solid #e2d5f5;
+    color: var(--lav-deep);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .wi-heart-btn:hover { background: var(--lav-soft); }
+  .wi-spot-btn {
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .wi-spot-btn:hover { background: var(--lav-pill); color: var(--ink); }
+
+  /* Reacciones Flotantes */
+  .floating-reactions {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    pointer-events: none;
+    z-index: 250;
+  }
+  .float-emoji {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(255,255,255,0.94);
+    border: 1.5px solid #e2d5f5;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(74, 53, 122, 0.18);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--ink);
+    white-space: nowrap;
+    animation: floatUp 2.7s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-175px) scale(1.06); }
+  }
+
+  /* Modo TV (Pantalla Completa) */
+  body.tv-mode .card-stage {
+    max-width: 430px;
+  }
+  body.tv-mode .vf-phrase {
+    font-size: 1.82rem;
+  }
+  body.tv-mode .vf-phrase.long-phrase {
+    font-size: 1.52rem;
+  }
+
+  /* Modales */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 17, 52, 0.62);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 160;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(25, 14, 48, 0.38);
+  }
+  .modal.modal-sm { max-width: 530px; }
+  .modal-head {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #674ea7, #856bb8);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* Sala Tabs & Inputs */
+  .room-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--lav-soft);
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .room-tab {
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .room-tab.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(103, 78, 167, 0.14);
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-group label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--lav-deep);
+  }
+  .field-group input {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #d5c3f0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.35rem !important;
+    text-align: center;
+  }
+  .avatar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .avatar-opt {
+    font-size: 1.42rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--lav-soft);
+    border: 2px solid #e0d2f5;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-opt.selected {
+    border-color: var(--lav-royal);
+    background: var(--lav-pill);
+    transform: scale(1.08);
+  }
+
+  .qr-box {
+    background: var(--lav-soft);
+    border: 2px dashed #bfa7e8;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-code-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid #d5c3f0;
+    padding: 4px 18px;
+    border-radius: 12px;
+  }
+  #qrContainer img, #qrContainer svg {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(103, 78, 167, 0.14);
+  }
+
+  /* Ruleta Familiar "¿Quién responde?" */
+  .family-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fam-chip {
+    background: var(--lav-soft);
+    border: 1.5px solid #d5c3f0;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .fam-chip button {
+    background: transparent;
+    color: #9e2a42;
+    font-weight: 900;
+    font-size: 0.85rem;
+  }
+  .roulette-result-box {
+    background: var(--cream);
+    border: 2px solid #cbb5f0;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+  }
+  .roulette-winner {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--lav-deep);
+    margin-top: 4px;
+  }
+
+  /* Catálogo de las 100 Cartas */
+  .modal-search {
+    padding: 12px 20px;
+    background: var(--lav-soft);
+    border-bottom: 1px solid #dfd1f4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .modal-search input {
+    flex: 1;
+    min-width: 210px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #c9b4ec;
+    font-size: 0.95rem;
+  }
+  .catalog-grid {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 11px;
+  }
+  .cat-item {
+    background: var(--cream);
+    border: 1.5px solid #e2d5f5;
+    border-radius: 15px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cat-item:hover {
+    background: #fff;
+    border-color: var(--lav-card);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(103, 78, 167, 0.1);
+  }
+  .cat-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cat-item-num {
+    background: var(--lav-card);
+    color: #fff;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .cat-item-cat {
+    background: var(--lav-pill);
+    color: var(--ink);
+    font-size: 0.73rem;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .cat-item-phr {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.3;
+  }
+  .cat-item-ref {
+    font-size: 0.77rem;
+    color: var(--wine);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <a class="home-link" href="../index.html" title="Volver al menú de Juegos Bíblicos">🏠</a>
+    <div class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 124 94" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 53 18 C 76 18, 92 31, 92 48 C 92 65, 76 78, 53 78 C 45 78, 38 76, 32 73 L 19 79 L 24 66 C 18 61, 14 55, 14 48 C 14 31, 30 18, 53 18 Z" fill="#fdf7ee" stroke="#271b45" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="39" cy="48" r="4.3" fill="#271b45"/>
+        <circle cx="53" cy="48" r="4.3" fill="#271b45"/>
+        <circle cx="67" cy="48" r="4.3" fill="#271b45"/>
+        <path d="M 84 61 C 84 55, 77 52, 73 57 C 69 62, 72 69, 84 77 C 96 69, 99 62, 95 57 C 91 52, 84 55, 84 61 Z" fill="#b188ff" stroke="#271b45" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Conversaciones Edificantes — Completa la Frase</h1>
+      <span>Edición Bíblica • 100 cartas • Traducción del Nuevo Mundo</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-room" id="roomTopBtn" onclick="openRoomModal()">🌐 Sala Online</button>
+    <a class="btn-link btn-pdf" href="./Juego_04_Completa_la_Frase_Imprimible.pdf" download title="Descargar las 100 cartas verticales, caja armable y dorso en PDF A4">🖨️ PDF Imprimible</a>
+    <select id="catFilter" class="host-only-ctrl" title="Filtrar por categoría">
+      <option value="ALL">Todas las categorías (100)</option>
+      <option value="Mi amistad con Jehová">Mi amistad con Jehová (20)</option>
+      <option value="Tesoros de la Biblia">Tesoros de la Biblia (20)</option>
+      <option value="Nuestra hermandad y ministerio">Nuestra hermandad y ministerio (20)</option>
+      <option value="Mi esperanza para el futuro">Mi esperanza para el futuro (20)</option>
+      <option value="Vida cristiana y gratitud">Vida cristiana y gratitud (20)</option>
+    </select>
+    <button class="btn host-only-ctrl" onclick="shuffleDeck()" title="Barajar cartas">🔀 Barajar</button>
+    <button class="btn btn-warm host-only-ctrl" onclick="handleWhoRespondsClick()" title="Elegir al azar quién comparte en esta carta">🎲 ¿Quién responde?</button>
+    <button class="btn host-only-ctrl" onclick="openCatalog()" title="Explorar y buscar en las 100 cartas">📚 100 Cartas</button>
+    <button class="btn" onclick="toggleFullScreen()" title="Modo TV / Pantalla completa">⛶ TV</button>
+  </div>
+</header>
+
+<!-- Banner de Sala Multijugador en Tiempo Real -->
+<section class="mp-banner" id="mpBanner">
+  <div class="mp-top-row">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="mp-room-pill">
+        <span class="dot-live"></span>
+        <span id="mpRoleLabel">Sala en vivo:</span>
+        <span class="mp-code-highlight" id="mpCodeDisplay">----</span>
+      </div>
+      <span id="mpCountLabel" style="font-size:0.86rem; font-weight:700; opacity:0.93;">Esperando participantes...</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+      <button class="btn host-only-ctrl" style="padding:6px 12px; font-size:0.82rem; background:#fdf7ee; color:#3b2567; border:none;" onclick="pickRandomRoomParticipant()">🎲 Elegir participante al azar</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openInviteModal()">📲 Invitar / QR</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="leaveRoom()">✖ Salir</button>
+    </div>
+  </div>
+
+  <!-- Aviso de participante elegido al azar en la sala -->
+  <div class="alert-strip alert-picked" id="pickedBanner">
+    <span id="pickedText">🎲 ¡Nos encantaría escuchar a...!</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearPickedParticipant()">Listo</button>
+  </div>
+
+  <!-- Aviso de manos levantadas para compartir por voz -->
+  <div class="alert-strip alert-hand" id="handsBanner">
+    <span id="handsText">✋ Quieren compartir por voz:</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearRaisedHands()">Limpiar manos</button>
+  </div>
+
+  <div class="mp-players-strip" id="mpPlayersStrip"></div>
+</section>
+
+<!-- Banner de turno en reunión familiar local -->
+<div class="family-turn-banner" id="familyTurnBanner">
+  <span id="familyTurnText" style="font-weight:800; color:var(--ink); font-size:0.96rem;">🎲 Turno para compartir:</span>
+  <div style="display:flex; gap:6px;">
+    <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="spinFamilyParticipant()">🎲 Otro turno</button>
+    <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="openFamilyModal()">👥 Nombres</button>
+    <button class="btn" style="padding:5px 9px; font-size:0.8rem;" onclick="document.getElementById('familyTurnBanner').classList.remove('visible')">✖</button>
+  </div>
+</div>
+
+<!-- Área Principal -->
+<main class="workspace-grid" id="workspaceGrid">
+  <!-- Columna de la Carta Vertical -->
+  <div class="card-column">
+    <div class="card-stage">
+      <div class="vline-card-3d" id="card3d">
+        <!-- FRENTE DE LA CARTA -->
+        <div class="vface vface-front">
+          <div class="vface-front-inner">
+            <div class="vf-top">
+              <div class="vf-number" id="cardNum">001</div>
+              <div class="vf-top-pill">COMPLETA LA FRASE</div>
+            </div>
+
+            <div class="vf-phrase" id="cardPhrase">La cualidad de Jehová que más admiro es...</div>
+
+            <div class="vf-bottom">
+              <svg class="vf-bubble-svg" viewBox="0 0 124 94" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="frontHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ba94ff"/>
+                    <stop offset="55%" stop-color="#9466e8"/>
+                    <stop offset="100%" stop-color="#7345c8"/>
+                  </linearGradient>
+                </defs>
+                <line x1="87" y1="20" x2="92" y2="11" stroke="#271b45" stroke-width="3.1" stroke-linecap="round"/>
+                <line x1="95" y1="25" x2="104" y2="18" stroke="#271b45" stroke-width="3.1" stroke-linecap="round"/>
+                <line x1="98" y1="33" x2="108" y2="30" stroke="#271b45" stroke-width="3.1" stroke-linecap="round"/>
+                <path d="M 53 20 C 75 20, 91 32, 91 48 C 91 64, 75 76, 53 76 C 45 76, 38 74.3, 32 71.4 L 20 77.5 L 24.5 65.5 C 18.5 60.7, 15 54.6, 15 48 C 15 32, 31 20, 53 20 Z"
+                      fill="#f5effc" stroke="#271b45" stroke-width="3.2" stroke-linejoin="round"/>
+                <circle cx="39" cy="48" r="3.9" fill="#271b45"/>
+                <circle cx="53" cy="48" r="3.9" fill="#271b45"/>
+                <circle cx="67" cy="48" r="3.9" fill="#271b45"/>
+                <path d="M 82 60.5 C 82 55.2, 75.5 52.5, 71.8 56.8 C 68.2 61, 71 67.8, 82 75.2 C 93 67.8, 95.8 61, 92.2 56.8 C 88.5 52.5, 82 55.2, 82 60.5 Z"
+                      fill="url(#frontHeartGrad)" stroke="#271b45" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 74.5 59.2 C 74.8 57.4, 76.6 56.6, 78.1 57.4"
+                      fill="none" stroke="#efe6ff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div class="vf-cat-pill" id="cardCategory">Mi amistad con Jehová</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DORSO DE LA CARTA -->
+        <div class="vface vface-back" onclick="toggleCardBack()" title="Toca para volver al frente de la carta">
+          <div class="vface-back-frame">
+            <svg class="vb-svg" viewBox="0 0 124 94" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="backHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#c09cff"/>
+                  <stop offset="55%" stop-color="#986be9"/>
+                  <stop offset="100%" stop-color="#7647cb"/>
+                </linearGradient>
+              </defs>
+              <line x1="87" y1="20" x2="92" y2="11" stroke="#fdf7ee" stroke-width="3.1" stroke-linecap="round"/>
+              <line x1="95" y1="25" x2="104" y2="18" stroke="#fdf7ee" stroke-width="3.1" stroke-linecap="round"/>
+              <line x1="98" y1="33" x2="108" y2="30" stroke="#fdf7ee" stroke-width="3.1" stroke-linecap="round"/>
+              <path d="M 53 20 C 75 20, 91 32, 91 48 C 91 64, 75 76, 53 76 C 45 76, 38 74.3, 32 71.4 L 20 77.5 L 24.5 65.5 C 18.5 60.7, 15 54.6, 15 48 C 15 32, 31 20, 53 20 Z"
+                    fill="#fdf7ee" stroke="#271b45" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="39" cy="48" r="3.9" fill="#271b45"/>
+              <circle cx="53" cy="48" r="3.9" fill="#271b45"/>
+              <circle cx="67" cy="48" r="3.9" fill="#271b45"/>
+              <path d="M 82 60.5 C 82 55.2, 75.5 52.5, 71.8 56.8 C 68.2 61, 71 67.8, 82 75.2 C 93 67.8, 95.8 61, 92.2 56.8 C 88.5 52.5, 82 55.2, 82 60.5 Z"
+                    fill="url(#backHeartGrad)" stroke="#271b45" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M 74.5 59.2 C 74.8 57.4, 76.6 56.6, 78.1 57.4"
+                    fill="none" stroke="#efe6ff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="vb-title">Conversaciones<br>Edificantes</div>
+            <div class="vb-pill">Completa la Frase</div>
+            <div class="vb-ed">EDICIÓN BÍBLICA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cajón suave opcional con cita de la TNM 2019 y pregunta de seguimiento -->
+    <section class="meditation-drawer" id="meditationDrawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="med-cite-pill" id="medScripture">📖 Éxodo 34:6 • TNM</span>
+        <span style="font-size:0.78rem; font-weight:700; color:var(--ink-muted);">Para meditar</span>
+      </div>
+      <p class="med-quote" id="medQuote"></p>
+      <div class="med-followup" id="medFollowUp"></div>
+    </section>
+
+    <!-- Controles principales -->
+    <div class="action-bar" id="hostActionBar">
+      <button class="btn host-only-ctrl" onclick="prevCard()">⬅ Anterior</button>
+      <button class="btn" id="meditateBtn" onclick="toggleMeditation()">📖 Texto bíblico para meditar</button>
+      <button class="btn" onclick="toggleCardBack()" title="Ver el dorso de la carta">🔄 Dorso</button>
+      <button class="btn btn-primary host-only-ctrl" onclick="nextCard()">Siguiente Carta ➡</button>
+    </div>
+    <div class="progress-text" id="progressText">Carta 1 de 100 (Núm. 001)</div>
+  </div>
+
+  <!-- Columna de Sala en Vivo: Formulario para completar la frase + Muro de Respuestas Edificantes -->
+  <div class="wall-column" id="wallColumn">
+    <section class="share-composer">
+      <div class="composer-lead">
+        <span id="composerPromptLabel">💬 ¿Cómo completarías esta frase?</span>
+        <span id="composerSavedTag" style="font-size:0.78rem; color:#059669; display:none;">✅ Publicado en el muro</span>
+      </div>
+      <form class="composer-form" onsubmit="submitPhraseCompletion(event)">
+        <textarea class="composer-textarea" id="completionInput" maxlength="240" placeholder="Escribe aquí con tus palabras para compartirlo con la sala..."></textarea>
+        <div class="composer-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="submit" class="btn btn-primary" id="sendCompletionBtn">💜 Compartir en el muro</button>
+            <button type="button" class="btn-hand" id="raiseHandBtn" onclick="toggleRaiseHand()">✋ Quiero compartir por voz</button>
+          </div>
+          <div class="reactions-bar" aria-label="Reacciones cálidas">
+            <button type="button" class="react-btn" onclick="sendReaction('💜')" title="Cariño cristiano">💜</button>
+            <button type="button" class="react-btn" onclick="sendReaction('👏')" title="Qué bonito">👏</button>
+            <button type="button" class="react-btn" onclick="sendReaction('🤗')" title="Abrazo">🤗</button>
+            <button type="button" class="react-btn" onclick="sendReaction('✨')" title="Edificante">✨</button>
+            <button type="button" class="react-btn" onclick="sendReaction('🙌')" title="De acuerdo">🙌</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="live-wall">
+      <div class="live-wall-head">
+        <h3>💬💜 Muro de Respuestas Edificantes en Vivo</h3>
+        <span class="wall-count-badge" id="wallCountBadge">0 respuestas</span>
+      </div>
+      <div id="wallCardsContainer">
+        <div class="wall-empty">
+          Aún nadie ha escrito en esta carta.<br>¡Sé el primero en completar la frase o levanta la mano para compartir por voz!
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="floating-reactions" id="floatingReactions"></div>
+
+<!-- Modal Crear / Unirse a Sala Online -->
+<div class="modal-backdrop" id="roomModal" onclick="if(event.target===this)closeRoomModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🌐 Sala de Conversación en Tiempo Real</h3>
+      <button class="btn" onclick="closeRoomModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-tabs">
+        <button class="room-tab active" id="tabJoinBtn" onclick="switchRoomTab('join')">📱 Unirme con Código</button>
+        <button class="room-tab" id="tabHostBtn" onclick="switchRoomTab('host')">👑 Crear Sala (Anfitrión)</button>
+      </div>
+
+      <div id="joinTabPane" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field-group">
+          <label>Código de la Sala (4 letras o números)</label>
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="4" placeholder="EJ: AM24">
+        </div>
+        <div class="field-group">
+          <label>Tu nombre o familia</label>
+          <input type="text" id="joinNameInput" maxlength="24" placeholder="Ej: Elena / Fam. Rojas">
+        </div>
+        <div class="field-group">
+          <label>Elige tu ícono</label>
+          <div class="avatar-grid" id="joinAvatarGrid"></div>
+        </div>
+        <div id="roomStatusMsg" style="font-size:0.88rem; font-weight:700; color:#b91c1c; display:none;"></div>
+        <button class="btn btn-primary" style="padding:13px; font-size:1rem;" id="connectJoinBtn" onclick="joinRoomNow()">💜 Entrar a la Conversación</button>
+      </div>
+
+      <div id="hostTabPane" style="display:none; flex-direction:column; gap:13px;">
+        <p style="font-size:0.93rem; line-height:1.46; color:var(--ink);">
+          Como <strong>Anfitrión</strong>, muestras cada carta en tu pantalla o TV. Todos los hermanos conectados la ven al instante en su celular y pueden <strong>escribir cómo completan la frase</strong> en el <em>Muro de Respuestas Edificantes en Vivo</em> o tocar <strong>«✋ Quiero compartir por voz»</strong>.
+        </p>
+        <div class="field-group">
+          <label>Tu nombre o familia (Anfitrión)</label>
+          <input type="text" id="hostNameInput" maxlength="24" placeholder="Ej: Anfitrión">
+        </div>
+        <button class="btn btn-warm" style="padding:13px; font-size:1rem;" id="connectHostBtn" onclick="createRoomNow()">✨ Crear Sala Nueva Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Invitación QR + WhatsApp -->
+<div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📲 Invitar Amigos a la Sala</h3>
+      <button class="btn" onclick="closeInviteModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--ink-muted);">CÓDIGO DE SALA</div>
+        <div class="qr-code-big" id="inviteCodeBig">----</div>
+        <div id="qrContainer"></div>
+        <div style="font-size:0.84rem; color:var(--ink); font-weight:600;">Escanea el código QR con la cámara del celular o envía el enlace directo por WhatsApp:</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-primary" style="padding:12px; font-size:0.98rem; background:linear-gradient(135deg,#1da851,#128c7e);" onclick="shareWhatsAppInvite()">💬 Compartir invitación por WhatsApp</button>
+        <button class="btn" style="padding:11px; font-size:0.92rem;" onclick="copyRoomLink()" id="copyLinkBtn">🔗 Copiar enlace directo de la sala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal "¿Quién responde?" para Reuniones Familiares / Presenciales -->
+<div class="modal-backdrop" id="familyModal" onclick="if(event.target===this)closeFamilyModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🎲 ¿Quién responde esta carta?</h3>
+      <button class="btn" onclick="closeFamilyModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.91rem; color:var(--ink-muted); line-height:1.42;">
+        Ideal para la <strong>Noche de Adoración en Familia</strong> o una reunión de amigos en casa. Añade los nombres de quienes están presentes para elegir un turno al azar con cariño:
+      </p>
+      <form style="display:flex; gap:8px;" onsubmit="addFamilyMember(event)">
+        <input type="text" id="familyMemberInput" maxlength="22" placeholder="Escribe un nombre (ej. Sofía, Abuelo...)" style="flex:1; padding:10px 13px; border-radius:12px; border:2px solid #d5c3f0; font-weight:700;">
+        <button type="submit" class="btn btn-primary">+ Añadir</button>
+      </form>
+      <div class="family-chips" id="familyChipsBox"></div>
+      <div class="roulette-result-box">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--ink-muted); text-transform:uppercase; letter-spacing:1px;">Le toca compartir a</div>
+        <div class="roulette-winner" id="rouletteWinnerLabel">✨ Pulsa «Elegir al azar»</div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button class="btn btn-warm" style="padding:11px 20px; font-size:0.98rem;" onclick="spinFamilyParticipant()">🎲 Elegir al azar ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo Buscable de las 100 Cartas -->
+<div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this)closeCatalog()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 Catálogo Completo (100 Cartas de Conversación)</h3>
+      <button class="btn" onclick="closeCatalog()">✖ Cerrar</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="searchInput" placeholder="Buscar por frase, número (ej. 004), tema o texto bíblico..." oninput="renderCatalog()">
+      <select id="catalogCatSelect" onchange="renderCatalog()">
+        <option value="ALL">Todas las categorías (100)</option>
+        <option value="Mi amistad con Jehová">Mi amistad con Jehová</option>
+        <option value="Tesoros de la Biblia">Tesoros de la Biblia</option>
+        <option value="Nuestra hermandad y ministerio">Nuestra hermandad y ministerio</option>
+        <option value="Mi esperanza para el futuro">Mi esperanza para el futuro</option>
+        <option value="Vida cristiana y gratitud">Vida cristiana y gratitud</option>
+      </select>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<script src="../assets/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="../assets/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+
+<script>
+const ALL_CARDS = [{"id": 1, "number": "001", "category": "Mi amistad con Jehová", "phrase": "La cualidad de Jehová que más admiro es...", "scripture": "Éxodo 34:6", "scripture_quote": "«Jehová, Jehová, un Dios misericordioso y compasivo, paciente y lleno de amor leal y verdad».", "follow_up": "¿Recuerdas alguna ocasión en tu vida en la que sentiste esa cualidad de manera muy personal?"}, {"id": 2, "number": "002", "category": "Mi amistad con Jehová", "phrase": "Un momento en el que sentí muy cerca el cuidado de Jehová fue...", "scripture": "1 Pedro 5:7", "scripture_quote": "«Echen todas sus inquietudes sobre él, porque él se preocupa por ustedes».", "follow_up": "¿Cómo cambió tu forma de orar después de vivir esa experiencia?"}, {"id": 3, "number": "003", "category": "Mi amistad con Jehová", "phrase": "Algo de la creación que siempre me hace pensar en el cariño de Jehová es...", "scripture": "Romanos 1:20", "scripture_quote": "Las cualidades invisibles de Dios se perciben claramente por medio de las cosas hechas.", "follow_up": "¿Qué detalle de eso que creó Jehová te parece más bonito o sorprendente?"}, {"id": 4, "number": "004", "category": "Mi amistad con Jehová", "phrase": "La promesa de Jehová que más fuerzas me da es...", "scripture": "Isaías 41:10", "scripture_quote": "«No tengas miedo, porque estoy contigo. No te angusties, porque yo soy tu Dios. Yo te daré fuerzas».", "follow_up": "¿Cuándo suele venirte a la mente esa promesa?"}, {"id": 5, "number": "005", "category": "Mi amistad con Jehová", "phrase": "Lo que más me impresiona de la personalidad de Jehová es...", "scripture": "Salmo 145:8, 9", "scripture_quote": "«Jehová es bueno con todos, y su misericordia se ve en todas sus obras».", "follow_up": "Si tuvieras que explicarle a un amigo nuevo cómo es Jehová, ¿qué le contarías primero?"}, {"id": 6, "number": "006", "category": "Mi amistad con Jehová", "phrase": "Mi momento favorito del día para hablar con Jehová en oración es...", "scripture": "Salmo 62:8", "scripture_quote": "«Derramen su corazón delante de él. Dios es nuestro refugio».", "follow_up": "¿Qué te ayuda a concentrarte y abrirle el corazón con total confianza?"}, {"id": 7, "number": "007", "category": "Mi amistad con Jehová", "phrase": "Cuando pienso en el amor leal de Jehová, siento que...", "scripture": "Salmo 63:3", "scripture_quote": "«Porque tu amor leal es mejor que la vida, mis propios labios te glorificarán».", "follow_up": "¿Por qué te tranquiliza saber que el amor de Jehová es leal y nunca falla?"}, {"id": 8, "number": "008", "category": "Mi amistad con Jehová", "phrase": "Una oración que Jehová me contestó de una forma que nunca olvidaré fue...", "scripture": "Salmo 145:18", "scripture_quote": "«Jehová está cerca de todos los que lo llaman, de todos los que lo llaman con sinceridad».", "follow_up": "¿Llegó la respuesta como la imaginabas o de una manera inesperada?"}, {"id": 9, "number": "009", "category": "Mi amistad con Jehová", "phrase": "Saber que Jehová conoce hasta lo que no sé expresar con palabras me hace sentir...", "scripture": "Salmo 139:1, 4", "scripture_quote": "«Oh, Jehová, tú me has examinado y me conoces... antes de que llegue una palabra a mi lengua, tú, oh, Jehová, ya la sabes toda».", "follow_up": "¿En qué situaciones te ha consolado recordar que él entiende tu corazón?"}, {"id": 10, "number": "010", "category": "Mi amistad con Jehová", "phrase": "Algo que aprendí de Jehová al observar los cielos, el mar o las montañas es...", "scripture": "Salmo 19:1", "scripture_quote": "«Los cielos declaran la gloria de Dios, y el firmamento anuncia la obra de sus manos».", "follow_up": "¿Tienes algún paisaje o rincón natural donde te guste meditar?"}, {"id": 11, "number": "011", "category": "Mi amistad con Jehová", "phrase": "Llamar a Jehová «Padre» significa para mí...", "scripture": "Isaías 64:8", "scripture_quote": "«Oh, Jehová, tú eres nuestro Padre. Nosotros somos el barro y tú eres nuestro Alfarero».", "follow_up": "¿En qué detalles ves la ternura de Jehová como Padre cariñoso?"}, {"id": 12, "number": "012", "category": "Mi amistad con Jehová", "phrase": "La paciencia que Jehová me ha tenido a lo largo de los años me motiva a...", "scripture": "Salmo 103:13, 14", "scripture_quote": "«Pues él sabe muy bien cómo estamos formados, se acuerda de que somos polvo».", "follow_up": "¿Cómo influye su paciencia en el modo en que te tratas a ti mismo y a los demás?"}, {"id": 13, "number": "013", "category": "Mi amistad con Jehová", "phrase": "Cuando me siento ansioso o abrumado, lo que me ayuda a dejar mis cargas en manos de Jehová es...", "scripture": "Filipenses 4:6, 7", "scripture_quote": "«No se angustien por nada... y la paz de Dios, que supera a todo pensamiento, protegerá sus corazones».", "follow_up": "¿Has notado cómo cambia tu tranquilidad después de desahogarte con él?"}, {"id": 14, "number": "014", "category": "Mi amistad con Jehová", "phrase": "Una manera bonita en la que veo la generosidad de Jehová cada día es...", "scripture": "Salmo 145:16", "scripture_quote": "«Abres tu mano y satisfaces el deseo de todos los seres vivos».", "follow_up": "¿Por qué cosas cotidianas como los colores, los sabores o la música muestran cuánto nos quiere?"}, {"id": 15, "number": "015", "category": "Mi amistad con Jehová", "phrase": "Lo que más valoro de tener a Jehová como mi mejor Amigo es...", "scripture": "Santiago 4:8", "scripture_quote": "«Acérquense a Dios y él se acercará a ustedes».", "follow_up": "¿Qué cosas fortalecen una amistad tan especial día tras día?"}, {"id": 16, "number": "016", "category": "Mi amistad con Jehová", "phrase": "Un nombre o descripción de Jehová en la Biblia que me da mucha paz es...", "scripture": "Salmo 23:1", "scripture_quote": "«Jehová es mi Pastor. Nada me faltará».", "follow_up": "¿Qué imagen viene a tu mente cuando piensas en Jehová cuidándote así?"}, {"id": 17, "number": "017", "category": "Mi amistad con Jehová", "phrase": "Saber que Jehová nunca olvida nuestros esfuerzos fieles me anima a...", "scripture": "Hebreos 6:10", "scripture_quote": "«Porque Dios no es injusto como para olvidarse de las obras de ustedes y del amor que demostraron por su nombre».", "follow_up": "¿Por qué consuela tanto saber que él valora incluso lo pequeño que hacemos de corazón?"}, {"id": 18, "number": "018", "category": "Mi amistad con Jehová", "phrase": "Una ocasión en la que sentí que Jehová me dio fuerzas más allá de las mías fue...", "scripture": "2 Corintios 4:7", "scripture_quote": "«Para que el poder que va más allá de lo normal venga de Dios y no de nosotros mismos».", "follow_up": "Al mirar atrás, ¿qué aprendiste sobre confiar en Jehová en momentos difíciles?"}, {"id": 19, "number": "019", "category": "Mi amistad con Jehová", "phrase": "El perdón generoso de Jehová me enseña que...", "scripture": "Isaías 55:7", "scripture_quote": "«Que regrese a Jehová, quien tendrá misericordia de él, a nuestro Dios, porque él perdonará generosamente».", "follow_up": "¿Cómo te hace sentir saber que cuando Jehová perdona deja limpio nuestro historial?"}, {"id": 20, "number": "020", "category": "Mi amistad con Jehová", "phrase": "Algo que hoy me gustaría agradecerle especialmente a Jehová en oración es...", "scripture": "Salmo 92:1", "scripture_quote": "«Es bueno darle gracias a Jehová y cantarle alabanzas a tu nombre, oh, Altísimo».", "follow_up": "¿Cómo cambia nuestro ánimo cuando empezamos o terminamos el día agradeciendo?"}, {"id": 21, "number": "021", "category": "Tesoros de la Biblia", "phrase": "Un personaje de la Biblia con el que me identifico mucho es...", "scripture": "Romanos 15:4", "scripture_quote": "«Todas las cosas que fueron escritas anteriormente se escribieron para nuestra enseñanza».", "follow_up": "¿Qué aspecto de su vida o de sus sentimientos se parece a los tuyos?"}, {"id": 22, "number": "022", "category": "Tesoros de la Biblia", "phrase": "Un relato bíblico que siempre me llena de valor cuando lo leo es...", "scripture": "Josué 1:9", "scripture_quote": "«Sé fuerte y valiente. No tengas miedo ni te aterrorices, porque Jehová tu Dios está contigo adondequiera que vayas».", "follow_up": "¿Qué detalle de ese relato te ayuda a enfrentar tus propios retos?"}, {"id": 23, "number": "023", "category": "Tesoros de la Biblia", "phrase": "El salmo al que suelo acudir cuando necesito calma y consuelo es...", "scripture": "Salmo 94:19", "scripture_quote": "«Cuando las preocupaciones me abrumaban, tú me consolabas y me tranquilizabas».", "follow_up": "¿Hay alguna frase de los Salmos que casi te sepas de memoria?"}, {"id": 24, "number": "024", "category": "Tesoros de la Biblia", "phrase": "Una enseñanza o parábola de Jesús que me llega profundo al corazón es...", "scripture": "Lucas 15:20", "scripture_quote": "«Cuando todavía estaba lejos, su padre alcanzó a verlo y se conmovió profundamente. Así que corrió y lo abrazó».", "follow_up": "¿Qué te enseña esa ilustración acerca de cómo piensan Jehová y Jesús?"}, {"id": 25, "number": "025", "category": "Tesoros de la Biblia", "phrase": "Una mujer fiel de la Biblia cuyo ejemplo admiro de verdad es...", "scripture": "Rut 1:16", "scripture_quote": "«Tu pueblo será mi pueblo, y tu Dios será mi Dios».", "follow_up": "¿Qué cualidad de ella te gustaría imitar más en tu vida?"}, {"id": 26, "number": "026", "category": "Tesoros de la Biblia", "phrase": "Un proverbio bíblico que me ha ayudado a tomar buenas decisiones es...", "scripture": "Proverbios 3:5, 6", "scripture_quote": "«Confía en Jehová con todo tu corazón y no te apoyes en tu propio entendimiento».", "follow_up": "¿Recuerdas alguna vez en que aplicar ese principio te evitó un problema?"}, {"id": 27, "number": "027", "category": "Tesoros de la Biblia", "phrase": "Lo que más me conmueve de la manera en que Jesús trataba a las personas es...", "scripture": "Mateo 11:28, 29", "scripture_quote": "«Vengan a mí, todos los que están cansados y agobiados, y yo los aliviaré».", "follow_up": "¿Cómo imaginas el tono de voz y la mirada de Jesús al hablar con la gente sencilla?"}, {"id": 28, "number": "028", "category": "Tesoros de la Biblia", "phrase": "Si pudiera haber presenciado en persona un suceso de la Biblia, elegiría...", "scripture": "Éxodo 14:13", "scripture_quote": "«No tengan miedo. Manténganse firmes y vean cómo los salva Jehová hoy».", "follow_up": "¿Qué crees que habrías sentido al ver ese momento con tus propios ojos?"}, {"id": 29, "number": "029", "category": "Tesoros de la Biblia", "phrase": "Un texto bíblico que procuro llevar siempre grabado en la mente y el corazón es...", "scripture": "Salmo 119:105", "scripture_quote": "«Tu palabra es una lámpara para mi pie y una luz para mi camino».", "follow_up": "¿Cuándo fue la primera vez que ese versículo cobró un significado especial para ti?"}, {"id": 30, "number": "030", "category": "Tesoros de la Biblia", "phrase": "Un joven fiel de la Biblia cuyo valor me inspira es...", "scripture": "1 Samuel 17:45", "scripture_quote": "«Yo voy contra ti en el nombre de Jehová de los ejércitos».", "follow_up": "¿Qué nos enseña su ejemplo sin importar la edad que tengamos?"}, {"id": 31, "number": "031", "category": "Tesoros de la Biblia", "phrase": "Mi libro favorito de la Biblia para leer con tranquilidad es...", "scripture": "Salmo 1:2", "scripture_quote": "«Disfruta con la ley de Jehová y día y noche lee su ley en voz baja».", "follow_up": "¿Qué es lo que más disfrutas del estilo o del contenido de ese libro?"}, {"id": 32, "number": "032", "category": "Tesoros de la Biblia", "phrase": "Un milagro de Jesús que me emociona imaginar es...", "scripture": "Marcos 1:41", "scripture_quote": "«Conmovido por la compasión, extendió la mano, lo tocó y le dijo: “¡Sí, quiero! Quédate limpio”».", "follow_up": "Además del poder, ¿qué sentimiento de Jesús brilla en ese milagro?"}, {"id": 33, "number": "033", "category": "Tesoros de la Biblia", "phrase": "Un siervo de Dios que cometió errores pero se levantó con la ayuda de Jehová y me anima mucho es...", "scripture": "Proverbios 24:16", "scripture_quote": "«Porque el justo puede caer siete veces, y volverá a levantarse».", "follow_up": "¿Qué aprendes del modo en que Jehová o Jesús lo ayudaron a recobrar el ánimo?"}, {"id": 34, "number": "034", "category": "Tesoros de la Biblia", "phrase": "Una amistad mencionada en la Biblia que me parece un ejemplo precioso es...", "scripture": "1 Samuel 18:1", "scripture_quote": "Jonatán y David llegaron a estar unidos por una estrecha amistad.", "follow_up": "¿Qué ingrediente hacía que esa amistad fuera tan leal y sincera?"}, {"id": 35, "number": "035", "category": "Tesoros de la Biblia", "phrase": "Un consejo del Sermón del Monte que me esfuerzo por practicar es...", "scripture": "Mateo 7:12", "scripture_quote": "«Por lo tanto, hagan por los demás todo lo que les gustaría que hicieran por ustedes».", "follow_up": "¿Por qué crees que las palabras de Jesús en ese discurso siguen siendo tan prácticas hoy?"}, {"id": 36, "number": "036", "category": "Tesoros de la Biblia", "phrase": "Algo nuevo o curioso que descubrí hace poco en mi lectura personal de la Biblia fue...", "scripture": "Proverbios 2:4, 5", "scripture_quote": "«Si sigues buscándolo como a la plata y rastreándolo como a tesoros escondidos, entonces entenderás el temor de Jehová».", "follow_up": "¿Qué te ayuda a visualizar las escenas bíblicas como si estuvieras allí?"}, {"id": 37, "number": "037", "category": "Tesoros de la Biblia", "phrase": "Una oración registrada en la Biblia que me toca mucho el corazón es...", "scripture": "1 Samuel 1:27", "scripture_quote": "Ana oró con fe profunda desde el corazón y Jehová escuchó su ruego.", "follow_up": "¿Qué te enseña esa oración sobre la sinceridad al hablar con Dios?"}, {"id": 38, "number": "038", "category": "Tesoros de la Biblia", "phrase": "Lo que más admiro del aguante de Job o de los profetas antiguos es...", "scripture": "Santiago 5:11", "scripture_quote": "«Ustedes han oído del aguante de Job y han visto el resultado que Jehová le dio, que Jehová es muy cariñoso y misericordioso».", "follow_up": "¿Qué los mantuvo firmes a pesar de no entenderlo todo en ese momento?"}, {"id": 39, "number": "039", "category": "Tesoros de la Biblia", "phrase": "La reacción de Jesús ante sus amigos cuando sufrían —como Marta y María— me recuerda que...", "scripture": "Juan 11:35", "scripture_quote": "«Jesús derramó lágrimas».", "follow_up": "¿Por qué te consuela saber que nuestro Rey en los cielos siente tanta empatía por nuestro dolor?"}, {"id": 40, "number": "040", "category": "Tesoros de la Biblia", "phrase": "Una lección valiosa que aprendo de la vida del apóstol Pablo es...", "scripture": "Filipenses 4:13", "scripture_quote": "«Para todas las cosas tengo fuerzas gracias a aquel que me da poder».", "follow_up": "¿Qué cualidad de Pablo te llama más la atención en su trato con las congregaciones?"}, {"id": 41, "number": "041", "category": "Nuestra hermandad y ministerio", "phrase": "Un cántico o canción original que siempre me levanta el ánimo es...", "scripture": "Salmo 147:1", "scripture_quote": "«¡Qué bueno es cantarle alabanzas a nuestro Dios! ¡Qué agradable y apropiado es alabarlo!».", "follow_up": "¿Qué frase o melodía de esa canción te emociona más cantar con los hermanos?"}, {"id": 42, "number": "042", "category": "Nuestra hermandad y ministerio", "phrase": "Lo que más disfruto de nuestras reuniones semanales en el Salón del Reino es...", "scripture": "Hebreos 10:24, 25", "scripture_quote": "«Estemos pendientes unos de otros para motivarnos a mostrar amor y a hacer buenas obras... animándonos unos a otros».", "follow_up": "¿Has llegado alguna vez cansado a la reunión y salido con las pilas renovadas?"}, {"id": 43, "number": "043", "category": "Nuestra hermandad y ministerio", "phrase": "Un recuerdo inolvidable que guardo de una asamblea regional o de circuito es...", "scripture": "Salmo 122:1", "scripture_quote": "«Me alegré cuando me dijeron: “Vamos a la casa de Jehová”».", "follow_up": "¿Qué es lo que más te emociona del ambiente de nuestras asambleas?"}, {"id": 44, "number": "044", "category": "Nuestra hermandad y ministerio", "phrase": "Un gesto de cariño o ayuda de un hermano o hermana que nunca voy a olvidar fue...", "scripture": "Proverbios 17:17", "scripture_quote": "«El verdadero amigo ama en todo momento y es un hermano en tiempos de angustia».", "follow_up": "¿Cómo viste la mano de Jehová detrás del cariño de ese hermano?"}, {"id": 45, "number": "045", "category": "Nuestra hermandad y ministerio", "phrase": "Lo que más me alegra el corazón cuando salgo a predicar con los hermanos es...", "scripture": "Romanos 10:15", "scripture_quote": "«¡Qué hermosos son los pies de los que anuncian buenas noticias de cosas buenas!».", "follow_up": "¿Recuerdas alguna conversación bonita entre casa y casa con tu compañero de predicación?"}, {"id": 46, "number": "046", "category": "Nuestra hermandad y ministerio", "phrase": "Una experiencia bonita que viví compartiendo las buenas noticias con alguien fue...", "scripture": "Hechos 20:35", "scripture_quote": "«Hay más felicidad en dar que en recibir».", "follow_up": "¿Qué aprendiste sobre cómo Jehová busca a las personas de buen corazón?"}, {"id": 47, "number": "047", "category": "Nuestra hermandad y ministerio", "phrase": "Algo muy valioso que aprendí del ejemplo de un hermano o hermana mayor de la congregación es...", "scripture": "Proverbios 16:31", "scripture_quote": "«Las canas son una corona de hermosura cuando se encuentran en el camino de la justicia».", "follow_up": "¿Qué consejo o actitud suya sigues recordando con cariño?"}, {"id": 48, "number": "048", "category": "Nuestra hermandad y ministerio", "phrase": "Mi parte favorita de compartir momentos de hospitalidad con los hermanos es...", "scripture": "Romanos 12:13", "scripture_quote": "«Compartan lo que tienen con los santos según sus necesidades. Practiquen siempre la hospitalidad».", "follow_up": "¿Por qué incluso una comida sencilla o un café juntos nos une tanto?"}, {"id": 49, "number": "049", "category": "Nuestra hermandad y ministerio", "phrase": "Cuando visito otra congregación y me reciben con tanto cariño, pienso que...", "scripture": "Juan 13:35", "scripture_quote": "«De este modo sabrán todos que ustedes son mis discípulos: si se tienen amor entre ustedes».", "follow_up": "¿Alguna vez te sentiste como en casa estando lejos gracias a los hermanos?"}, {"id": 50, "number": "050", "category": "Nuestra hermandad y ministerio", "phrase": "Una manera sencilla en la que me gusta animar a otros en la congregación es...", "scripture": "Proverbios 12:25", "scripture_quote": "«La angustia del corazón deprime al hombre, pero una buena palabra lo reanima».", "follow_up": "¿Recuerdas alguna ocasión en que un comentario breve o una sonrisa tuya alegró a alguien?"}, {"id": 51, "number": "051", "category": "Nuestra hermandad y ministerio", "phrase": "Lo que más disfruto de nuestra Noche de Adoración en Familia o estudio personal es...", "scripture": "Deuteronomio 6:6, 7", "scripture_quote": "«Estas palabras que te mando hoy tienen que estar en tu corazón».", "follow_up": "¿Qué idea o proyecto de estudio te ha gustado más hacer recientemente?"}, {"id": 52, "number": "052", "category": "Nuestra hermandad y ministerio", "phrase": "Un video, drama o película bíblica que hemos visto y que me tocó el corazón fue...", "scripture": "Salmo 77:12", "scripture_quote": "«Y meditaré en toda tu actividad y reflexionaré en tus obras».", "follow_up": "¿Qué escena de esa producción te ayudó a fortalecer tu fe?"}, {"id": 53, "number": "053", "category": "Nuestra hermandad y ministerio", "phrase": "Algo que me emociona de nuestra hermandad mundial es...", "scripture": "Salmo 133:1", "scripture_quote": "«¡Miren qué bueno y qué agradable es que los hermanos vivan juntos en unidad!».", "follow_up": "¿Qué sientes al saber que hermanos de tantos países e idiomas aman a Jehová igual que tú?"}, {"id": 54, "number": "054", "category": "Nuestra hermandad y ministerio", "phrase": "Un texto bíblico que me encanta leerle a las personas en el ministerio para darles consuelo es...", "scripture": "2 Corintios 1:3, 4", "scripture_quote": "«El Dios de todo consuelo, que nos consuela en todas nuestras pruebas para que nosotros podamos consolar a otros».", "follow_up": "¿Cómo suelen reaccionar las personas cuando escuchan esa promesa directamente de la Biblia?"}, {"id": 55, "number": "055", "category": "Nuestra hermandad y ministerio", "phrase": "Lo que más agradezco del trabajo cariñoso de quienes cuidan y sirven a la congregación es...", "scripture": "1 Tesalonicenses 5:12, 13", "scripture_quote": "«Que tengan muy en cuenta a los que trabajan duro entre ustedes... y que les tengan un cariño muy especial».", "follow_up": "¿Cómo podemos hacerles sentir que valoramos sus esfuerzos y los de sus familias?"}, {"id": 56, "number": "056", "category": "Nuestra hermandad y ministerio", "phrase": "Escuchar los comentarios de los niños y los jóvenes en las reuniones me hace sentir...", "scripture": "Salmo 110:3", "scripture_quote": "Los jóvenes dispuestos son tan refrescantes y numerosos como gotas de rocío al amanecer.", "follow_up": "¿Recuerdas el primer comentario que diste en una reunión o cómo te sentías?"}, {"id": 57, "number": "057", "category": "Nuestra hermandad y ministerio", "phrase": "Una ocasión en la que trabajar hombro a hombro con los hermanos —en limpieza, construcción o servicio— me hizo muy feliz fue...", "scripture": "Sofonías 3:9", "scripture_quote": "«Para que todos invoquen el nombre de Jehová y le sirvan hombro a hombro».", "follow_up": "¿Por qué trabajar juntos en algo espiritual crea amistades tan fuertes?"}, {"id": 58, "number": "058", "category": "Nuestra hermandad y ministerio", "phrase": "Algo que aprendí cuando perdí el miedo a hablar de mi fe en la escuela, el trabajo o con vecinos fue...", "scripture": "1 Pedro 3:15", "scripture_quote": "«Siempre estén listos para presentar una defensa ante todo el que les exija una razón de la esperanza que ustedes tienen, pero háganlo con apacibilidad y profundo respeto».", "follow_up": "¿Qué te ayudó a sentirte tranquilo al dar testimonio en esa ocasión?"}, {"id": 59, "number": "059", "category": "Nuestra hermandad y ministerio", "phrase": "Una amistad espiritual que ha sido un verdadero regalo de Jehová en mi vida se caracteriza por...", "scripture": "Romanos 1:12", "scripture_quote": "«Para que nos animemos mutuamente, cada uno mediante la fe del otro, tanto la de ustedes como la mía».", "follow_up": "¿Qué podemos hacer esta semana para cultivar amistades así de edificantes?"}, {"id": 60, "number": "060", "category": "Nuestra hermandad y ministerio", "phrase": "Lo que más me llena de alegría al ver a alguien bautizarse y dedicar su vida a Jehová es...", "scripture": "Lucas 15:10", "scripture_quote": "«Hay felicidad entre los ángeles de Dios por un solo pecador que se arrepiente».", "follow_up": "¿Qué recuerdos vienen a tu mente del día de tu propio bautismo o del de alguien querido?"}, {"id": 61, "number": "061", "category": "Mi esperanza para el futuro", "phrase": "Una de las primeras cosas que me encantaría hacer en el Nuevo Mundo es...", "scripture": "Salmo 37:11", "scripture_quote": "«Los mansos heredarán la tierra y disfrutarán plenamente de abundante paz».", "follow_up": "¿Con quiénes te imaginas compartiendo ese momento tan esperado?"}, {"id": 62, "number": "062", "category": "Mi esperanza para el futuro", "phrase": "Un siervo fiel de tiempos bíblicos al que me encantaría conocer y hacerle preguntas en la resurrección es...", "scripture": "Hechos 24:15", "scripture_quote": "«Tengo esperanza en Dios... de que va a haber una resurrección».", "follow_up": "¿Cuál sería la primera pregunta que le harías cuando te sientes a conversar con él o ella?"}, {"id": 63, "number": "063", "category": "Mi esperanza para el futuro", "phrase": "Un lugar de la Tierra que sueño con explorar sin prisas en el Paraíso es...", "scripture": "Isaías 45:18", "scripture_quote": "Jehová no creó la Tierra «simplemente para nada, sino que la formó para que fuera habitada».", "follow_up": "¿Prefieres las montañas, los bosques, las playas cristalinas o conocer cada rincón del planeta?"}, {"id": 64, "number": "064", "category": "Mi esperanza para el futuro", "phrase": "Un animal con el que me haría mucha ilusión convivir en paz en el Nuevo Mundo es...", "scripture": "Isaías 11:6", "scripture_quote": "«El lobo estará por un tiempo con el cordero, y el leopardo se echará con el cabrito... y un niño pequeño los guiará».", "follow_up": "¿Desde niño te llamaba la atención ese animal?"}, {"id": 65, "number": "065", "category": "Mi esperanza para el futuro", "phrase": "Cuando imagino un mundo donde ya no existan la enfermedad, el dolor ni las lágrimas, siento...", "scripture": "Apocalipsis 21:4", "scripture_quote": "«Y les secará toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá más tristeza ni llanto ni dolor».", "follow_up": "¿Cómo te ayuda meditar en esta promesa cuando atraviesas un día difícil?"}, {"id": 66, "number": "066", "category": "Mi esperanza para el futuro", "phrase": "Un arte, oficio o instrumento musical que me encantaría aprender cuando tengamos la eternidad por delante es...", "scripture": "Eclesiastés 3:11", "scripture_quote": "«Todo lo ha hecho hermoso a su tiempo. Incluso ha puesto la eternidad en el corazón de ellos».", "follow_up": "¿Por qué crees que Jehová nos puso tantos deseos creativos en el corazón?"}, {"id": 67, "number": "067", "category": "Mi esperanza para el futuro", "phrase": "Si pienso en la casa y el jardín donde me gustaría vivir en el Paraíso, me los imagino...", "scripture": "Isaías 65:21, 22", "scripture_quote": "«Construirán casas y vivirán en ellas; plantarán viñas y comerán su fruto... disfrutarán al máximo del fruto de su trabajo».", "follow_up": "¿Qué árboles, flores o vistas te gustaría tener cerca de tu ventana?"}, {"id": 68, "number": "068", "category": "Mi esperanza para el futuro", "phrase": "El abrazo de bienvenida en la resurrección que más anhelo en el corazón es...", "scripture": "Juan 5:28, 29", "scripture_quote": "«No se asombren de esto, porque viene la hora en que todos los que están en las tumbas conmemorativas oirán su voz y saldrán».", "follow_up": "¿Qué cosas bonitas te gustaría contarle a esa persona cuando vuelva a la vida?"}, {"id": 69, "number": "069", "category": "Mi esperanza para el futuro", "phrase": "Lo que más me ilusiona de enseñarles acerca de Jehová a quienes resuciten es...", "scripture": "Isaías 54:13", "scripture_quote": "«Y todos tus hijos serán enseñados por Jehová, y la paz de tus hijos será abundante».", "follow_up": "¿Imaginas su alegría al enterarse de todo lo que Jehová cumplió?"}, {"id": 70, "number": "070", "category": "Mi esperanza para el futuro", "phrase": "Cuando pienso en despertar cada mañana con salud perfecta y llenos de energía, me imagino...", "scripture": "Isaías 33:24", "scripture_quote": "«Y ningún habitante dirá: “Estoy enfermo”».", "follow_up": "¿Qué actividad física o paseo te gustaría disfrutar con vitalidad plena?"}, {"id": 71, "number": "071", "category": "Mi esperanza para el futuro", "phrase": "Algo hermoso de trabajar juntos cuidando y embelleciendo toda la Tierra será...", "scripture": "Génesis 2:15", "scripture_quote": "Jehová puso al ser humano en el jardín para que lo cultivara y lo cuidara.", "follow_up": "¿En qué tipo de proyecto para cuidar la naturaleza te gustaría colaborar?"}, {"id": 72, "number": "072", "category": "Mi esperanza para el futuro", "phrase": "Para mí, vivir en «abundante paz» —sin miedos, cerraduras ni malas noticias— significará...", "scripture": "Miqueas 4:4", "scripture_quote": "«Se sentarán cada uno debajo de su vid y debajo de su higuera, y nadie los asustará».", "follow_up": "¿Te imaginas poder caminar a cualquier hora de la noche admirando las estrellas con total seguridad?"}, {"id": 73, "number": "073", "category": "Mi esperanza para el futuro", "phrase": "Una comida especial o reunión con amigos que me encantaría organizar en el Nuevo Mundo sería...", "scripture": "Isaías 25:6", "scripture_quote": "Jehová de los ejércitos preparará para todos los pueblos un banquete de platos deliciosos.", "follow_up": "¿Qué sabores, frutas o platillos no podrían faltar en esa mesa?"}, {"id": 74, "number": "074", "category": "Mi esperanza para el futuro", "phrase": "Saber que Jehová nos da «un futuro y una esperanza» cambia mi manera de ver el presente porque...", "scripture": "Jeremías 29:11", "scripture_quote": "«Quiero darles paz, no calamidad. Quiero darles un futuro y una esperanza».", "follow_up": "¿En qué notas la diferencia entre enfrentar los problemas con esperanza y sin ella?"}, {"id": 75, "number": "075", "category": "Mi esperanza para el futuro", "phrase": "Una maravilla del universo o de la naturaleza que me gustaría comprender mejor en el futuro es...", "scripture": "Job 26:14", "scripture_quote": "«¡Miren! Estos son solo los bordes de sus caminos; ¡qué susurro tan débil hemos oído de él!».", "follow_up": "Si hoy apenas conocemos un susurro de la creación, ¿cuánto nos quedará por descubrir para siempre?"}, {"id": 76, "number": "076", "category": "Mi esperanza para el futuro", "phrase": "Lo que más me emociona de ver cumplido el propósito original de Jehová para la humanidad es...", "scripture": "Isaías 55:11", "scripture_quote": "«Así será la palabra que sale de mi boca: no volverá a mí sin resultados, sino que sin falta hará lo que yo deseo».", "follow_up": "¿Por qué te da tanta seguridad saber que nada puede impedir lo que Jehová promete?"}, {"id": 77, "number": "077", "category": "Mi esperanza para el futuro", "phrase": "Cuando toda la familia humana esté unida adorando a Jehová con perfección, lo más bonito será...", "scripture": "Apocalipsis 7:9, 10", "scripture_quote": "Una gran muchedumbre de todas las naciones, tribus, pueblos e idiomas alabando unida a Dios.", "follow_up": "¿Cómo imaginas conocer amigos de todas las culturas con todo el tiempo del mundo?"}, {"id": 78, "number": "078", "category": "Mi esperanza para el futuro", "phrase": "Un talento o pasatiempo que hoy tengo poco tiempo para practicar pero que disfrutaré mucho en el Paraíso es...", "scripture": "Salmo 37:4", "scripture_quote": "«Disfruta muchísimo de Jehová, y él te concederá los deseos de tu corazón».", "follow_up": "¿Te gustaría enseñarles ese pasatiempo también a otros hermanos allí?"}, {"id": 79, "number": "079", "category": "Mi esperanza para el futuro", "phrase": "Lo que me ayuda a mantener viva y clara mi esperanza como un ancla firme es...", "scripture": "Hebreos 6:19", "scripture_quote": "«Tenemos esta esperanza como un ancla para el alma, tanto segura como firme».", "follow_up": "¿Qué hábito te ayuda a verte a ti mismo ya dentro del Nuevo Mundo?"}, {"id": 80, "number": "080", "category": "Mi esperanza para el futuro", "phrase": "Cuando pasen miles de años en el Paraíso y miremos atrás hacia estos días, creo que diremos...", "scripture": "Romanos 8:18", "scripture_quote": "«Considero que los sufrimientos del tiempo presente no son nada en comparación con la gloria que va a ser revelada».", "follow_up": "¿Por qué habrá valido la pena cada esfuerzo por mantenernos leales a Jehová hoy?"}, {"id": 81, "number": "081", "category": "Vida cristiana y gratitud", "phrase": "Algo sencillo de mi día a día por lo que hoy me siento muy agradecido es...", "scripture": "1 Tesalonicenses 5:18", "scripture_quote": "«Den gracias por todo».", "follow_up": "¿Por qué detenernos a notar las bendiciones pequeñas nos hace más felices?"}, {"id": 82, "number": "082", "category": "Vida cristiana y gratitud", "phrase": "Un aspecto del fruto del espíritu que deseo seguir cultivando con la ayuda de Jehová es...", "scripture": "Gálatas 5:22, 23", "scripture_quote": "«El fruto del espíritu es amor, felicidad, paz, paciencia, amabilidad, bondad, fe, apacibilidad, autodominio».", "follow_up": "¿En qué situaciones cotidianas sientes que esa cualidad marca una gran diferencia?"}, {"id": 83, "number": "083", "category": "Vida cristiana y gratitud", "phrase": "Un pequeño hábito espiritual que me ayuda a tener un día más tranquilo y enfocado es...", "scripture": "Mateo 5:3", "scripture_quote": "«Felices los que reconocen sus necesidades espirituales, puesto que a ellos les pertenece el Reino de los cielos».", "follow_up": "¿Qué consejo le darías a alguien que quiere ser más constante en su rutina espiritual?"}, {"id": 84, "number": "084", "category": "Vida cristiana y gratitud", "phrase": "Cuando tengo un día pesado o cansado, algo sano y edificante que me recarga las energías es...", "scripture": "Nehemías 8:10", "scripture_quote": "«La alegría que viene de Jehová es la fortaleza de ustedes».", "follow_up": "¿Cómo te ayuda descansar un poco o compartir con buenos amigos a recuperar el ánimo?"}, {"id": 85, "number": "085", "category": "Vida cristiana y gratitud", "phrase": "Una lección muy bonita que el aguante me ha enseñado con el paso del tiempo es...", "scripture": "Romanos 5:3, 4", "scripture_quote": "«El sufrimiento produce aguante; el aguante hace que tengamos la aprobación de Dios, y la aprobación de Dios produce esperanza».", "follow_up": "¿Notas que hoy enfrentas ciertas dificultades con más calma que hace unos años?"}, {"id": 86, "number": "086", "category": "Vida cristiana y gratitud", "phrase": "Perdonar de corazón, aunque a veces cueste, vale totalmente la pena porque...", "scripture": "Colosenses 3:13", "scripture_quote": "«Sigan soportándose unos a otros y perdonándose con generosidad... Así como Jehová los perdonó con generosidad a ustedes, háganlo ustedes también».", "follow_up": "¿Qué alivio siente uno mismo cuando decide soltar el resentimiento?"}, {"id": 87, "number": "087", "category": "Vida cristiana y gratitud", "phrase": "Una meta espiritual que me alegra estar buscando o que me gustaría alcanzar es...", "scripture": "Filipenses 3:14", "scripture_quote": "«Sigo corriendo hacia la meta».", "follow_up": "¿Qué primer paso pequeño te está ayudando a acercarte a esa meta?"}, {"id": 88, "number": "088", "category": "Vida cristiana y gratitud", "phrase": "Una cualidad que valoro muchísimo en un buen amigo o amiga es...", "scripture": "Proverbios 27:9", "scripture_quote": "«El aceite y el incienso alegran el corazón, igual que la dulce amistad que nace del consejo sincero».", "follow_up": "¿Cómo tratas tú mismo de demostrarles esa cualidad a tus amigos?"}, {"id": 89, "number": "089", "category": "Vida cristiana y gratitud", "phrase": "Algo que me ayuda a mantener una vida sencilla y disfrutar de lo verdaderamente importante es...", "scripture": "Filipenses 1:10", "scripture_quote": "«Para que se aseguren de qué cosas son las más importantes».", "follow_up": "¿Por qué tener menos complicaciones materiales suele darnos más paz mental?"}, {"id": 90, "number": "090", "category": "Vida cristiana y gratitud", "phrase": "Una frase amable o muestra de gratitud que recibí hace poco y me alegró toda la semana fue...", "scripture": "Proverbios 16:24", "scripture_quote": "«Las palabras amables son un panal de miel, dulces para el alma y curativas para los huesos».", "follow_up": "¿A quién podrías regalarle hoy unas palabras así de cariñosas?"}, {"id": 91, "number": "091", "category": "Vida cristiana y gratitud", "phrase": "Cuando toca esperar en Jehová antes de que cambie una situación, lo que me ayuda a ser paciente es...", "scripture": "Miqueas 7:7", "scripture_quote": "«Pero yo seguiré pendiente de Jehová. Esperaré con paciencia al Dios de mi salvación. Mi Dios me oirá».", "follow_up": "¿Qué cosas buenas podemos seguir haciendo mientras esperamos en Jehová?"}, {"id": 92, "number": "092", "category": "Vida cristiana y gratitud", "phrase": "Una decisión en mi vida de la que estoy profundamente agradecido por haber puesto a Jehová primero fue...", "scripture": "Mateo 6:33", "scripture_quote": "«Sigan buscando primero el Reino y la justicia de Dios, y entonces recibirán también todas esas cosas».", "follow_up": "¿Cómo viste cumplirse el cuidado de Jehová después de dar ese paso de fe?"}, {"id": 93, "number": "093", "category": "Vida cristiana y gratitud", "phrase": "Mostrar apacibilidad y responder con calma cuando hay tensión me ha enseñado que...", "scripture": "Proverbios 15:1", "scripture_quote": "«La respuesta apacible calma la furia, pero la palabra hiriente aumenta la ira».", "follow_up": "¿Qué te ayuda a hacer una pausa breve antes de responder en un momento tenso?"}, {"id": 94, "number": "094", "category": "Vida cristiana y gratitud", "phrase": "Algo por lo que doy gracias a Jehová acerca de mi familia o de mis amigos cercanos es...", "scripture": "Filipenses 1:3", "scripture_quote": "«Siempre le doy gracias a mi Dios cada vez que me acuerdo de ustedes».", "follow_up": "¿Con qué frecuencia les dices cuánto los quieres y valoras?"}, {"id": 95, "number": "095", "category": "Vida cristiana y gratitud", "phrase": "Para mí, ser hospitalario o generoso —incluso cuando tenemos poquito— trae felicidad porque...", "scripture": "Proverbios 11:25", "scripture_quote": "«La persona generosa prosperará, y el que reconforta a otros será él mismo reconfortado».", "follow_up": "¿Por qué la verdadera hospitalidad depende más del cariño que del menú?"}, {"id": 96, "number": "096", "category": "Vida cristiana y gratitud", "phrase": "Una verdad bíblica que me liberó de temores o preocupaciones innecesarias fue...", "scripture": "Juan 8:32", "scripture_quote": "«Conocerán la verdad, y la verdad los hará libres».", "follow_up": "¿Cómo cambió tu tranquilidad desde que comprendiste esa enseñanza?"}, {"id": 97, "number": "097", "category": "Vida cristiana y gratitud", "phrase": "Cuando miro atrás y veo cómo Jehová me ha ido moldeando, me da alegría notar que ahora...", "scripture": "Efesios 4:23, 24", "scripture_quote": "«Deben seguir renovando su forma de pensar y deben vestirse de la nueva personalidad».", "follow_up": "¿Por qué es bueno reconocer con humildad el progreso espiritual que ya hemos logrado?"}, {"id": 98, "number": "098", "category": "Vida cristiana y gratitud", "phrase": "Una forma práctica en la que procuro cuidar la paz y la unidad con los demás es...", "scripture": "Romanos 12:18", "scripture_quote": "«Si es posible, hasta donde dependa de ustedes, vivan en paz con todos».", "follow_up": "¿Por qué ser pacificador requiere verdadero valor y madurez cristiana?"}, {"id": 99, "number": "099", "category": "Vida cristiana y gratitud", "phrase": "Algo hermoso que aprendí en un momento de prueba y que hoy me permite consolar mejor a otros es...", "scripture": "Salmo 34:8", "scripture_quote": "«Prueben y vean que Jehová es bueno; feliz el hombre que se refugia en él».", "follow_up": "¿Has podido usar tu propia experiencia para escuchar y comprender mejor a un amigo?"}, {"id": 100, "number": "100", "category": "Vida cristiana y gratitud", "phrase": "Si pudiera resumir en pocas palabras por qué soy feliz sirviendo a Jehová, diría que...", "scripture": "Salmo 144:15", "scripture_quote": "«¡Feliz el pueblo cuyo Dios es Jehová!».", "follow_up": "¿Qué es lo que más paz le da a tu corazón al final de cada día?"}];
+
+/* Efectos de sonido suaves y cálidos (WebAudio sin archivos externos) */
+let audioCtx = null;
+function playGentleChime(kind) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (kind === "hand") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.35);
+    } else if (kind === "share") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(783.99, now + 0.09);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.start(now); osc.stop(now + 0.37);
+    } else if (kind === "pick") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.setValueAtTime(554.37, now + 0.08);
+      osc.frequency.setValueAtTime(659.25, now + 0.16);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+      osc.start(now); osc.stop(now + 0.45);
+    }
+  } catch (e) {}
+}
+
+/* Estado Base */
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let showingBack = false;
+let meditationOpen = false;
+
+/* Lista local de participantes para "¿Quién responde?" en familia */
+let familyMembers = JSON.parse(localStorage.getItem("jb4_family") || '[]');
+let familyBag = [];
+
+/* Estado Sala Multijugador (MQTT WebSockets TLS) */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const AVATARS = ["💜", "🕊️", "🌿", "⭐", "😊", "🦋", "🌸", "🦁", "🐑", "☀️", "🎵", "🙌"];
+let selectedAvatar = AVATARS[0];
+
+let mp = {
+  active: false,
+  role: null, // 'host' | 'player'
+  code: "",
+  myId: localStorage.getItem("jb_pid") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myName: localStorage.getItem("jb_pname") || "",
+  myAvatar: localStorage.getItem("jb4_avatar") || AVATARS[0],
+  client: null,
+  roundId: "r_1",
+  players: {},     // pid -> { pid, name, avatar }
+  responses: {},   // pid -> { pid, name, avatar, text, hearts, ts }
+  handsQueue: [],  // [{ pid, name, avatar, ts }]
+  picked: null,    // { pid, name, avatar }
+  spotlightPid: "",
+  pickedHistory: []
+};
+localStorage.setItem("jb_pid", mp.myId);
+selectedAvatar = mp.myAvatar;
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function initAvatarPicker() {
+  const grid = document.getElementById("joinAvatarGrid");
+  grid.innerHTML = AVATARS.map(av => `
+    <button type="button" class="avatar-opt ${av === selectedAvatar ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</button>
+  `).join("");
+  if (mp.myName) {
+    document.getElementById("joinNameInput").value = mp.myName;
+    document.getElementById("hostNameInput").value = mp.myName;
+  }
+}
+function pickAvatar(av, btn) {
+  selectedAvatar = av;
+  mp.myAvatar = av;
+  localStorage.setItem("jb4_avatar", av);
+  document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+/* Renderizado de la Carta Actual */
+function getCurrentCard() {
+  return deck[currentIndex] || ALL_CARDS[0];
+}
+
+function renderCard(fromSync = false) {
+  const c = getCurrentCard();
+  const cardEl = document.getElementById("card3d");
+
+  if (!fromSync) {
+    showingBack = false;
+    meditationOpen = false;
+    cardEl.classList.remove("draw-anim");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("draw-anim");
+  }
+
+  cardEl.classList.toggle("flipped", showingBack);
+
+  document.getElementById("cardNum").textContent = c.number;
+  const phrEl = document.getElementById("cardPhrase");
+  phrEl.textContent = c.phrase;
+  phrEl.classList.toggle("long-phrase", c.phrase.length > 78);
+  document.getElementById("cardCategory").textContent = c.category;
+
+  document.getElementById("medScripture").textContent = `📖 ${c.scripture} • TNM`;
+  document.getElementById("medQuote").textContent = c.scripture_quote;
+  document.getElementById("medFollowUp").innerHTML = `<strong>💬 Para seguir conversando:</strong> ${escapeHtml(c.follow_up)}`;
+  document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+
+  document.getElementById("progressText").textContent = `Carta ${currentIndex + 1} de ${deck.length} (Núm. ${c.number})`;
+
+  // Actualizar etiqueta del formulario en sala
+  const shortLead = c.phrase.replace(/\.\.\.$/, "");
+  document.getElementById("composerPromptLabel").textContent = `💬 «${shortLead}...»`;
+
+  if (!fromSync && mp.active && mp.role === "host") {
+    startNewMultiplayerRound();
+    broadcastRoomState();
+  }
+}
+
+function toggleCardBack() {
+  showingBack = !showingBack;
+  document.getElementById("card3d").classList.toggle("flipped", showingBack);
+}
+
+function toggleMeditation() {
+  if (mp.active && mp.role === "player") {
+    meditationOpen = !meditationOpen;
+    document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+    return;
+  }
+  meditationOpen = !meditationOpen;
+  document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+  if (mp.active && mp.role === "host") {
+    broadcastRoomState();
+  }
+}
+
+function nextCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function shuffleDeck() {
+  if (mp.active && mp.role === "player") return;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+document.getElementById("catFilter").addEventListener("change", (e) => {
+  if (mp.active && mp.role === "player") return;
+  const val = e.target.value;
+  deck = val === "ALL" ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.category === val);
+  currentIndex = 0;
+  renderCard();
+});
+
+/* =====================================================================
+   RULETA "¿QUIÉN RESPONDE?" (REUNIONES FAMILIARES Y SALA ONLINE)
+   ===================================================================== */
+const FRIENDLY_PROMPTS = [
+  "¡Quien esté sentado a tu derecha!",
+  "¡Quien haya cantado con más entusiasmo en la última reunión!",
+  "¡El más joven del grupo (y luego elige a alguien más)!",
+  "¡Quien haya preparado café, té o algo rico hoy!",
+  "¡Quien cumpla años más pronto!",
+  "¡Quien quiera empezar voluntariamente y elegir al siguiente!"
+];
+
+function handleWhoRespondsClick() {
+  if (mp.active && mp.role === "host") {
+    pickRandomRoomParticipant();
+    return;
+  }
+  if (familyMembers.length >= 2) {
+    spinFamilyParticipant();
+  } else {
+    openFamilyModal();
+  }
+}
+
+function openFamilyModal() {
+  renderFamilyChips();
+  document.getElementById("familyModal").classList.add("open");
+}
+function closeFamilyModal() {
+  document.getElementById("familyModal").classList.remove("open");
+}
+
+function saveFamilyMembers() {
+  localStorage.setItem("jb4_family", JSON.stringify(familyMembers));
+}
+
+function addFamilyMember(e) {
+  e.preventDefault();
+  const inp = document.getElementById("familyMemberInput");
+  const name = (inp.value || "").trim();
+  if (!name) return;
+  if (!familyMembers.includes(name)) {
+    familyMembers.push(name);
+    familyBag = [];
+    saveFamilyMembers();
+  }
+  inp.value = "";
+  renderFamilyChips();
+}
+
+function removeFamilyMember(idx) {
+  familyMembers.splice(idx, 1);
+  familyBag = [];
+  saveFamilyMembers();
+  renderFamilyChips();
+}
+
+function renderFamilyChips() {
+  const box = document.getElementById("familyChipsBox");
+  if (!familyMembers.length) {
+    box.innerHTML = `<span style="font-size:0.84rem; color:var(--ink-muted);">Aún no has añadido nombres (si pulsas «Elegir al azar» sin nombres, te daremos una dinámica simpática de grupo).</span>`;
+    return;
+  }
+  box.innerHTML = familyMembers.map((m, idx) => `
+    <span class="fam-chip">
+      💜 ${escapeHtml(m)}
+      <button type="button" onclick="removeFamilyMember(${idx})" title="Quitar">✖</button>
+    </span>
+  `).join("");
+}
+
+function spinFamilyParticipant() {
+  let chosen = "";
+  if (familyMembers.length > 0) {
+    if (familyBag.length === 0) {
+      familyBag = [...familyMembers];
+    }
+    const rIdx = Math.floor(Math.random() * familyBag.length);
+    chosen = "💜 " + familyBag.splice(rIdx, 1)[0];
+  } else {
+    chosen = FRIENDLY_PROMPTS[Math.floor(Math.random() * FRIENDLY_PROMPTS.length)];
+  }
+  playGentleChime("pick");
+  document.getElementById("rouletteWinnerLabel").textContent = chosen;
+  const banner = document.getElementById("familyTurnBanner");
+  document.getElementById("familyTurnText").textContent = `🎲 Turno para compartir en esta carta: ${chosen}`;
+  banner.classList.add("visible");
+}
+
+/* =====================================================================
+   SALA MULTIJUGADOR EN TIEMPO REAL (MQTT: esp-jb/q4/<CODE>/state & event)
+   ===================================================================== */
+const CHARS_BROKER0 = "ABCDEFGHJKLMN"; // A-N -> EMQX
+const CHARS_BROKER1 = "PQRSTUVWXYZ";   // P-Z -> HiveMQ
+const CHARS_REST = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateRoomCode(brokerIdx) {
+  const firstPool = brokerIdx === 0 ? CHARS_BROKER0 : CHARS_BROKER1;
+  let code = firstPool[Math.floor(Math.random() * firstPool.length)];
+  for (let i = 0; i < 3; i++) {
+    code += CHARS_REST[Math.floor(Math.random() * CHARS_REST.length)];
+  }
+  return code;
+}
+
+function getBrokerForCode(code) {
+  const first = (code || "A")[0].toUpperCase();
+  return CHARS_BROKER1.includes(first) ? BROKERS[1] : BROKERS[0];
+}
+
+function topicState(code) { return `esp-jb/q4/${code}/state`; }
+function topicEvent(code) { return `esp-jb/q4/${code}/event`; }
+
+function openRoomModal() {
+  if (mp.active) {
+    openInviteModal();
+    return;
+  }
+  document.getElementById("roomStatusMsg").style.display = "none";
+  document.getElementById("roomModal").classList.add("open");
+}
+function closeRoomModal() {
+  document.getElementById("roomModal").classList.remove("open");
+}
+function switchRoomTab(tab) {
+  document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+  document.getElementById("tabHostBtn").classList.toggle("active", tab === "host");
+  document.getElementById("joinTabPane").style.display = tab === "join" ? "flex" : "none";
+  document.getElementById("hostTabPane").style.display = tab === "host" ? "flex" : "none";
+  document.getElementById("roomStatusMsg").style.display = "none";
+}
+
+function showRoomError(msg) {
+  const el = document.getElementById("roomStatusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function connectMqttClient(brokerUrl, onReady, onFail) {
+  if (typeof mqtt === "undefined") {
+    onFail("Cargando librería de sala... intenta de nuevo en 2 segundos.");
+    return;
+  }
+  let settled = false;
+  const client = mqtt.connect(brokerUrl, {
+    clientId: "jb4_" + Math.random().toString(36).slice(2, 10),
+    clean: true,
+    connectTimeout: 5000,
+    reconnectPeriod: 2500,
+    timerVariant: "native"
+  });
+  const timer = setTimeout(() => {
+    if (!settled) {
+      settled = true;
+      try { client.end(true); } catch (e) {}
+      onFail("Tiempo de espera agotado.");
+    }
+  }, 5500);
+
+  client.on("connect", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      onReady(client);
+    }
+  });
+  client.on("error", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      try { client.end(true); } catch (e) {}
+      onFail("Error de red.");
+    }
+  });
+}
+
+function createRoomNow() {
+  const hostName = (document.getElementById("hostNameInput").value || "Anfitrión").trim();
+  localStorage.setItem("jb_pname", hostName);
+  const btn = document.getElementById("connectHostBtn");
+  btn.disabled = true;
+  btn.textContent = "Creando sala en vivo...";
+
+  const tryCreate = (brokerIdx) => {
+    const code = generateRoomCode(brokerIdx);
+    connectMqttClient(BROKERS[brokerIdx], (client) => {
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Sala Nueva Ahora";
+      setupHostSession(client, code, hostName);
+    }, () => {
+      if (brokerIdx === 0) {
+        tryCreate(1);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Crear Sala Nueva Ahora";
+        alert("No fue posible conectar con el servidor de salas. Verifica tu conexión a internet.");
+      }
+    });
+  };
+  tryCreate(0);
+}
+
+function setupHostSession(client, code, hostName) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "host";
+  mp.code = code;
+  mp.myName = hostName;
+  mp.myAvatar = "👑";
+  mp.client = client;
+  mp.players = {};
+  mp.pickedHistory = [];
+  startNewMultiplayerRound();
+
+  client.subscribe(topicEvent(code), { qos: 0 });
+  client.on("message", (topic, payload) => {
+    if (topic !== topicEvent(code)) return;
+    try {
+      const ev = JSON.parse(payload.toString());
+      handleHostIncomingEvent(ev);
+    } catch (e) {}
+  });
+
+  applyMultiplayerUI();
+  closeRoomModal();
+  broadcastRoomState();
+  openInviteModal();
+}
+
+function startNewMultiplayerRound() {
+  const c = getCurrentCard();
+  mp.roundId = `r_${c.id}_${Date.now()}`;
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  mp.spotlightPid = "";
+  resetComposerUI();
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+function resetComposerUI() {
+  const inp = document.getElementById("completionInput");
+  if (inp) inp.value = "";
+  document.getElementById("composerSavedTag").style.display = "none";
+  document.getElementById("sendCompletionBtn").textContent = "💜 Compartir en el muro";
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.remove("raised");
+  hBtn.textContent = "✋ Quiero compartir por voz";
+}
+
+function handleHostIncomingEvent(ev) {
+  if (!ev || !ev.type) return;
+
+  if (ev.type === "join" && ev.pid) {
+    mp.players[ev.pid] = {
+      pid: ev.pid,
+      name: (ev.name || "Participante").slice(0, 24),
+      avatar: ev.avatar || "💜"
+    };
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "leave" && ev.pid) {
+    delete mp.players[ev.pid];
+    mp.handsQueue = mp.handsQueue.filter(h => h.pid !== ev.pid);
+    renderRoomAlerts();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "share" && ev.pid && ev.roundId === mp.roundId) {
+    const cleanText = String(ev.text || "").trim().slice(0, 240);
+    if (!cleanText) return;
+    const p = mp.players[ev.pid] || { pid: ev.pid, name: (ev.name || "Participante").slice(0, 24), avatar: ev.avatar || "💜" };
+    if (ev.pid !== mp.myId) mp.players[ev.pid] = p;
+    const prev = mp.responses[ev.pid];
+    mp.responses[ev.pid] = {
+      pid: ev.pid,
+      name: p.name,
+      avatar: p.avatar,
+      text: cleanText,
+      hearts: prev ? prev.hearts : 0,
+      ts: prev ? prev.ts : Date.now()
+    };
+    playGentleChime("share");
+    renderMpPlayers();
+    renderLiveWall();
+    broadcastRoomState();
+  } else if (ev.type === "hand" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid] || { pid: ev.pid, name: (ev.name || "Participante").slice(0, 24), avatar: ev.avatar || "💜" };
+    const exists = mp.handsQueue.findIndex(h => h.pid === ev.pid);
+    if (ev.raised && exists < 0) {
+      mp.handsQueue.push({ pid: ev.pid, name: p.name, avatar: p.avatar, ts: Date.now() });
+      playGentleChime("hand");
+    } else if (!ev.raised && exists >= 0) {
+      mp.handsQueue.splice(exists, 1);
+    }
+    renderRoomAlerts();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "heart_resp" && ev.targetPid && mp.responses[ev.targetPid]) {
+    mp.responses[ev.targetPid].hearts = (mp.responses[ev.targetPid].hearts || 0) + 1;
+    renderLiveWall();
+    broadcastRoomState();
+  } else if (ev.type === "react" && ev.emoji) {
+    spawnFloatingReaction(ev.emoji, ev.name || "");
+  }
+}
+
+function broadcastRoomState() {
+  if (!mp.active || mp.role !== "host" || !mp.client) return;
+  const c = getCurrentCard();
+  const state = {
+    v: 1,
+    ts: Date.now(),
+    code: mp.code,
+    cardId: c.id,
+    cardPos: currentIndex + 1,
+    deckLen: deck.length,
+    meditate: meditationOpen,
+    roundId: mp.roundId,
+    players: mp.players,
+    responses: mp.responses,
+    handsQueue: mp.handsQueue,
+    picked: mp.picked,
+    spotlightPid: mp.spotlightPid
+  };
+  mp.client.publish(topicState(mp.code), JSON.stringify(state), { qos: 1, retain: true });
+}
+
+/* Unirse como Participante */
+function joinRoomNow() {
+  const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+  const name = (document.getElementById("joinNameInput").value || "").trim();
+  if (code.length !== 4) {
+    showRoomError("Escribe el código de 4 letras o números que aparece en la pantalla del anfitrión.");
+    return;
+  }
+  if (!name) {
+    showRoomError("Escribe tu nombre o familia para compartir en la sala.");
+    return;
+  }
+  localStorage.setItem("jb_pname", name);
+  const btn = document.getElementById("connectJoinBtn");
+  btn.disabled = true;
+  btn.textContent = "Conectando...";
+
+  const brokerUrl = getBrokerForCode(code);
+  connectMqttClient(brokerUrl, (client) => {
+    btn.disabled = false;
+    btn.textContent = "💜 Entrar a la Conversación";
+    setupPlayerSession(client, code, name, selectedAvatar);
+  }, () => {
+    btn.disabled = false;
+    btn.textContent = "💜 Entrar a la Conversación";
+    showRoomError("No se pudo conectar. Verifica tu conexión a internet e inténtalo nuevamente.");
+  });
+}
+
+let lastPlayerRoundId = "";
+
+function setupPlayerSession(client, code, name, avatar) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "player";
+  mp.code = code;
+  mp.myName = name;
+  mp.myAvatar = avatar;
+  mp.client = client;
+  mp.players = {};
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  lastPlayerRoundId = "";
+
+  client.subscribe(topicState(code), { qos: 1 });
+  client.subscribe(topicEvent(code), { qos: 0 });
+
+  client.on("message", (topic, payload) => {
+    try {
+      const data = JSON.parse(payload.toString());
+      if (topic === topicState(code)) {
+        handlePlayerIncomingState(data);
+      } else if (topic === topicEvent(code) && data.type === "react") {
+        spawnFloatingReaction(data.emoji, data.name || "");
+      }
+    } catch (e) {}
+  });
+
+  const sendJoin = () => {
+    client.publish(topicEvent(code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: name,
+      avatar: avatar
+    }), { qos: 1 });
+  };
+  sendJoin();
+  client.on("reconnect", sendJoin);
+
+  applyMultiplayerUI();
+  closeRoomModal();
+}
+
+function handlePlayerIncomingState(st) {
+  if (!st || st.closed) {
+    alert("El anfitrión finalizó la sala. ¡Gracias por compartir!");
+    leaveRoom(true);
+    return;
+  }
+  if (st.ts && (Date.now() - st.ts > 6 * 3600 * 1000)) return;
+
+  if (st.players && !st.players[mp.myId]) {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar
+    }), { qos: 1 });
+  }
+
+  const prevPickedPid = mp.picked ? mp.picked.pid : "";
+  mp.players = st.players || {};
+  mp.responses = st.responses || {};
+  mp.handsQueue = st.handsQueue || [];
+  mp.picked = st.picked || null;
+  mp.spotlightPid = st.spotlightPid || "";
+
+  if (mp.picked && mp.picked.pid && mp.picked.pid !== prevPickedPid) {
+    playGentleChime("pick");
+  }
+
+  const targetIdx = ALL_CARDS.findIndex(c => c.id === st.cardId);
+  if (targetIdx >= 0) {
+    deck = [...ALL_CARDS];
+    currentIndex = targetIdx;
+  }
+  meditationOpen = !!st.meditate;
+
+  if (st.roundId !== lastPlayerRoundId) {
+    lastPlayerRoundId = st.roundId;
+    mp.roundId = st.roundId;
+    showingBack = false;
+    resetComposerUI();
+  }
+
+  renderCard(true);
+  document.getElementById("progressText").textContent = `Carta ${st.cardPos || 1} de ${st.deckLen || 100} (Núm. ${getCurrentCard().number})`;
+
+  // Sincronizar estado del botón de mano del jugador
+  const myHand = mp.handsQueue.some(h => h.pid === mp.myId);
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.toggle("raised", myHand);
+  hBtn.textContent = myHand ? "✋ Mano levantada (toca para bajar)" : "✋ Quiero compartir por voz";
+
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+/* Enviar cómo completamos la frase al Muro en Vivo */
+function submitPhraseCompletion(e) {
+  e.preventDefault();
+  if (!mp.active || !mp.client) return;
+  const inp = document.getElementById("completionInput");
+  const text = (inp.value || "").trim();
+  if (!text) return;
+
+  document.getElementById("composerSavedTag").style.display = "inline";
+  document.getElementById("sendCompletionBtn").textContent = "✏️ Actualizar mi respuesta";
+
+  if (mp.role === "host") {
+    const prev = mp.responses[mp.myId];
+    mp.responses[mp.myId] = {
+      pid: mp.myId,
+      name: mp.myName || "Anfitrión",
+      avatar: "👑",
+      text: text.slice(0, 240),
+      hearts: prev ? prev.hearts : 0,
+      ts: prev ? prev.ts : Date.now()
+    };
+    playGentleChime("share");
+    renderLiveWall();
+    broadcastRoomState();
+  } else {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "share",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar,
+      roundId: mp.roundId,
+      text: text.slice(0, 240)
+    }), { qos: 1 });
+  }
+}
+
+/* Levantar / Bajar la mano para compartir por voz */
+function toggleRaiseHand() {
+  if (!mp.active || !mp.client) return;
+  const currentlyRaised = mp.handsQueue.some(h => h.pid === mp.myId);
+  const nextState = !currentlyRaised;
+
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.toggle("raised", nextState);
+  hBtn.textContent = nextState ? "✋ Mano levantada (toca para bajar)" : "✋ Quiero compartir por voz";
+
+  if (mp.role === "host") {
+    if (nextState) {
+      mp.handsQueue.push({ pid: mp.myId, name: mp.myName || "Anfitrión", avatar: "👑", ts: Date.now() });
+      playGentleChime("hand");
+    } else {
+      mp.handsQueue = mp.handsQueue.filter(h => h.pid !== mp.myId);
+    }
+    renderRoomAlerts();
+    broadcastRoomState();
+  } else {
+    if (nextState) playGentleChime("hand");
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "hand",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar,
+      roundId: mp.roundId,
+      raised: nextState
+    }), { qos: 1 });
+  }
+}
+
+/* Elegir participante conectado al azar (Anfitrión) */
+function pickRandomRoomParticipant() {
+  if (!mp.active || mp.role !== "host") return;
+  const list = Object.values(mp.players);
+  if (list.length === 0) {
+    alert("Aún no hay participantes conectados en la sala. Comparte el código o QR primero.");
+    return;
+  }
+  let pool = list.filter(p => !mp.pickedHistory.includes(p.pid));
+  if (pool.length === 0) {
+    mp.pickedHistory = [];
+    pool = list;
+  }
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  mp.pickedHistory.push(chosen.pid);
+  mp.picked = { pid: chosen.pid, name: chosen.name, avatar: chosen.avatar };
+  playGentleChime("pick");
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function clearPickedParticipant() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.picked = null;
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function clearRaisedHands() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.handsQueue = [];
+  resetHostHandBtn();
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function resetHostHandBtn() {
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.remove("raised");
+  hBtn.textContent = "✋ Quiero compartir por voz";
+}
+
+function toggleSpotlightResponse(pid) {
+  if (!mp.active || mp.role !== "host") return;
+  mp.spotlightPid = (mp.spotlightPid === pid) ? "" : pid;
+  renderLiveWall();
+  broadcastRoomState();
+}
+
+function sendHeartToResponse(targetPid) {
+  if (!mp.active || !mp.client) return;
+  if (mp.role === "host") {
+    if (mp.responses[targetPid]) {
+      mp.responses[targetPid].hearts = (mp.responses[targetPid].hearts || 0) + 1;
+      renderLiveWall();
+      broadcastRoomState();
+    }
+  } else {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "heart_resp",
+      targetPid: targetPid
+    }), { qos: 0 });
+  }
+}
+
+function sendReaction(emoji) {
+  if (!mp.active || !mp.client) return;
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "react",
+    pid: mp.myId,
+    name: mp.myName,
+    emoji: emoji
+  }), { qos: 0 });
+  if (mp.role === "host") spawnFloatingReaction(emoji, mp.myName);
+}
+
+function spawnFloatingReaction(emoji, name) {
+  const wrap = document.getElementById("floatingReactions");
+  const el = document.createElement("div");
+  el.className = "float-emoji";
+  el.style.right = (Math.floor(Math.random() * 54)) + "px";
+  el.textContent = name ? `${emoji} ${name}` : emoji;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+function renderRoomAlerts() {
+  const pickedEl = document.getElementById("pickedBanner");
+  if (mp.picked && mp.picked.name) {
+    const isMe = mp.picked.pid === mp.myId;
+    document.getElementById("pickedText").textContent = isMe
+      ? `🎲 ¡Te tocó compartir en esta carta, ${mp.picked.avatar} ${mp.picked.name}! Puedes escribir en el muro o hablar por voz.`
+      : `🎲 ¡Nos encantaría escuchar cómo completa la frase: ${mp.picked.avatar} ${mp.picked.name}!`;
+    pickedEl.classList.add("visible");
+  } else {
+    pickedEl.classList.remove("visible");
+  }
+
+  const handsEl = document.getElementById("handsBanner");
+  if (mp.handsQueue && mp.handsQueue.length > 0) {
+    const names = mp.handsQueue.map((h, i) => `${i + 1}. ${h.avatar} ${h.name}`).join("  •  ");
+    document.getElementById("handsText").textContent = `✋ Quieren compartir por voz: ${names}`;
+    handsEl.classList.add("visible");
+  } else {
+    handsEl.classList.remove("visible");
+  }
+}
+
+function renderMpPlayers() {
+  const strip = document.getElementById("mpPlayersStrip");
+  const list = Object.values(mp.players);
+  document.getElementById("mpCountLabel").textContent =
+    list.length === 0
+      ? "Esperando participantes..."
+      : `${list.length} ${list.length === 1 ? 'participante conectado' : 'participantes conectados'}`;
+
+  if (list.length === 0) {
+    strip.innerHTML = `<span style="font-size:0.85rem; opacity:0.9;">Comparte el código <strong>${mp.code}</strong> o el código QR para que los hermanos entren desde sus celulares.</span>`;
+    return;
+  }
+
+  strip.innerHTML = list.map(p => {
+    const hasShared = !!mp.responses[p.pid];
+    const hasHand = mp.handsQueue.some(h => h.pid === p.pid);
+    const isPicked = mp.picked && mp.picked.pid === p.pid;
+    let cls = "mp-player-chip";
+    if (isPicked) cls += " picked-now";
+    else if (hasHand) cls += " hand-up";
+    else if (hasShared) cls += " shared";
+
+    const badge = isPicked ? "🎲" : (hasHand ? "✋" : (hasShared ? "💬" : ""));
+    return `
+      <div class="${cls}">
+        <span>${p.avatar || '💜'}</span>
+        <span>${escapeHtml(p.name)}</span>
+        ${badge ? `<span>${badge}</span>` : ''}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderLiveWall() {
+  const box = document.getElementById("wallCardsContainer");
+  const badge = document.getElementById("wallCountBadge");
+  const items = Object.values(mp.responses || {}).sort((a, b) => {
+    if (a.pid === mp.spotlightPid) return -1;
+    if (b.pid === mp.spotlightPid) return 1;
+    return (a.ts || 0) - (b.ts || 0);
+  });
+
+  badge.textContent = `${items.length} ${items.length === 1 ? 'respuesta' : 'respuestas'}`;
+
+  if (items.length === 0) {
+    box.innerHTML = `
+      <div class="wall-empty">
+        Aún nadie ha escrito en esta carta.<br>¡Completa la frase arriba para que aparezca aquí en vivo o toca <strong>«✋ Quiero compartir por voz»</strong>!
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = `<div class="wall-cards-grid">${items.map(it => {
+    const isSpot = mp.spotlightPid === it.pid;
+    const spotBtn = mp.role === "host"
+      ? `<button type="button" class="wi-spot-btn" onclick="toggleSpotlightResponse('${it.pid}')">${isSpot ? '✨ Destacada' : '✨ Destacar'}</button>`
+      : (isSpot ? `<span style="font-size:0.75rem;font-weight:800;color:#7c3aed;">✨ Destacada</span>` : "");
+    return `
+      <article class="wall-item ${isSpot ? 'spotlight' : ''}">
+        <div class="wi-author">
+          <div class="wi-who">
+            <span class="wi-avatar">${it.avatar || '💜'}</span>
+            <span>${escapeHtml(it.name)}</span>
+          </div>
+          ${spotBtn}
+        </div>
+        <div class="wi-text"><span class="lead-dots">«...</span> ${escapeHtml(it.text)}<span class="lead-dots">»</span></div>
+        <div class="wi-foot">
+          <button type="button" class="wi-heart-btn" onclick="sendHeartToResponse('${it.pid}')">💜 ${it.hearts || 0}</button>
+        </div>
+      </article>
+    `;
+  }).join("")}</div>`;
+}
+
+function applyMultiplayerUI() {
+  const topBtn = document.getElementById("roomTopBtn");
+  const banner = document.getElementById("mpBanner");
+  const wsGrid = document.getElementById("workspaceGrid");
+  const wallCol = document.getElementById("wallColumn");
+
+  if (!mp.active) {
+    topBtn.textContent = "🌐 Sala Online";
+    topBtn.classList.remove("active-room");
+    banner.classList.remove("visible");
+    wsGrid.classList.remove("with-wall");
+    wallCol.classList.remove("visible");
+    document.querySelectorAll(".host-only-ctrl").forEach(el => el.style.display = "");
+    return;
+  }
+
+  topBtn.textContent = `🟢 Sala ${mp.code}`;
+  topBtn.classList.add("active-room");
+  banner.classList.add("visible");
+  wsGrid.classList.add("with-wall");
+  wallCol.classList.add("visible");
+  document.getElementById("familyTurnBanner").classList.remove("visible");
+
+  document.getElementById("mpCodeDisplay").textContent = mp.code;
+  document.getElementById("mpRoleLabel").textContent = mp.role === "host" ? "👑 Anfitrión • Sala:" : "📱 Participante • Sala:";
+
+  const isPlayer = mp.role === "player";
+  document.querySelectorAll(".host-only-ctrl").forEach(el => {
+    el.style.display = isPlayer ? "none" : "";
+  });
+
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+function leaveRoom(silent = false) {
+  if (!mp.active) return;
+  if (!silent && !confirm("¿Deseas salir de la sala de conversación?")) return;
+  try {
+    if (mp.client) {
+      if (mp.role === "host") {
+        mp.client.publish(topicState(mp.code), JSON.stringify({ closed: true, ts: Date.now() }), { qos: 1, retain: true });
+      } else {
+        mp.client.publish(topicEvent(mp.code), JSON.stringify({ type: "leave", pid: mp.myId }), { qos: 0 });
+      }
+      mp.client.end(true);
+    }
+  } catch (e) {}
+  mp.active = false;
+  mp.role = null;
+  mp.code = "";
+  mp.client = null;
+  mp.players = {};
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.history.replaceState({}, document.title, cleanUrl);
+  applyMultiplayerUI();
+  renderCard();
+}
+
+/* Invitación con QR SVG y WhatsApp */
+function getShareableRoomUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?sala=${mp.code}`;
+}
+
+function openInviteModal() {
+  if (!mp.active) return;
+  document.getElementById("inviteCodeBig").textContent = mp.code;
+  const url = getShareableRoomUrl();
+  const qrBox = document.getElementById("qrContainer");
+  qrBox.innerHTML = "";
+  if (typeof qrcode !== "undefined") {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    qrBox.innerHTML = qr.createSvgTag(5, 4);
+  }
+  document.getElementById("inviteModal").classList.add("open");
+}
+function closeInviteModal() {
+  document.getElementById("inviteModal").classList.remove("open");
+}
+
+function copyRoomLink() {
+  const url = getShareableRoomUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("copyLinkBtn");
+    btn.textContent = "✅ ¡Enlace copiado!";
+    setTimeout(() => { btn.textContent = "🔗 Copiar enlace directo de la sala"; }, 2200);
+  });
+}
+
+function shareWhatsAppInvite() {
+  const url = getShareableRoomUrl();
+  const text = `💜 ¡Únete a nuestra sala de *Conversaciones Edificantes: Completa la Frase (Edición Bíblica)*!\n🔑 Código de sala: *${mp.code}*\n👉 Entra directo desde tu celular aquí:\n${url}`;
+  if (navigator.share) {
+    navigator.share({ title: "Conversaciones Edificantes — Completa la Frase", text: text, url: url }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+}
+
+/* Catálogo Buscable de las 100 Cartas */
+function openCatalog() {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("catalogModal").classList.add("open");
+  renderCatalog();
+}
+function closeCatalog() {
+  document.getElementById("catalogModal").classList.remove("open");
+}
+function renderCatalog() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const cat = document.getElementById("catalogCatSelect").value;
+  const filtered = ALL_CARDS.filter(c => {
+    if (cat !== "ALL" && c.category !== cat) return false;
+    if (!q) return true;
+    return (
+      c.phrase.toLowerCase().includes(q) ||
+      c.number.includes(q) ||
+      c.category.toLowerCase().includes(q) ||
+      c.scripture.toLowerCase().includes(q) ||
+      c.scripture_quote.toLowerCase().includes(q)
+    );
+  });
+  document.getElementById("catalogGrid").innerHTML = filtered.map(c => `
+    <div class="cat-item" onclick="jumpToCard(${c.id})">
+      <div class="cat-item-top">
+        <span class="cat-item-num">#${c.number}</span>
+        <span class="cat-item-cat">${escapeHtml(c.category)}</span>
+      </div>
+      <div class="cat-item-phr">${escapeHtml(c.phrase)}</div>
+      <div class="cat-item-ref">📖 ${escapeHtml(c.scripture)}</div>
+    </div>
+  `).join("");
+}
+function jumpToCard(id) {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("catFilter").value = "ALL";
+  deck = [...ALL_CARDS];
+  currentIndex = deck.findIndex(c => c.id === id);
+  if (currentIndex < 0) currentIndex = 0;
+  closeCatalog();
+  renderCard();
+}
+
+function toggleFullScreen() {
+  document.body.classList.toggle("tv-mode");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-backdrop.open")) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (mp.active && mp.role === "player") return;
+  if (e.key === "ArrowRight") nextCard();
+  else if (e.key === "ArrowLeft") prevCard();
+  else if (e.key.toLowerCase() === "m") toggleMeditation();
+  else if (e.key.toLowerCase() === "d") toggleCardBack();
+});
+
+/* Soporte automático para ?sala=XXXX, #sala y localStorage.getItem('open_room') */
+function checkUrlRoomParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get("sala") || "").trim().toUpperCase();
+  if (code && code.length === 4) {
+    document.getElementById("joinCodeInput").value = code;
+    switchRoomTab("join");
+    openRoomModal();
+    return;
+  }
+  if (window.location.hash === "#sala" || localStorage.getItem("open_room") === "1") {
+    localStorage.removeItem("open_room");
+    switchRoomTab("host");
+    openRoomModal();
+  }
+}
+
+initAvatarPicker();
+renderCard();
+checkUrlRoomParam();
+</script>
+</body>
+</html>

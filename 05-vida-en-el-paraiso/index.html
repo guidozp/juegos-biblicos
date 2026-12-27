@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Conversaciones Edificantes: La Vida en el Paraíso</title>
+<meta name="description" content="100 cartas de conversación edificante sobre la vida en el Paraíso (TNM 2019), con ilustraciones HD, sala multijugador en tiempo real, muro de respuestas en vivo y PDF A4 imprimible.">
+<meta name="theme-color" content="#58783e">
+<style>
+  :root {
+    --olive-deep: #3d5629;
+    --olive-main: #58783e;
+    --olive-mid: #6f9152;
+    --olive-light: #89aa6a;
+    --sage-pill: #e4edd7;
+    --sage-soft: #f2f6eb;
+    --cream: #fbf6e8;
+    --cream-border: #e7dec5;
+    --ink: #223017;
+    --ink-muted: #50643f;
+    --wine: #8b0000;
+    --gold: #c9972c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 14% 8%, #ffffff 0%, rgba(255,255,255,0) 44%),
+      radial-gradient(circle at 86% 16%, #e3edd6 0%, rgba(227,237,214,0) 48%),
+      linear-gradient(180deg, #f3f7ec 0%, #e7f0dc 52%, #fbf6e8 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 36px;
+    overflow-x: hidden;
+  }
+
+  /* Barra Superior */
+  .top-bar {
+    width: 100%;
+    max-width: 1120px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 28px rgba(61, 86, 41, 0.13);
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-link {
+    text-decoration: none;
+    background: var(--sage-soft);
+    color: var(--olive-deep);
+    border: 1.5px solid #c9dbb4;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.16s ease;
+    flex-shrink: 0;
+  }
+  .home-link:hover { background: var(--sage-pill); transform: translateY(-1px); }
+  .brand-badge {
+    background: linear-gradient(135deg, #6b8e4e, #486431);
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(61, 86, 41, 0.28);
+    flex-shrink: 0;
+    padding: 5px;
+  }
+  .brand-badge svg { width: 100%; height: 100%; }
+  .brand h1 {
+    font-size: clamp(1.02rem, 2.3vw, 1.32rem);
+    line-height: 1.12;
+    color: var(--ink);
+    font-weight: 900;
+  }
+  .brand span {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  select, button, .btn-link {
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+  select {
+    background: #fff;
+    color: var(--ink);
+    padding: 8px 11px;
+    border: 1.5px solid #c4d7ae;
+    max-width: 240px;
+  }
+  .btn, .btn-link {
+    padding: 8px 13px;
+    background: #fff;
+    color: var(--olive-deep);
+    border: 1.5px solid #c4d7ae;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover, .btn-link:hover { background: var(--sage-soft); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #688b4b, #476330);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(71, 99, 48, 0.28);
+  }
+  .btn-primary:hover { filter: brightness(1.07); color: #fff; }
+
+  .btn-warm {
+    background: linear-gradient(135deg, #d69c2f, #b07a18);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(176, 122, 24, 0.28);
+  }
+  .btn-warm:hover { filter: brightness(1.07); color: #fff; }
+
+  .btn-room {
+    background: linear-gradient(135deg, #4b7d39, #2f5922);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(47, 89, 34, 0.28);
+  }
+  .btn-room:hover { filter: brightness(1.08); color: #fff; }
+  .btn-room.active-room {
+    background: linear-gradient(135deg, #16a34a, #0e7a36);
+    box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #b85c38, #8f4022);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(143, 64, 34, 0.24);
+  }
+  .btn-pdf:hover { filter: brightness(1.08); color: #fff; }
+
+  /* Banner Sala Multijugador */
+  .mp-banner {
+    width: 100%;
+    max-width: 1120px;
+    background: linear-gradient(135deg, #44622d, #5e8242);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(61, 86, 41, 0.26);
+  }
+  .mp-banner.visible { display: flex; }
+  .mp-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-room-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.16);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .mp-code-highlight {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    font-size: 1.05rem;
+  }
+  .dot-live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #86efac;
+    box-shadow: 0 0 8px #86efac;
+    display: inline-block;
+  }
+  .mp-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mp-player-chip {
+    background: rgba(255,255,255,0.94);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 5px 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    border: 2px solid transparent;
+  }
+  .mp-player-chip.shared {
+    border-color: #58783e;
+    background: #f2f7ea;
+  }
+  .mp-player-chip.hand-up {
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+  .mp-player-chip.picked-now {
+    border-color: #16a34a;
+    background: #ecfdf5;
+  }
+
+  /* Avisos de Mano Levantada y Turno al Azar */
+  .alert-strip {
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .alert-strip.visible { display: flex; animation: fadeIn 0.25s ease; }
+  .alert-hand {
+    background: linear-gradient(90deg, #fef3c7, #fde68a);
+    color: #78350f;
+  }
+  .alert-picked {
+    background: linear-gradient(90deg, #e7f3d8, #d7eabf);
+    color: #263b16;
+    border: 1.5px solid #b5d491;
+  }
+
+  /* Anuncio local "¿Quién comparte?" */
+  .family-turn-banner {
+    width: 100%;
+    max-width: 780px;
+    background: linear-gradient(135deg, #ffffff, #f2f6eb);
+    border: 2px solid #bed4a5;
+    border-radius: 18px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(88, 120, 62, 0.14);
+  }
+  .family-turn-banner.visible { display: flex; animation: fadeIn 0.25s ease; }
+
+  /* Layout Principal */
+  .workspace-grid {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .workspace-grid.with-wall {
+    display: grid;
+    grid-template-columns: minmax(320px, 415px) 1fr;
+    align-items: start;
+    gap: 22px;
+  }
+  @media (max-width: 860px) {
+    .workspace-grid.with-wall {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card-column {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Escenario de la Carta Vertical (Fiel a la foto: marco verde oliva #58783e + crema #fbf6e8 + hoja botánica + paisaje HD abajo) */
+  .card-stage {
+    width: 100%;
+    max-width: 376px;
+    perspective: 1500px;
+    margin: 2px auto 12px;
+  }
+  .vline-card-3d {
+    width: 100%;
+    aspect-ratio: 58 / 84;
+    min-height: 470px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vline-card-3d.flipped {
+    transform: rotateY(180deg);
+  }
+  .vline-card-3d.draw-anim {
+    animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardPop {
+    0% { opacity: 0.55; transform: translateY(10px) scale(0.97); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .vface {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    box-shadow:
+      0 20px 44px rgba(56, 80, 36, 0.25),
+      0 4px 12px rgba(56, 80, 36, 0.12);
+    user-select: none;
+  }
+
+  /* FRENTE DE LA CARTA */
+  .vface-front {
+    background: linear-gradient(160deg, #628446 0%, #506f37 100%);
+    padding: 13px;
+    display: flex;
+  }
+  .vface-front-inner {
+    width: 100%;
+    height: 100%;
+    background: var(--cream);
+    border-radius: 19px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: inset 0 0 0 1.5px rgba(88, 120, 62, 0.16);
+  }
+  .botanical-corner {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 96px;
+    height: 96px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.94;
+  }
+  .vf-content-top {
+    position: relative;
+    z-index: 3;
+    padding: 18px 20px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+  .vf-num-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 72%;
+    margin-bottom: 6px;
+  }
+  .vf-num-line {
+    height: 1.5px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #8aa76d, transparent);
+  }
+  .vf-number {
+    background: var(--sage-pill);
+    color: var(--olive-deep);
+    font-size: 0.92rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 4px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(88, 120, 62, 0.22);
+  }
+  .vf-cat-pill {
+    background: rgba(228, 237, 215, 0.85);
+    color: var(--olive-deep);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 13px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    max-width: 94%;
+  }
+  .vf-question {
+    font-size: clamp(1.16rem, 2.75vw, 1.38rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 2px 4px;
+  }
+  .vf-question.long-q {
+    font-size: clamp(1.04rem, 2.4vw, 1.2rem);
+  }
+
+  /* Ilustración HD del Paraíso integrada abajo */
+  .vf-art-wrap {
+    position: relative;
+    width: 100%;
+    height: 41%;
+    min-height: 170px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .vf-art-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(180deg, var(--cream) 0%, rgba(251, 246, 232, 0) 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .vf-art-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .vf-art-floral {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    width: 52px;
+    height: 34px;
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+  }
+
+  /* DORSO DE LA CARTA (Verde oliva #58783e con casita/árbol en trazo blanco fiel a la foto) */
+  .vface-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(165deg, #5e7f43 0%, #4d6b35 100%);
+    padding: 13px;
+    display: flex;
+    cursor: pointer;
+  }
+  .vface-back-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 19px;
+    border: 2px solid rgba(251, 246, 232, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 26px 18px 22px;
+  }
+  .vb-top-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cream);
+    font-size: 0.96rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .vb-top-line {
+    width: 18px;
+    height: 1.5px;
+    background: rgba(251, 246, 232, 0.7);
+  }
+  .vb-badge {
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 36px;
+    padding: 14px 26px;
+    box-shadow: 0 8px 20px rgba(24, 38, 12, 0.22);
+    margin: 6px 0;
+  }
+  .vb-badge-sub {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--olive-deep);
+    letter-spacing: 0.4px;
+  }
+  .vb-badge-main {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 2.05rem;
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .vb-lineart {
+    width: 86%;
+    max-width: 240px;
+    height: auto;
+  }
+
+  /* Panel desplegable opcional: Promesa bíblica (TNM 2019) */
+  .meditation-drawer {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid #c9dbb4;
+    border-radius: 20px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 26px rgba(61, 86, 41, 0.12);
+    display: none;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .meditation-drawer.visible {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .med-cite-pill {
+    align-self: flex-start;
+    background: #fdf1f1;
+    color: var(--wine);
+    border: 1.5px solid #efc0c0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .med-quote {
+    color: var(--wine);
+    font-style: italic;
+    font-size: 0.99rem;
+    line-height: 1.46;
+    font-weight: 600;
+  }
+  .med-wol-link {
+    align-self: flex-start;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--olive-deep);
+    text-decoration: none;
+    background: var(--sage-soft);
+    border: 1.5px solid #c4d7ae;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .med-wol-link:hover { background: var(--sage-pill); }
+
+  /* Controles Inferiores */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .action-bar .btn {
+    font-size: 0.94rem;
+    padding: 10px 16px;
+    border-radius: 14px;
+  }
+  .progress-text {
+    font-weight: 800;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  /* Columna Derecha: Panel Participante + Muro de Respuestas del Paraíso en Vivo */
+  .wall-column {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wall-column.visible { display: flex; }
+
+  .share-composer {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid #ffffff;
+    border-radius: 22px;
+    padding: 15px 18px;
+    box-shadow: 0 10px 26px rgba(61, 86, 41, 0.13);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .composer-lead {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--olive-deep);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .composer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .composer-textarea {
+    width: 100%;
+    min-height: 74px;
+    max-height: 150px;
+    resize: vertical;
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 2px solid #c6dab0;
+    background: var(--cream);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--ink);
+    outline: none;
+    line-height: 1.38;
+  }
+  .composer-textarea:focus {
+    border-color: var(--olive-main);
+    background: #ffffff;
+  }
+  .composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-hand {
+    background: linear-gradient(135deg, #e59a24, #c27b10);
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 12px rgba(194, 123, 16, 0.26);
+  }
+  .btn-hand.raised {
+    background: linear-gradient(135deg, #16a34a, #0e7a36);
+  }
+  .reactions-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .react-btn {
+    font-size: 1.18rem;
+    background: var(--sage-soft);
+    border: 1.5px solid #cadcb5;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .react-btn:active { transform: scale(1.22); }
+
+  /* Muro de Respuestas del Paraíso en Vivo */
+  .live-wall {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffffff;
+    border-radius: 24px;
+    padding: 16px 18px;
+    box-shadow: 0 12px 30px rgba(61, 86, 41, 0.13);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .live-wall-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #e1ecd4;
+  }
+  .live-wall-head h3 {
+    font-size: 1.06rem;
+    font-weight: 900;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .wall-count-badge {
+    background: var(--sage-pill);
+    color: var(--olive-deep);
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .wall-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 11px;
+  }
+  .wall-empty {
+    background: var(--cream);
+    border: 1.5px dashed #c6dab0;
+    border-radius: 16px;
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .wall-item {
+    background: var(--cream);
+    border: 2px solid #dde8ce;
+    border-radius: 18px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+    box-shadow: 0 5px 14px rgba(61, 86, 41, 0.08);
+    animation: fadeIn 0.28s ease;
+    transition: all 0.2s ease;
+  }
+  .wall-item.spotlight {
+    background: linear-gradient(160deg, #fffdf8 0%, #eaf3de 100%);
+    border-color: var(--olive-main);
+    box-shadow: 0 10px 24px rgba(88, 120, 62, 0.22);
+    transform: translateY(-2px);
+  }
+  .wi-author {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .wi-who {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+  .wi-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--sage-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  .wi-text {
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .wi-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .wi-heart-btn {
+    background: #fff;
+    border: 1.5px solid #d2e2be;
+    color: var(--olive-deep);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+  .wi-heart-btn:hover { background: var(--sage-soft); }
+  .wi-spot-btn {
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 8px;
+  }
+  .wi-spot-btn:hover { background: var(--sage-pill); color: var(--ink); }
+
+  /* Reacciones Flotantes */
+  .floating-reactions {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    pointer-events: none;
+    z-index: 250;
+  }
+  .float-emoji {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    border: 1.5px solid #cde0b6;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(61, 86, 41, 0.18);
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--ink);
+    white-space: nowrap;
+    animation: floatUp 2.7s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-175px) scale(1.06); }
+  }
+
+  /* Modo TV */
+  body.tv-mode .card-stage { max-width: 440px; }
+  body.tv-mode .vf-question { font-size: 1.62rem; }
+  body.tv-mode .vf-question.long-q { font-size: 1.38rem; }
+
+  /* Modales */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 38, 14, 0.62);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 160;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 980px;
+    max-height: 90vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(24, 38, 14, 0.38);
+  }
+  .modal.modal-sm { max-width: 530px; }
+  .modal-head {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #4b6933, #678a4a);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .room-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--sage-soft);
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .room-tab {
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .room-tab.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(61, 86, 41, 0.14);
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-group label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--olive-deep);
+  }
+  .field-group input {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #c6dab0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.35rem !important;
+    text-align: center;
+  }
+  .avatar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .avatar-opt {
+    font-size: 1.42rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--sage-soft);
+    border: 2px solid #d5e4c2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-opt.selected {
+    border-color: var(--olive-main);
+    background: var(--sage-pill);
+    transform: scale(1.08);
+  }
+
+  .qr-box {
+    background: var(--sage-soft);
+    border: 2px dashed #adc88e;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-code-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: var(--ink);
+    background: var(--cream);
+    border: 2px solid #c4d7ae;
+    padding: 4px 18px;
+    border-radius: 12px;
+  }
+  #qrContainer img, #qrContainer svg {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(61, 86, 41, 0.14);
+  }
+
+  /* Ruleta Familiar */
+  .family-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fam-chip {
+    background: var(--sage-soft);
+    border: 1.5px solid #c6dab0;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .fam-chip button {
+    background: transparent;
+    color: #9e2a42;
+    font-weight: 900;
+    font-size: 0.85rem;
+  }
+  .roulette-result-box {
+    background: var(--cream);
+    border: 2px solid #c0d6a7;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+  }
+  .roulette-winner {
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--olive-deep);
+    margin-top: 4px;
+  }
+
+  /* Catálogo de las 100 Cartas */
+  .modal-search {
+    padding: 12px 20px;
+    background: var(--sage-soft);
+    border-bottom: 1px solid #d5e4c2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .modal-search input {
+    flex: 1;
+    min-width: 210px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #bed4a5;
+    font-size: 0.95rem;
+  }
+  .catalog-grid {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 12px;
+  }
+  .cat-item {
+    background: var(--cream);
+    border: 1.5px solid #d5e4c2;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .cat-item:hover {
+    background: #fff;
+    border-color: var(--olive-main);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(61, 86, 41, 0.12);
+  }
+  .cat-item-thumb {
+    width: 100%;
+    height: 86px;
+    object-fit: cover;
+    display: block;
+  }
+  .cat-item-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cat-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .cat-item-num {
+    background: var(--olive-main);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .cat-item-cat {
+    background: var(--sage-pill);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cat-item-phr {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+  .cat-item-ref {
+    font-size: 0.76rem;
+    color: var(--wine);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <a class="home-link" href="../index.html" title="Volver al menú de Juegos Bíblicos">🏠</a>
+    <div class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 44 C20 38, 34 38, 54 44" stroke="#fbf6e8" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M18 42 V31 L27 24 L36 31 V42" stroke="#fbf6e8" stroke-width="2.6" stroke-linejoin="round"/>
+        <rect x="24" y="34" width="6" height="8" rx="1" stroke="#fbf6e8" stroke-width="2.2"/>
+        <path d="M45 42 V30" stroke="#fbf6e8" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="45" cy="24" r="7.5" stroke="#fbf6e8" stroke-width="2.5"/>
+        <circle cx="17" cy="18" r="4.5" stroke="#fbf6e8" stroke-width="2.2"/>
+      </svg>
+    </div>
+    <div>
+      <h1>Conversaciones Edificantes — La Vida en el Paraíso</h1>
+      <span>100 preguntas inspiradoras sobre el Nuevo Mundo • Traducción del Nuevo Mundo</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-room" id="roomTopBtn" onclick="openRoomModal()">🌐 Sala Online</button>
+    <a class="btn-link btn-pdf" href="./Juego_05_Vida_en_el_Paraiso_Imprimible.pdf" download title="Descargar las 100 cartas ilustradas, caja armable y dorso en PDF A4">🖨️ PDF Imprimible</a>
+    <select id="catFilter" class="host-only-ctrl" title="Filtrar por tema">
+      <option value="ALL">Todos los temas (100)</option>
+      <option value="🏡 Mi hogar y jardín">🏡 Mi hogar y jardín (20)</option>
+      <option value="🦁 Animales y creación">🦁 Animales y creación (20)</option>
+      <option value="🎨 Talentos, música y proyectos">🎨 Talentos, música y proyectos (20)</option>
+      <option value="🤗 Reencuentros y siervos fieles">🤗 Reencuentros y siervos fieles (20)</option>
+      <option value="🌍 Explorar la Tierra y alabar a Jehová">🌍 Explorar la Tierra y alabar a Jehová (20)</option>
+    </select>
+    <button class="btn host-only-ctrl" onclick="shuffleDeck()" title="Barajar cartas">🔀 Barajar</button>
+    <button class="btn btn-warm host-only-ctrl" onclick="handleWhoRespondsClick()" title="Elegir al azar quién comparte en esta carta">🎲 Sorteo</button>
+    <button class="btn host-only-ctrl" onclick="openCatalog()" title="Explorar y buscar en las 100 cartas">📚 100 Cartas</button>
+    <button class="btn" onclick="toggleFullScreen()" title="Modo TV / Pantalla completa">⛶ TV</button>
+  </div>
+</header>
+
+<!-- Banner de Sala Multijugador en Tiempo Real -->
+<section class="mp-banner" id="mpBanner">
+  <div class="mp-top-row">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="mp-room-pill">
+        <span class="dot-live"></span>
+        <span id="mpRoleLabel">Sala en vivo:</span>
+        <span class="mp-code-highlight" id="mpCodeDisplay">----</span>
+      </div>
+      <span id="mpCountLabel" style="font-size:0.86rem; font-weight:700; opacity:0.93;">Esperando participantes...</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+      <button class="btn host-only-ctrl" style="padding:6px 12px; font-size:0.82rem; background:#fbf6e8; color:#2b3e1b; border:none;" onclick="pickRandomRoomParticipant()">🎲 Elegir participante al azar</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openInviteModal()">📲 Invitar / QR</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="leaveRoom()">✖ Salir</button>
+    </div>
+  </div>
+
+  <div class="alert-strip alert-picked" id="pickedBanner">
+    <span id="pickedText">🎲 ¡Nos encantaría escuchar a...!</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearPickedParticipant()">Listo</button>
+  </div>
+
+  <div class="alert-strip alert-hand" id="handsBanner">
+    <span id="handsText">✋ Quieren compartir por voz:</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearRaisedHands()">Limpiar manos</button>
+  </div>
+
+  <div class="mp-players-strip" id="mpPlayersStrip"></div>
+</section>
+
+<!-- Banner de turno en reunión familiar local -->
+<div class="family-turn-banner" id="familyTurnBanner">
+  <span id="familyTurnText" style="font-weight:800; color:var(--ink); font-size:0.96rem;">🎲 Turno para compartir:</span>
+  <div style="display:flex; gap:6px;">
+    <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="spinFamilyParticipant()">🎲 Otro turno</button>
+    <button class="btn" style="padding:5px 10px; font-size:0.8rem;" onclick="openFamilyModal()">👥 Nombres</button>
+    <button class="btn" style="padding:5px 9px; font-size:0.8rem;" onclick="document.getElementById('familyTurnBanner').classList.remove('visible')">✖</button>
+  </div>
+</div>
+
+<!-- Área Principal -->
+<main class="workspace-grid" id="workspaceGrid">
+  <!-- Columna de la Carta Vertical -->
+  <div class="card-column">
+    <div class="card-stage">
+      <div class="vline-card-3d" id="card3d">
+        <!-- FRENTE DE LA CARTA -->
+        <div class="vface vface-front">
+          <div class="vface-front-inner">
+            <!-- Detalle botánico superior izquierdo -->
+            <svg class="botanical-corner" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M 4 8 Q 22 22, 26 52" fill="none" stroke="#58783e" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M 10 6 Q 36 12, 66 8" fill="none" stroke="#6d8f4e" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="26" cy="11" rx="10" ry="5" transform="rotate(-12 26 11)" fill="#7fa25d"/>
+              <ellipse cx="45" cy="9" rx="9" ry="4.5" transform="rotate(8 45 9)" fill="#638445"/>
+              <ellipse cx="59" cy="14" rx="7.5" ry="3.8" transform="rotate(24 59 14)" fill="#8fb06d"/>
+              <ellipse cx="14" cy="25" rx="9.5" ry="4.8" transform="rotate(55 14 25)" fill="#6c8d4d"/>
+              <ellipse cx="25" cy="34" rx="9" ry="4.6" transform="rotate(-25 25 34)" fill="#89aa66"/>
+              <ellipse cx="14" cy="44" rx="8.5" ry="4.2" transform="rotate(42 14 44)" fill="#58783e"/>
+              <ellipse cx="28" cy="54" rx="7.5" ry="3.8" transform="rotate(70 28 54)" fill="#7c9f59"/>
+              <ellipse cx="9" cy="60" rx="6.5" ry="3.2" transform="rotate(20 9 60)" fill="#96b575"/>
+            </svg>
+
+            <div class="vf-content-top">
+              <div class="vf-num-row">
+                <span class="vf-num-line"></span>
+                <span class="vf-number" id="cardNum">001</span>
+                <span class="vf-num-line"></span>
+              </div>
+              <div class="vf-cat-pill" id="cardCategory">🏡 Mi hogar y jardín</div>
+              <div class="vf-question" id="cardQuestion">Si pudieras elegir tres árboles frutales para plantar en el jardín de tu casa, ¿cuáles serían?</div>
+            </div>
+
+            <div class="vf-art-wrap">
+              <img class="vf-art-img" id="cardImg" src="img/paraiso_01.jpg" alt="Ilustración de la vida en el Paraíso">
+              <svg class="vf-art-floral" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="44" cy="24" r="4.5" fill="#fbf6e8"/>
+                <circle cx="51" cy="20" r="4" fill="#fbf6e8"/>
+                <circle cx="49" cy="29" r="4" fill="#fbf6e8"/>
+                <circle cx="40" cy="29" r="4" fill="#fbf6e8"/>
+                <circle cx="41" cy="19" r="4" fill="#fbf6e8"/>
+                <circle cx="45.5" cy="24" r="3" fill="#eab308"/>
+                <circle cx="25" cy="30" r="3.4" fill="#fbf6e8"/>
+                <circle cx="30" cy="27" r="3.2" fill="#fbf6e8"/>
+                <circle cx="29" cy="34" r="3.2" fill="#fbf6e8"/>
+                <circle cx="22" cy="34" r="3.2" fill="#fbf6e8"/>
+                <circle cx="26" cy="31" r="2.2" fill="#eab308"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- DORSO DE LA CARTA -->
+        <div class="vface vface-back" onclick="toggleCardBack()" title="Toca para volver al frente de la carta">
+          <div class="vface-back-frame">
+            <div class="vb-top-label">
+              <span class="vb-top-line"></span>
+              <span>Conversaciones<br>Edificantes</span>
+              <span class="vb-top-line"></span>
+            </div>
+
+            <div class="vb-badge">
+              <div class="vb-badge-sub">La Vida en el</div>
+              <div class="vb-badge-main">Paraíso</div>
+            </div>
+
+            <!-- Casita y árbol en trazo blanco -->
+            <svg class="vb-lineart" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Sol naciente con rayos -->
+              <path d="M 38 66 A 16 16 0 0 1 70 66" stroke="#fbf6e8" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="54" y1="42" x2="54" y2="33" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="36" y1="48" x2="30" y2="41" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="72" y1="48" x2="78" y2="41" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="28" y1="62" x2="19" y2="60" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Colinas suaves -->
+              <path d="M 10 80 Q 60 58, 125 76 T 212 74" stroke="#fbf6e8" stroke-width="2.3" stroke-linecap="round"/>
+              <path d="M 14 94 Q 108 76, 206 94" stroke="#fbf6e8" stroke-width="2.3" stroke-linecap="round"/>
+              <!-- Casita acogedora -->
+              <path d="M 76 80 V 61 L 104 45 L 132 61 V 80" stroke="#fbf6e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M 70 64 L 104 44 L 138 64" stroke="#fbf6e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+              <rect x="97" y="66" width="13" height="14" rx="1.5" stroke="#fbf6e8" stroke-width="2.2"/>
+              <rect x="82" y="65" width="9" height="8" rx="1" stroke="#fbf6e8" stroke-width="2"/>
+              <rect x="116" y="65" width="9" height="8" rx="1" stroke="#fbf6e8" stroke-width="2"/>
+              <!-- Árbol frondoso -->
+              <path d="M 164 78 V 50" stroke="#fbf6e8" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M 164 60 L 155 51 M 164 56 L 173 48" stroke="#fbf6e8" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 145 50 C 138 42, 144 30, 154 31 C 158 21, 174 21, 178 31 C 189 30, 194 43, 186 51 C 184 57, 175 60, 168 58 C 160 61, 148 58, 145 50 Z"
+                    stroke="#fbf6e8" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel desplegable opcional: Promesa bíblica (TNM 2019) -->
+    <section class="meditation-drawer" id="meditationDrawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <span class="med-cite-pill" id="medScripture">📖 Isaías 65:21 • TNM 2019</span>
+        <span style="font-size:0.78rem; font-weight:700; color:var(--ink-muted);">Promesa de Jehová</span>
+      </div>
+      <p class="med-quote" id="medQuote"></p>
+      <a class="med-wol-link" id="medWolLink" href="https://wol.jw.org/es/" target="_blank" rel="noopener">🔗 Leer contexto en wol.jw.org ↗</a>
+    </section>
+
+    <!-- Controles principales -->
+    <div class="action-bar" id="hostActionBar">
+      <button class="btn host-only-ctrl" onclick="prevCard()">⬅ Anterior</button>
+      <button class="btn" id="meditateBtn" onclick="toggleMeditation()">📖 Promesa bíblica (TNM)</button>
+      <button class="btn" onclick="toggleCardBack()" title="Ver el dorso de la carta">🔄 Dorso</button>
+      <button class="btn btn-primary host-only-ctrl" onclick="nextCard()">Siguiente Carta ➡</button>
+    </div>
+    <div class="progress-text" id="progressText">Carta 1 de 100 (Núm. 001)</div>
+  </div>
+
+  <!-- Columna de Sala en Vivo: Formulario + Muro de Respuestas del Paraíso en Vivo -->
+  <div class="wall-column" id="wallColumn">
+    <section class="share-composer">
+      <div class="composer-lead">
+        <span id="composerPromptLabel">🌿 ¿Qué te imaginas en el Paraíso?</span>
+        <span id="composerSavedTag" style="font-size:0.78rem; color:#15803d; display:none;">✅ Publicado en el muro</span>
+      </div>
+      <form class="composer-form" onsubmit="submitParadiseAnswer(event)">
+        <textarea class="composer-textarea" id="answerInput" maxlength="260" placeholder="Comparte tu respuesta o sueño del Nuevo Mundo con la sala..."></textarea>
+        <div class="composer-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="submit" class="btn btn-primary" id="sendAnswerBtn">🌿 Compartir en el muro</button>
+            <button type="button" class="btn-hand" id="raiseHandBtn" onclick="toggleRaiseHand()">✋ Compartir por voz</button>
+          </div>
+          <div class="reactions-bar" aria-label="Reacciones del Paraíso">
+            <button type="button" class="react-btn" onclick="sendReaction('🌿')" title="Paraíso">🌿</button>
+            <button type="button" class="react-btn" onclick="sendReaction('❤️')" title="Qué hermoso">❤️</button>
+            <button type="button" class="react-btn" onclick="sendReaction('🤩')" title="¡Qué ilusión!">🤩</button>
+            <button type="button" class="react-btn" onclick="sendReaction('🏡')" title="Mi hogar">🏡</button>
+            <button type="button" class="react-btn" onclick="sendReaction('🙌')" title="¡Alabado sea Jehová!">🙌</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="live-wall">
+      <div class="live-wall-head">
+        <h3>🌿🏡 Muro de Respuestas del Paraíso en Vivo</h3>
+        <span class="wall-count-badge" id="wallCountBadge">0 respuestas</span>
+      </div>
+      <div id="wallCardsContainer">
+        <div class="wall-empty">
+          Aún nadie ha escrito en esta carta.<br>¡Comparte tu respuesta arriba para que aparezca aquí en vivo o toca <strong>«✋ Compartir por voz»</strong>!
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="floating-reactions" id="floatingReactions"></div>
+
+<!-- Modal Crear / Unirse a Sala Online -->
+<div class="modal-backdrop" id="roomModal" onclick="if(event.target===this)closeRoomModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🌐 Sala del Paraíso en Tiempo Real</h3>
+      <button class="btn" onclick="closeRoomModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-tabs">
+        <button class="room-tab active" id="tabJoinBtn" onclick="switchRoomTab('join')">📱 Unirme con Código</button>
+        <button class="room-tab" id="tabHostBtn" onclick="switchRoomTab('host')">👑 Crear Sala (Anfitrión)</button>
+      </div>
+
+      <div id="joinTabPane" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field-group">
+          <label>Código de la Sala (4 letras o números)</label>
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="4" placeholder="EJ: ED24">
+        </div>
+        <div class="field-group">
+          <label>Tu nombre o familia</label>
+          <input type="text" id="joinNameInput" maxlength="24" placeholder="Ej: Sara / Fam. Morales">
+        </div>
+        <div class="field-group">
+          <label>Elige tu ícono</label>
+          <div class="avatar-grid" id="joinAvatarGrid"></div>
+        </div>
+        <div id="roomStatusMsg" style="font-size:0.88rem; font-weight:700; color:#b91c1c; display:none;"></div>
+        <button class="btn btn-primary" style="padding:13px; font-size:1rem;" id="connectJoinBtn" onclick="joinRoomNow()">🌿 Entrar a la Conversación</button>
+      </div>
+
+      <div id="hostTabPane" style="display:none; flex-direction:column; gap:13px;">
+        <p style="font-size:0.93rem; line-height:1.46; color:var(--ink);">
+          Como <strong>Anfitrión</strong>, muestras cada carta ilustrada en tu pantalla o TV. Todos los amigos conectados la ven al instante en su celular y pueden <strong>escribir sus respuestas</strong> en el <em>Muro de Respuestas del Paraíso en Vivo</em> o tocar <strong>«✋ Compartir por voz»</strong>.
+        </p>
+        <div class="field-group">
+          <label>Tu nombre o familia (Anfitrión)</label>
+          <input type="text" id="hostNameInput" maxlength="24" placeholder="Ej: Anfitrión">
+        </div>
+        <button class="btn btn-warm" style="padding:13px; font-size:1rem;" id="connectHostBtn" onclick="createRoomNow()">✨ Crear Sala Nueva Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Invitación QR + WhatsApp -->
+<div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📲 Invitar Amigos a la Sala</h3>
+      <button class="btn" onclick="closeInviteModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--ink-muted);">CÓDIGO DE SALA</div>
+        <div class="qr-code-big" id="inviteCodeBig">----</div>
+        <div id="qrContainer"></div>
+        <div style="font-size:0.84rem; color:var(--ink); font-weight:600;">Escanea el código QR con la cámara del celular o envía el enlace directo por WhatsApp:</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-primary" style="padding:12px; font-size:0.98rem; background:linear-gradient(135deg,#1da851,#128c7e);" onclick="shareWhatsAppInvite()">💬 Compartir invitación por WhatsApp</button>
+        <button class="btn" style="padding:11px; font-size:0.92rem;" onclick="copyRoomLink()" id="copyLinkBtn">🔗 Copiar enlace directo de la sala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sorteo "¿Quién comparte?" para Reuniones Familiares -->
+<div class="modal-backdrop" id="familyModal" onclick="if(event.target===this)closeFamilyModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🎲 ¿Quién comparte en esta carta?</h3>
+      <button class="btn" onclick="closeFamilyModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.91rem; color:var(--ink-muted); line-height:1.42;">
+        Ideal para la <strong>Noche de Adoración en Familia</strong> o una tarde con hermanos. Añade los nombres de quienes están presentes para sortear un turno con cariño:
+      </p>
+      <form style="display:flex; gap:8px;" onsubmit="addFamilyMember(event)">
+        <input type="text" id="familyMemberInput" maxlength="22" placeholder="Escribe un nombre (ej. Mateo, Abuela...)" style="flex:1; padding:10px 13px; border-radius:12px; border:2px solid #c6dab0; font-weight:700;">
+        <button type="submit" class="btn btn-primary">+ Añadir</button>
+      </form>
+      <div class="family-chips" id="familyChipsBox"></div>
+      <div class="roulette-result-box">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--ink-muted); text-transform:uppercase; letter-spacing:1px;">Le toca compartir a</div>
+        <div class="roulette-winner" id="rouletteWinnerLabel">🌿 Pulsa «Sortear ahora»</div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button class="btn btn-warm" style="padding:11px 20px; font-size:0.98rem;" onclick="spinFamilyParticipant()">🎲 Sortear ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo Buscable de las 100 Cartas -->
+<div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this)closeCatalog()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 Catálogo Completo (100 Cartas de La Vida en el Paraíso)</h3>
+      <button class="btn" onclick="closeCatalog()">✖ Cerrar</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="searchInput" placeholder="Buscar por pregunta, número (ej. 001), tema o texto bíblico..." oninput="renderCatalog()">
+      <select id="catalogCatSelect" onchange="renderCatalog()">
+        <option value="ALL">Todos los temas (100)</option>
+        <option value="🏡 Mi hogar y jardín">🏡 Mi hogar y jardín</option>
+        <option value="🦁 Animales y creación">🦁 Animales y creación</option>
+        <option value="🎨 Talentos, música y proyectos">🎨 Talentos, música y proyectos</option>
+        <option value="🤗 Reencuentros y siervos fieles">🤗 Reencuentros y siervos fieles</option>
+        <option value="🌍 Explorar la Tierra y alabar a Jehová">🌍 Explorar la Tierra y alabar a Jehová</option>
+      </select>
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<script src="../assets/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="../assets/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+
+<script>
+const ALL_CARDS = [{"id": 1, "number": "001", "category": "🏡 Mi hogar y jardín", "question": "Si pudieras elegir tres árboles frutales para plantar en el jardín de tu casa, ¿cuáles serían?", "image": "img/paraiso_01.jpg", "scripture": "Isaías 65:21", "scripture_text": "«Construirán casas y vivirán en ellas; plantarán viñas y comerán su fruto.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A21"}, {"id": 2, "number": "002", "category": "🏡 Mi hogar y jardín", "question": "¿Qué animal salvaje te gustaría que apareciera de vez en cuando frente a tu terraza?", "image": "img/paraiso_13.jpg", "scripture": "Isaías 11:6", "scripture_text": "«El lobo estará un tiempo con el cordero, el leopardo se echará con el cabrito, y el ternero, el león y el animal bien alimentado estarán juntos; y un simple niño los guiará.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A6"}, {"id": 3, "number": "003", "category": "🏡 Mi hogar y jardín", "question": "¿Prefieres que tu casa en el Paraíso esté cerca del mar, en la montaña, junto a un lago o en un valle?", "image": "img/paraiso_04.jpg", "scripture": "Isaías 32:18", "scripture_text": "«Mi pueblo vivirá en un lugar pacífico, en hogares seguros y en tranquilos lugares de descanso.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2032%3A18"}, {"id": 4, "number": "004", "category": "🏡 Mi hogar y jardín", "question": "¿De qué materiales te imaginas construyendo tu hogar: madera, piedra, bambú o una mezcla de todos?", "image": "img/paraiso_03.jpg", "scripture": "Isaías 65:22", "scripture_text": "«Porque los días de mi pueblo serán como los días de un árbol, y mis escogidos disfrutarán al máximo del fruto de su trabajo.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A22"}, {"id": 5, "number": "005", "category": "🏡 Mi hogar y jardín", "question": "Si tuvieras un rincón favorito para leer y meditar al aire libre en tu jardín, ¿cómo sería?", "image": "img/paraiso_06.jpg", "scripture": "Miqueas 4:4", "scripture_text": "«Cada uno se sentará debajo de su vid y debajo de su higuera, y nadie los asustará, porque así lo ha dicho la boca de Jehová de los ejércitos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Miqueas%204%3A4"}, {"id": 6, "number": "006", "category": "🏡 Mi hogar y jardín", "question": "¿Qué habitación o espacio de tu casa te haría más ilusión diseñar personalmente?", "image": "img/paraiso_02.jpg", "scripture": "Isaías 65:21", "scripture_text": "«Construirán casas y vivirán en ellas; plantarán viñas y comerán su fruto.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A21"}, {"id": 7, "number": "007", "category": "🏡 Mi hogar y jardín", "question": "¿Qué flores o aromas te gustaría sentir al abrir las ventanas cada mañana?", "image": "img/paraiso_09.jpg", "scripture": "Isaías 35:1, 2", "scripture_text": "«El desierto y la tierra reseca se alegrarán; la llanura desértica estará feliz y florecerá como el azafrán.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2035%3A1%2C%202"}, {"id": 8, "number": "008", "category": "🏡 Mi hogar y jardín", "question": "¿Cómo imaginas la mesa al aire libre donde recibirías a tu familia y a tus amigos?", "image": "img/paraiso_07.jpg", "scripture": "Salmo 133:1", "scripture_text": "«¡Mira qué bueno y qué agradable es que los hermanos vivan juntos en unidad!»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20133%3A1"}, {"id": 9, "number": "009", "category": "🏡 Mi hogar y jardín", "question": "¿Qué comida o fruta fresca prepararías primero para inaugurar tu casa con los vecinos?", "image": "img/paraiso_07.jpg", "scripture": "Isaías 25:6", "scripture_text": "«En esta montaña, Jehová de los ejércitos preparará para todos los pueblos un banquete con platos exquisitos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2025%3A6"}, {"id": 10, "number": "010", "category": "🏡 Mi hogar y jardín", "question": "¿Te gustaría tener un pequeño huerto orgánico propio? ¿Qué verduras y hierbas cultivarías?", "image": "img/paraiso_08.jpg", "scripture": "Salmo 67:6", "scripture_text": "«La tierra dará su fruto; Dios, nuestro Dios, nos bendecirá.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2067%3A6"}, {"id": 11, "number": "011", "category": "🏡 Mi hogar y jardín", "question": "¿Qué sonido natural te gustaría escuchar al despertar en tu hogar cada día?", "image": "img/paraiso_05.jpg", "scripture": "Salmo 37:11", "scripture_text": "«Pero los mansos heredarán la tierra y disfrutarán plenamente de abundante paz.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2037%3A11"}, {"id": 12, "number": "012", "category": "🏡 Mi hogar y jardín", "question": "¿Te gustaría tener un puente de madera sobre un arroyo, un estanque o una pequeña cascada en tu terreno?", "image": "img/paraiso_05.jpg", "scripture": "Isaías 35:6, 7", "scripture_text": "«En el desierto brotarán aguas, y torrentes en la llanura desértica. El suelo abrasado por el calor se convertirá en un estanque lleno de cañas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2035%3A6%2C%207"}, {"id": 13, "number": "013", "category": "🏡 Mi hogar y jardín", "question": "¿A qué amigos o familiares te encantaría invitar para que te ayuden a levantar las paredes de tu casa?", "image": "img/paraiso_03.jpg", "scripture": "Isaías 65:23", "scripture_text": "«No trabajarán duro en vano [...], porque son la descendencia compuesta por los bendecidos por Jehová.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A23"}, {"id": 14, "number": "014", "category": "🏡 Mi hogar y jardín", "question": "¿Preferirías vivir en una casa amplia de un solo piso o en una cabaña con mirador hacia el cielo estrellado?", "image": "img/paraiso_04.jpg", "scripture": "Salmo 37:29", "scripture_text": "«Los justos heredarán la tierra y vivirán en ella para siempre.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2037%3A29"}, {"id": 15, "number": "015", "category": "🏡 Mi hogar y jardín", "question": "¿Qué detalle acogedor no podría faltar en tu sala para pasar tardes largas conversando con los hermanos?", "image": "img/paraiso_02.jpg", "scripture": "Salmo 128:2", "scripture_text": "«Comerás lo que produzcas con el trabajo de tus manos. Serás feliz y te irá bien.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20128%3A2"}, {"id": 16, "number": "016", "category": "🏡 Mi hogar y jardín", "question": "Si tuvieras una pérgola o un patio sombreado, ¿qué planta trepadora elegirías para cubrirlo?", "image": "img/paraiso_06.jpg", "scripture": "Ezequiel 34:27", "scripture_text": "«Los árboles del campo darán su fruto y la tierra dará sus productos, y ellas vivirán seguras en su suelo.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Ezequiel%2034%3A27"}, {"id": 17, "number": "017", "category": "🏡 Mi hogar y jardín", "question": "¿Cómo imaginas el vecindario ideal donde todos cuidan la Tierra con amor y armonía?", "image": "img/paraiso_10.jpg", "scripture": "Génesis 2:15", "scripture_text": "«Jehová Dios puso al hombre en el jardín de Edén para que lo cultivara y lo cuidara.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=G%C3%A9nesis%202%3A15"}, {"id": 18, "number": "018", "category": "🏡 Mi hogar y jardín", "question": "¿Qué fruta tropical o exótica que casi nunca has probado te gustaría cosechar directamente del árbol?", "image": "img/paraiso_01.jpg", "scripture": "Salmo 72:16", "scripture_text": "«Habrá grano en abundancia en la tierra; en la cima de las montañas habrá sobreabundancia.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2072%3A16"}, {"id": 19, "number": "019", "category": "🏡 Mi hogar y jardín", "question": "¿Cómo te imaginas una noche tranquila en tu jardín contemplando el cielo sin contaminación lumínica?", "image": "img/paraiso_17.jpg", "scripture": "Salmo 8:3", "scripture_text": "«Cuando veo tus cielos, las obras de tus dedos, la luna y las estrellas que tú formaste...»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%208%3A3"}, {"id": 20, "number": "020", "category": "🏡 Mi hogar y jardín", "question": "Si pudieras plantar un árbol centenario para que dé sombra a generaciones de amigos, ¿cuál elegirías?", "image": "img/paraiso_23.jpg", "scripture": "Salmo 104:14", "scripture_text": "«Él hace crecer hierba para el ganado y vegetación para uso de la humanidad, para que la tierra produzca alimento.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A14"}, {"id": 21, "number": "021", "category": "🦁 Animales y creación", "question": "¿Con qué gran felino —león, tigre, leopardo o guepardo— te gustaría acostarte a descansar en la hierba?", "image": "img/paraiso_11.jpg", "scripture": "Isaías 11:7", "scripture_text": "«La vaca y la osa pacerán juntas, y sus crías se echarán juntas. El león comerá paja igual que el toro.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A7"}, {"id": 22, "number": "022", "category": "🦁 Animales y creación", "question": "Si pudieras nadar en paz junto a cualquier criatura marina, ¿elegirías delfines, ballenas o mantarrayas?", "image": "img/paraiso_15.jpg", "scripture": "Salmo 104:25", "scripture_text": "«Ahí está el mar, tan grande y extenso, repleto de incontables seres vivos, pequeños y grandes.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A25"}, {"id": 23, "number": "023", "category": "🦁 Animales y creación", "question": "¿Qué ave de colores llamativos te gustaría que se posara suavemente en tu brazo?", "image": "img/paraiso_12.jpg", "scripture": "Oseas 2:18", "scripture_text": "«Ese día haré un pacto a favor de ellos con los animales salvajes del campo, con las aves de los cielos y con los animales que se arrastran por el suelo.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Oseas%202%3A18"}, {"id": 24, "number": "024", "category": "🦁 Animales y creación", "question": "¿Te atreverías a darle un gran abrazo a un oso pardo o a un oso panda en el Nuevo Mundo?", "image": "img/paraiso_11.jpg", "scripture": "Isaías 65:25", "scripture_text": "«El lobo y el cordero comerán juntos, el león comerá paja igual que el toro [...] No harán ningún daño ni causarán ninguna ruina en toda mi santa montaña.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A25"}, {"id": 25, "number": "025", "category": "🦁 Animales y creación", "question": "¿Qué animal que hoy te da un poco de miedo te emociona poder tocar sin temor en el Paraíso?", "image": "img/paraiso_13.jpg", "scripture": "Isaías 11:8", "scripture_text": "«El niño de pecho jugará sobre la madriguera de la cobra, y el niño recién destetado pondrá su mano sobre la guarida de la serpiente venenosa.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A8"}, {"id": 26, "number": "026", "category": "🦁 Animales y creación", "question": "¿Te gustaría cabalgar por una pradera sin fin? ¿Cómo imaginas ese momento?", "image": "img/paraiso_14.jpg", "scripture": "Salmo 145:16", "scripture_text": "«Abres tu mano y satisfaces el deseo de todos los seres vivos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20145%3A16"}, {"id": 27, "number": "027", "category": "🦁 Animales y creación", "question": "¿Qué curiosidad sobre el comportamiento de los animales te gustaría investigar de cerca?", "image": "img/paraiso_16.jpg", "scripture": "Job 12:7, 8", "scripture_text": "«Pero, por favor, pregúntales a los animales, y ellos te instruirán; también a las aves de los cielos, y ellas te informarán.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Job%2012%3A7%2C%208"}, {"id": 28, "number": "028", "category": "🦁 Animales y creación", "question": "¿Te gustaría dar de comer de tu mano a una jirafa o caminar junto a una manada de elefantes?", "image": "img/paraiso_12.jpg", "scripture": "Génesis 1:28", "scripture_text": "«Tengan autoridad sobre los peces del mar, los animales voladores de los cielos y todos los seres vivos que se mueven sobre la tierra.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=G%C3%A9nesis%201%3A28"}, {"id": 29, "number": "029", "category": "🦁 Animales y creación", "question": "¿Qué animal acuático o de arrecife te gustaría observar haciendo buceo en aguas cristalinas?", "image": "img/paraiso_16.jpg", "scripture": "Salmo 104:24", "scripture_text": "«¡Cuántas son tus obras, oh, Jehová! Con sabiduría las has hecho todas. La tierra está llena de tus creaciones.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A24"}, {"id": 30, "number": "030", "category": "🦁 Animales y creación", "question": "¿Qué cachorro de animal salvaje crees que sería el más juguetón para ver correr con los niños?", "image": "img/paraiso_11.jpg", "scripture": "Isaías 11:6", "scripture_text": "«El lobo estará un tiempo con el cordero [...] y un simple niño los guiará.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A6"}, {"id": 31, "number": "031", "category": "🦁 Animales y creación", "question": "¿Te gustaría aprender cómo se comunican las ballenas o los lobos escuchándolos de cerca en la naturaleza?", "image": "img/paraiso_15.jpg", "scripture": "Salmo 148:7, 10", "scripture_text": "«Alaben a Jehová desde la tierra, grandes criaturas marinas [...] animales salvajes y todos los animales domésticos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20148%3A7%2C%2010"}, {"id": 32, "number": "032", "category": "🦁 Animales y creación", "question": "¿Qué insecto o mariposa te fascina por sus colores y te gustaría fotografiar o pintar con calma?", "image": "img/paraiso_16.jpg", "scripture": "Salmo 104:24", "scripture_text": "«¡Cuántas son tus obras, oh, Jehová! Con sabiduría las has hecho todas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A24"}, {"id": 33, "number": "033", "category": "🦁 Animales y creación", "question": "Si pudieras observar de cerca a un águila planeando sobre un cañón, ¿qué te enseñaría sobre Jehová?", "image": "img/paraiso_14.jpg", "scripture": "Isaías 40:31", "scripture_text": "«Los que ponen su esperanza en Jehová recobrarán las fuerzas. Se elevarán con alas como las águilas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2040%3A31"}, {"id": 34, "number": "034", "category": "🦁 Animales y creación", "question": "¿Qué animal nocturno —como un búho, un zorro o una luciérnaga— te gustaría ver en paz al anochecer?", "image": "img/paraiso_17.jpg", "scripture": "Ezequiel 34:25", "scripture_text": "«Haré un pacto de paz con ellas y eliminaré de la tierra a los animales salvajes feroces, para que ellas vivan seguras en el desierto y duerman en los bosques.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Ezequiel%2034%3A25"}, {"id": 35, "number": "035", "category": "🦁 Animales y creación", "question": "¿Qué pareja de animales muy distintos te haría reír ver descansando juntos en la misma sombra?", "image": "img/paraiso_13.jpg", "scripture": "Isaías 11:7", "scripture_text": "«La vaca y la osa pacerán juntas, y sus crías se echarán juntas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A7"}, {"id": 36, "number": "036", "category": "🦁 Animales y creación", "question": "¿Te gustaría visitar la sabana africana para caminar tranquilamente entre cebras, gacelas y leones?", "image": "img/paraiso_12.jpg", "scripture": "Isaías 11:9", "scripture_text": "«No causarán ningún daño ni ninguna ruina en toda mi santa montaña.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A9"}, {"id": 37, "number": "037", "category": "🦁 Animales y creación", "question": "¿Qué maravilla del reino vegetal —como bosques gigantes o flores bioluminiscentes— te gustaría estudiar?", "image": "img/paraiso_23.jpg", "scripture": "Salmo 96:12", "scripture_text": "«Que esté alegre el campo y todo lo que hay en él. Al mismo tiempo, que griten de alegría todos los árboles del bosque.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2096%3A12"}, {"id": 38, "number": "038", "category": "🦁 Animales y creación", "question": "¿Cómo imaginas ayudar a cuidar y restaurar un ecosistema entero con la guía de Jehová?", "image": "img/paraiso_14.jpg", "scripture": "Apocalipsis 11:18", "scripture_text": "«Llegó el tiempo señalado [...] para destruir a los que están destruyendo la tierra.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2011%3A18"}, {"id": 39, "number": "039", "category": "🦁 Animales y creación", "question": "¿Qué momento con la creación crees que te sacaría lágrimas de alegría y gratitud hacia el Creador?", "image": "img/paraiso_15.jpg", "scripture": "Apocalipsis 4:11", "scripture_text": "«Jehová nuestro Dios, tú mereces recibir la gloria, la honra y el poder, porque tú creaste todas las cosas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%204%3A11"}, {"id": 40, "number": "040", "category": "🦁 Animales y creación", "question": "Si pudieras contemplar los anillos de Saturno o las nebulosas con un telescopio en el Paraíso, ¿qué sentirías?", "image": "img/paraiso_18.jpg", "scripture": "Salmo 19:1", "scripture_text": "«Los cielos proclaman la gloria de Dios; los cielos altos anuncian las obras de sus manos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2019%3A1"}, {"id": 41, "number": "041", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué instrumento musical que hoy no sabes tocar te encantaría aprender a dominar en el Paraíso?", "image": "img/paraiso_19.jpg", "scripture": "Salmo 150:3, 4", "scripture_text": "«Alábenlo con el sonido del cuerno. Alábenlo con el instrumento de cuerda y el arpa.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20150%3A3%2C%204"}, {"id": 42, "number": "042", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué oficio artesanal —como carpintería, cerámica, pintura o escultura— te gustaría perfeccionar?", "image": "img/paraiso_20.jpg", "scripture": "Éxodo 35:35", "scripture_text": "«Él los ha llenado de destreza para hacer toda clase de trabajos de artesanía y bordado.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=%C3%89xodo%2035%3A35"}, {"id": 43, "number": "043", "category": "🎨 Talentos, música y proyectos", "question": "Si tuvieras siglos de vida saludable para estudiar una ciencia o un arte, ¿por cuál empezarías?", "image": "img/paraiso_18.jpg", "scripture": "Eclesiastés 3:11", "scripture_text": "«Él ha hecho todo hermoso a su debido tiempo. Hasta ha puesto la eternidad en el corazón de ellos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Eclesiast%C3%A9s%203%3A11"}, {"id": 44, "number": "044", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué canción del Reino o melodía nueva te gustaría cantar alrededor de una fogata con tus amigos?", "image": "img/paraiso_19.jpg", "scripture": "Salmo 104:33", "scripture_text": "«Le cantaré a Jehová toda mi vida; le cantaré alabanzas a mi Dios mientras viva.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A33"}, {"id": 45, "number": "045", "category": "🎨 Talentos, música y proyectos", "question": "¿Te gustaría aprender varios idiomas para conversar sin barreras con hermanos de todo el planeta?", "image": "img/paraiso_21.jpg", "scripture": "Sofonías 3:9", "scripture_text": "«Entonces les daré a los pueblos un lenguaje puro, para que todos invoquen el nombre de Jehová y le sirvan hombro a hombro.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Sofon%C3%ADas%203%3A9"}, {"id": 46, "number": "046", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué proyecto comunitario te haría más ilusión emprender: construir un puente, plantar un bosque o diseñar un jardín público?", "image": "img/paraiso_05.jpg", "scripture": "Isaías 65:22", "scripture_text": "«Mis escogidos disfrutarán al máximo del fruto de su trabajo.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A22"}, {"id": 47, "number": "047", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué deporte o actividad física al aire libre disfrutarías cuando tengas salud y energías perfectas?", "image": "img/paraiso_22.jpg", "scripture": "Isaías 35:6", "scripture_text": "«En ese tiempo, el cojo trepará como un ciervo y la lengua del mudo gritará de alegría.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2035%3A6"}, {"id": 48, "number": "048", "category": "🎨 Talentos, música y proyectos", "question": "Si pudieras diseñar y construir un mueble hermoso de madera con tus propias manos, ¿qué harías primero?", "image": "img/paraiso_20.jpg", "scripture": "Isaías 65:21", "scripture_text": "«Construirán casas y vivirán en ellas; plantarán viñas y comerán su fruto.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A21"}, {"id": 49, "number": "049", "category": "🎨 Talentos, música y proyectos", "question": "¿Te gustaría pintar paisajes del Paraíso, escribir poesía o componer música para alabar a Jehová?", "image": "img/paraiso_19.jpg", "scripture": "Salmo 92:4", "scripture_text": "«Porque tú me has alegrado, oh, Jehová, a causa de tus obras; grito de alegría por las obras de tus manos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2092%3A4"}, {"id": 50, "number": "050", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué plato o especialidad culinaria de otra cultura te encantaría aprender a cocinar con calma?", "image": "img/paraiso_07.jpg", "scripture": "Salmo 104:15", "scripture_text": "«...vino que alegra el corazón del hombre, aceite que hace brillar el rostro y pan que fortalece el corazón del hombre.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20104%3A15"}, {"id": 51, "number": "051", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué habilidad práctica —como navegación, botánica, arquitectura o astronomía— te despierta más curiosidad?", "image": "img/paraiso_17.jpg", "scripture": "Proverbios 2:6", "scripture_text": "«Porque Jehová mismo da la sabiduría; de su boca provienen el conocimiento y el discernimiento.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Proverbios%202%3A6"}, {"id": 52, "number": "052", "category": "🎨 Talentos, música y proyectos", "question": "¿Te gustaría formar parte de una gran orquesta o coro al aire libre en un valle rodeado de montañas?", "image": "img/paraiso_19.jpg", "scripture": "Salmo 98:4", "scripture_text": "«Griten de triunfo a Jehová, todos los habitantes de la tierra. Alégrense, griten de felicidad y canten alabanzas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2098%3A4"}, {"id": 53, "number": "053", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué proyecto de restauración de la Tierra te entusiasmaría más realizar hombro a hombro con la congregación?", "image": "img/paraiso_10.jpg", "scripture": "Isaías 35:1", "scripture_text": "«El desierto y la tierra reseca se alegrarán; la llanura desértica estará feliz y florecerá como el azafrán.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2035%3A1"}, {"id": 54, "number": "054", "category": "🎨 Talentos, música y proyectos", "question": "Cuando recuperes el vigor juvenil perfecto, ¿qué aventura física que hoy ves difícil te gustaría intentar?", "image": "img/paraiso_22.jpg", "scripture": "Job 33:25", "scripture_text": "«Que su carne se vuelva más fresca que en la juventud; que vuelva a tener el vigor de su juventud.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Job%2033%3A25"}, {"id": 55, "number": "055", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué enseñanza o habilidad que ya tienes hoy te haría feliz compartir con los recién resucitados?", "image": "img/paraiso_21.jpg", "scripture": "Isaías 11:9", "scripture_text": "«La tierra sin duda estará llena del conocimiento de Jehová como las aguas cubren el mar.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A9"}, {"id": 56, "number": "056", "category": "🎨 Talentos, música y proyectos", "question": "¿Te gustaría diseñar un jardín botánico con plantas y flores de los cinco continentes?", "image": "img/paraiso_06.jpg", "scripture": "Génesis 2:9", "scripture_text": "«Jehová Dios hizo crecer de la tierra todo tipo de árboles de aspecto agradable y buenos para comer.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=G%C3%A9nesis%202%3A9"}, {"id": 57, "number": "057", "category": "🎨 Talentos, música y proyectos", "question": "Si pudieras construir un bote artesanal de madera para pasear por un lago tranquilo, ¿con quién irías?", "image": "img/paraiso_04.jpg", "scripture": "Salmo 37:11", "scripture_text": "«Los mansos heredarán la tierra y disfrutarán plenamente de abundante paz.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2037%3A11"}, {"id": 58, "number": "058", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué libro de historia natural o de memorias del pueblo de Dios te gustaría ayudar a recopilar?", "image": "img/paraiso_23.jpg", "scripture": "Apocalipsis 20:12", "scripture_text": "«Y se abrieron rollos. Pero se abrió otro rollo: el rollo de la vida.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2020%3A12"}, {"id": 59, "number": "059", "category": "🎨 Talentos, música y proyectos", "question": "¿Cómo imaginas enseñar a los niños sobre la creación caminando con ellos por el bosque?", "image": "img/paraiso_21.jpg", "scripture": "Salmo 145:4", "scripture_text": "«Generación tras generación alabará tus obras; hablarán de tus actos poderosos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20145%3A4"}, {"id": 60, "number": "060", "category": "🎨 Talentos, música y proyectos", "question": "¿Qué talento escondido crees que descubrirás en ti cuando ya no existan el estrés ni la falta de tiempo?", "image": "img/paraiso_20.jpg", "scripture": "Isaías 33:24", "scripture_text": "«Y ningún residente dirá: “Estoy enfermo”.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2033%3A24"}, {"id": 61, "number": "061", "category": "🤗 Reencuentros y siervos fieles", "question": "¿A qué ser querido que descansa en la muerte sueñas con correr a abrazar en primer lugar?", "image": "img/paraiso_25.jpg", "scripture": "Juan 5:28, 29", "scripture_text": "«Viene la hora en que todos los que están en las tumbas oirán su voz y saldrán.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Juan%205%3A28%2C%2029"}, {"id": 62, "number": "062", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué sería lo primero que le contarías o mostrarías a un familiar querido al darle la bienvenida?", "image": "img/paraiso_24.jpg", "scripture": "Job 14:15", "scripture_text": "«Tú llamarás y yo te responderé. Sentirás un profundo deseo de volver a ver la obra de tus manos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Job%2014%3A15"}, {"id": 63, "number": "063", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Con qué siervo o sierva fiel de la Biblia te gustaría sentarte a conversar toda una tarde?", "image": "img/paraiso_30.jpg", "scripture": "Hechos 24:15", "scripture_text": "«Va a haber una resurrección tanto de justos como de injustos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Hechos%2024%3A15"}, {"id": 64, "number": "064", "category": "🤗 Reencuentros y siervos fieles", "question": "Si pudieras hablar con Noé bajo un arcoíris, ¿qué pregunta le harías sobre la construcción del arca?", "image": "img/paraiso_29.jpg", "scripture": "Génesis 9:13", "scripture_text": "«Pongo mi arcoíris en las nubes, y servirá de señal del pacto entre yo y la tierra.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=G%C3%A9nesis%209%3A13"}, {"id": 65, "number": "065", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué le pedirías a David que tocara en su arpa mientras escuchas sus historias de confianza en Jehová?", "image": "img/paraiso_30.jpg", "scripture": "Salmo 23:1", "scripture_text": "«Jehová es mi Pastor. Nada me faltará.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2023%3A1"}, {"id": 66, "number": "066", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué te gustaría preguntarle a Daniel sobre la noche que pasó tranquilo en el foso de los leones?", "image": "img/paraiso_11.jpg", "scripture": "Daniel 12:13", "scripture_text": "«Descansarás, pero te levantarás para recibir tu parte al fin de los días.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Daniel%2012%3A13"}, {"id": 67, "number": "067", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Cómo imaginas escuchar de boca de María, Marta y Lázaro cómo fue su amistad con Jesús?", "image": "img/paraiso_27.jpg", "scripture": "Juan 11:25", "scripture_text": "«Jesús le dijo: “Yo soy la resurrección y la vida. El que demuestre fe en mí, aunque muera, llegará a vivir”.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Juan%2011%3A25"}, {"id": 68, "number": "068", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué comida especial o sorpresa te gustaría preparar para celebrar un reencuentro familiar en el Paraíso?", "image": "img/paraiso_25.jpg", "scripture": "Isaías 25:8", "scripture_text": "«Él eliminará la muerte para siempre, y el Señor Soberano Jehová secará las lágrimas de todos los rostros.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2025%3A8"}, {"id": 69, "number": "069", "category": "🤗 Reencuentros y siervos fieles", "question": "¿A qué personaje femenino de la Biblia —como Rut, Ester, Sara o Débora— te gustaría darle un abrazo y agradecerle su ejemplo?", "image": "img/paraiso_28.jpg", "scripture": "Proverbios 31:30", "scripture_text": "«La mujer que teme a Jehová recibirá alabanzas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Proverbios%2031%3A30"}, {"id": 70, "number": "070", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué lugar hermoso de la Tierra te gustaría recorrer de la mano de un ser querido resucitado?", "image": "img/paraiso_26.jpg", "scripture": "Apocalipsis 21:4", "scripture_text": "«Y les secará toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá más tristeza ni llanto ni dolor.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2021%3A4"}, {"id": 71, "number": "071", "category": "🤗 Reencuentros y siervos fieles", "question": "Si pudieras entrevistar a Abrahán y Sara, ¿qué les preguntarías sobre su fe al dejar Ur?", "image": "img/paraiso_24.jpg", "scripture": "Hebreos 11:10", "scripture_text": "«Porque él esperaba la ciudad que tiene fundamentos verdaderos, cuyo diseñador y constructor es Dios.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Hebreos%2011%3A10"}, {"id": 72, "number": "072", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué te gustaría conversar con el apóstol Pablo sobre sus viajes y las cartas que nos animan hasta hoy?", "image": "img/paraiso_33.jpg", "scripture": "2 Timoteo 4:7", "scripture_text": "«He peleado el noble combate, he terminado la carrera, me he mantenido en la fe.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=2%20Timoteo%204%3A7"}, {"id": 73, "number": "073", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué detalle de la fidelidad de Job te conmueve más y te gustaría comentar personalmente con él?", "image": "img/paraiso_24.jpg", "scripture": "Santiago 5:11", "scripture_text": "«Ustedes han oído del aguante de Job y han visto el resultado que Jehová le dio, y que Jehová es muy cariñoso y misericordioso.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Santiago%205%3A11"}, {"id": 74, "number": "074", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Cómo imaginas el momento en que los padres vuelvan a abrazar a sus hijos que perdieron en este sistema?", "image": "img/paraiso_26.jpg", "scripture": "Lucas 7:15", "scripture_text": "«Y el muerto se sentó y comenzó a hablar, y Jesús se lo entregó a su madre.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Lucas%207%3A15"}, {"id": 75, "number": "075", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué te gustaría preguntarle a Moisés sobre el momento en que se abrieron las aguas del mar Rojo?", "image": "img/paraiso_29.jpg", "scripture": "Éxodo 14:13", "scripture_text": "«No tengan miedo. Manténganse firmes y vean cómo los salvará Jehová hoy.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=%C3%89xodo%2014%3A13"}, {"id": 76, "number": "076", "category": "🤗 Reencuentros y siervos fieles", "question": "¿A qué hermano o hermana mayor de tu congregación te haría ilusión volver a ver joven y lleno de vitalidad?", "image": "img/paraiso_28.jpg", "scripture": "Job 33:25", "scripture_text": "«Que su carne se vuelva más fresca que en la juventud; que vuelva a tener el vigor de su juventud.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Job%2033%3A25"}, {"id": 77, "number": "077", "category": "🤗 Reencuentros y siervos fieles", "question": "Si pudieras ayudar a alguien resucitado que nunca conoció la Biblia a conocer a Jehová, ¿qué relato le leerías primero?", "image": "img/paraiso_21.jpg", "scripture": "Isaías 11:9", "scripture_text": "«La tierra sin duda estará llena del conocimiento de Jehová como las aguas cubren el mar.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2011%3A9"}, {"id": 78, "number": "078", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué te gustaría preguntarle a José sobre cómo logró perdonar de corazón a sus hermanos?", "image": "img/paraiso_27.jpg", "scripture": "Génesis 50:21", "scripture_text": "«Así que no tengan miedo. Yo seguiré suministrándoles alimento a ustedes y a sus hijos pequeños. Así los consoló y los tranquilizó.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=G%C3%A9nesis%2050%3A21"}, {"id": 79, "number": "079", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Cómo imaginas las risas y las lágrimas de alegría cuando la muerte sea eliminada para siempre?", "image": "img/paraiso_25.jpg", "scripture": "1 Corintios 15:26", "scripture_text": "«Y el último enemigo, la muerte, será destruido.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=1%20Corintios%2015%3A26"}, {"id": 80, "number": "080", "category": "🤗 Reencuentros y siervos fieles", "question": "¿Qué historia de fidelidad de nuestra época te encantaría contarles a los profetas de la antigüedad?", "image": "img/paraiso_33.jpg", "scripture": "Salmo 45:16", "scripture_text": "«Tus hijos ocuparán el lugar de tus antepasados; tú los nombrarás príncipes en toda la tierra.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2045%3A16"}, {"id": 81, "number": "081", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué país o maravilla natural del planeta sueñas con visitar primero en el Nuevo Mundo?", "image": "img/paraiso_32.jpg", "scripture": "Salmo 115:16", "scripture_text": "«En cuanto a los cielos, le pertenecen a Jehová, pero la tierra se la ha dado a los hijos de los hombres.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20115%3A16"}, {"id": 82, "number": "082", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Te gustaría caminar por una selva tropical hasta descubrir una cascada escondida de agua cristalina?", "image": "img/paraiso_31.jpg", "scripture": "Isaías 45:18", "scripture_text": "«No la creó simplemente para nada, sino que la formó para que fuera habitada.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2045%3A18"}, {"id": 83, "number": "083", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo imaginas un viaje en familia recorriendo montañas nevadas y praderas llenas de flores silvestres?", "image": "img/paraiso_32.jpg", "scripture": "Salmo 72:7", "scripture_text": "«En sus días florecerá el justo y abundará la paz hasta que ya no exista la luna.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2072%3A7"}, {"id": 84, "number": "084", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué playa virgen o isla paradisíaca te gustaría explorar caminando descalzo junto al mar?", "image": "img/paraiso_34.jpg", "scripture": "Salmo 96:11", "scripture_text": "«Que se alegren los cielos y esté feliz la tierra; que ruja el mar y todo lo que lo llena.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2096%3A11"}, {"id": 85, "number": "085", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué fenómeno natural —como una aurora boreal, un géiser o un eclipse— te gustaría presenciar con tus amigos?", "image": "img/paraiso_17.jpg", "scripture": "Salmo 19:1", "scripture_text": "«Los cielos proclaman la gloria de Dios; los cielos altos anuncian las obras de sus manos.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2019%3A1"}, {"id": 86, "number": "086", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo imaginas una reunión espiritual al aire libre rodeados de árboles y el canto de las aves?", "image": "img/paraiso_33.jpg", "scripture": "Salmo 148:9, 13", "scripture_text": "«Montañas y todas las colinas, árboles frutales y todos los cedros [...] Que alaben el nombre de Jehová.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20148%3A9%2C%2013"}, {"id": 87, "number": "087", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué sensación crees que tendrás el primer día en que te des cuenta de que ya no hay dolor ni ansiedad?", "image": "img/paraiso_35.jpg", "scripture": "Apocalipsis 21:4", "scripture_text": "«Y les secará toda lágrima de sus ojos, y la muerte ya no existirá, ni habrá más tristeza ni llanto ni dolor.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2021%3A4"}, {"id": 88, "number": "088", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué lugar bíblico —como el mar de Galilea, el monte Carmelo o los cedros del Líbano— te gustaría conocer?", "image": "img/paraiso_10.jpg", "scripture": "Lucas 23:43", "scripture_text": "«Te aseguro hoy: estarás conmigo en el Paraíso.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Lucas%2023%3A43"}, {"id": 89, "number": "089", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo imaginas viajar de un continente a otro para visitar a hermanos que conociste en asambleas internacionales?", "image": "img/paraiso_36.jpg", "scripture": "Apocalipsis 7:9", "scripture_text": "«Una gran muchedumbre [...] de todas las naciones, tribus, pueblos y lenguas.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%207%3A9"}, {"id": 90, "number": "090", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué puesta de sol frente al océano te gustaría compartir en silencio agradecido con las personas que amas?", "image": "img/paraiso_35.jpg", "scripture": "Salmo 113:3", "scripture_text": "«Desde donde sale el sol hasta donde se pone, que sea alabado el nombre de Jehová.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20113%3A3"}, {"id": 91, "number": "091", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué te gustaría decirle a Jehová en tu primera oración al despertar sabiendo que todo es nuevo?", "image": "img/paraiso_36.jpg", "scripture": "Apocalipsis 21:5", "scripture_text": "«Y el que estaba sentado en el trono dijo: “¡Mira! Estoy haciendo nuevas todas las cosas”.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2021%3A5"}, {"id": 92, "number": "092", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo imaginas el día en que toda la humanidad disfrute de la verdadera paz sin fronteras ni temores?", "image": "img/paraiso_34.jpg", "scripture": "Salmo 46:9", "scripture_text": "«Él pone fin a las guerras por toda la tierra.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2046%3A9"}, {"id": 93, "number": "093", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué ruta en bicicleta o caminata de varios días te encantaría hacer con un grupo de amigos?", "image": "img/paraiso_22.jpg", "scripture": "Isaías 55:12", "scripture_text": "«Porque ustedes saldrán con alegría y serán guiados de vuelta en paz.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2055%3A12"}, {"id": 94, "number": "094", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo te imaginas celebrar el fin de los mil años, cuando la familia humana alcance la perfección?", "image": "img/paraiso_36.jpg", "scripture": "Apocalipsis 21:3", "scripture_text": "«¡Mira! La tienda de Dios está con la humanidad. Él residirá con ellos y ellos serán su pueblo.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2021%3A3"}, {"id": 95, "number": "095", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué aroma, paisaje o momento sencillo crees que te recordará cada día el inmenso amor de Jehová?", "image": "img/paraiso_31.jpg", "scripture": "Salmo 145:9", "scripture_text": "«Jehová es bueno con todos, y su misericordia se ve en todas sus obras.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20145%3A9"}, {"id": 96, "number": "096", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Te gustaría navegar por un río ancho rodeado de selva o remar al amanecer en un lago entre montañas?", "image": "img/paraiso_33.jpg", "scripture": "Apocalipsis 22:1, 2", "scripture_text": "«Y me mostró un río de agua de vida, transparente como el cristal [...] Y las hojas de los árboles eran para la curación de las naciones.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Apocalipsis%2022%3A1%2C%202"}, {"id": 97, "number": "097", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué promesa del Paraíso te da más fuerzas hoy cuando atraviesas un día difícil?", "image": "img/paraiso_35.jpg", "scripture": "Isaías 65:17", "scripture_text": "«¡Mira! Voy a crear unos nuevos cielos y una nueva tierra; y las cosas del pasado no serán recordadas ni vendrán al corazón.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Isa%C3%ADas%2065%3A17"}, {"id": 98, "number": "098", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Cómo imaginas que serán las asambleas y fiestas de alabanza a Jehová cuando todos seamos una sola familia?", "image": "img/paraiso_01.jpg", "scripture": "Salmo 150:6", "scripture_text": "«Que todo lo que respira alabe a Jah. ¡Alaben a Jah!»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%20150%3A6"}, {"id": 99, "number": "099", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "¿Qué detalle de esta charla de hoy te gustaría recordar cuando estemos conversando juntos en el Paraíso?", "image": "img/paraiso_33.jpg", "scripture": "Malaquías 3:16", "scripture_text": "«Jehová prestó atención y escuchó. Y delante de él se escribió un libro de recuerdos para los que temen a Jehová y para los que meditan en su nombre.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Malaqu%C3%ADas%203%3A16"}, {"id": 100, "number": "100", "category": "🌍 Explorar la Tierra y alabar a Jehová", "question": "Si pudieras resumir en una frase por qué anhelas vivir para siempre en la Tierra paradisíaca, ¿qué dirías?", "image": "img/paraiso_10.jpg", "scripture": "Salmo 37:4", "scripture_text": "«Encuentra tu mayor deleite en Jehová, y él te concederá los deseos de tu corazón.»", "wol_url": "https://wol.jw.org/es/wol/l/r4/lp-s?q=Salmo%2037%3A4"}];
+
+/* Sonidos suaves y cálidos */
+let audioCtx = null;
+function playGentleChime(kind) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (kind === "hand") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.09);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.start(now); osc.stop(now + 0.35);
+    } else if (kind === "share") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(783.99, now + 0.09);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      osc.start(now); osc.stop(now + 0.37);
+    } else if (kind === "pick") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.setValueAtTime(554.37, now + 0.08);
+      osc.frequency.setValueAtTime(659.25, now + 0.16);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+      osc.start(now); osc.stop(now + 0.45);
+    }
+  } catch (e) {}
+}
+
+/* Estado Base */
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let showingBack = false;
+let meditationOpen = false;
+
+let familyMembers = JSON.parse(localStorage.getItem("jb5_family") || '[]');
+let familyBag = [];
+
+/* Estado Sala Multijugador (MQTT WebSockets TLS -> esp-jb/q5/<CODE>/state & event) */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const AVATARS = ["🌿", "🏡", "🦁", "🕊️", "🌻", "🦋", "🍎", "🌊", "⭐", "🎵", "🤗", "🌍"];
+let selectedAvatar = AVATARS[0];
+
+let mp = {
+  active: false,
+  role: null,
+  code: "",
+  myId: localStorage.getItem("jb_pid") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myName: localStorage.getItem("jb_pname") || "",
+  myAvatar: localStorage.getItem("jb5_avatar") || AVATARS[0],
+  client: null,
+  roundId: "r_1",
+  players: {},
+  responses: {},
+  handsQueue: [],
+  picked: null,
+  spotlightPid: "",
+  pickedHistory: []
+};
+localStorage.setItem("jb_pid", mp.myId);
+selectedAvatar = mp.myAvatar;
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function initAvatarPicker() {
+  const grid = document.getElementById("joinAvatarGrid");
+  grid.innerHTML = AVATARS.map(av => `
+    <button type="button" class="avatar-opt ${av === selectedAvatar ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</button>
+  `).join("");
+  if (mp.myName) {
+    document.getElementById("joinNameInput").value = mp.myName;
+    document.getElementById("hostNameInput").value = mp.myName;
+  }
+}
+function pickAvatar(av, btn) {
+  selectedAvatar = av;
+  mp.myAvatar = av;
+  localStorage.setItem("jb5_avatar", av);
+  document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function getCurrentCard() {
+  return deck[currentIndex] || ALL_CARDS[0];
+}
+
+function renderCard(fromSync = false) {
+  const c = getCurrentCard();
+  const cardEl = document.getElementById("card3d");
+
+  if (!fromSync) {
+    showingBack = false;
+    meditationOpen = false;
+    cardEl.classList.remove("draw-anim");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("draw-anim");
+  }
+
+  cardEl.classList.toggle("flipped", showingBack);
+
+  document.getElementById("cardNum").textContent = c.number;
+  document.getElementById("cardCategory").textContent = c.category;
+  const qEl = document.getElementById("cardQuestion");
+  qEl.textContent = c.question;
+  qEl.classList.toggle("long-q", c.question.length > 88);
+  document.getElementById("cardImg").src = c.image;
+
+  document.getElementById("medScripture").textContent = `📖 ${c.scripture} • TNM 2019`;
+  document.getElementById("medQuote").textContent = c.scripture_text;
+  document.getElementById("medWolLink").href = c.wol_url;
+  document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+
+  document.getElementById("progressText").textContent = `Carta ${currentIndex + 1} de ${deck.length} (Núm. ${c.number})`;
+  document.getElementById("composerPromptLabel").textContent = `🌿 Carta #${c.number} — Comparte tu sueño del Paraíso:`;
+
+  if (!fromSync && mp.active && mp.role === "host") {
+    startNewMultiplayerRound();
+    broadcastRoomState();
+  }
+}
+
+function toggleCardBack() {
+  showingBack = !showingBack;
+  document.getElementById("card3d").classList.toggle("flipped", showingBack);
+}
+
+function toggleMeditation() {
+  if (mp.active && mp.role === "player") {
+    meditationOpen = !meditationOpen;
+    document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+    return;
+  }
+  meditationOpen = !meditationOpen;
+  document.getElementById("meditationDrawer").classList.toggle("visible", meditationOpen);
+  if (mp.active && mp.role === "host") {
+    broadcastRoomState();
+  }
+}
+
+function nextCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (mp.active && mp.role === "player") return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function shuffleDeck() {
+  if (mp.active && mp.role === "player") return;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+document.getElementById("catFilter").addEventListener("change", (e) => {
+  if (mp.active && mp.role === "player") return;
+  const val = e.target.value;
+  deck = val === "ALL" ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.category === val);
+  currentIndex = 0;
+  renderCard();
+});
+
+/* =====================================================================
+   SORTEO "¿QUIÉN COMPARTE?" (REUNIÓN FAMILIAR Y SALA ONLINE)
+   ===================================================================== */
+const FRIENDLY_PROMPTS = [
+  "¡Quien esté sentado a tu derecha!",
+  "¡Quien más disfrute cuidar plantas o jardines!",
+  "¡El más joven del grupo (y luego elige al siguiente)!",
+  "¡Quien tenga ganas de abrazar a un león en el Paraíso!",
+  "¡Quien haya preparado algo rico para compartir hoy!",
+  "¡Quien quiera empezar voluntariamente y elegir al siguiente!"
+];
+
+function handleWhoRespondsClick() {
+  if (mp.active && mp.role === "host") {
+    pickRandomRoomParticipant();
+    return;
+  }
+  if (familyMembers.length >= 2) {
+    spinFamilyParticipant();
+  } else {
+    openFamilyModal();
+  }
+}
+
+function openFamilyModal() {
+  renderFamilyChips();
+  document.getElementById("familyModal").classList.add("open");
+}
+function closeFamilyModal() {
+  document.getElementById("familyModal").classList.remove("open");
+}
+function saveFamilyMembers() {
+  localStorage.setItem("jb5_family", JSON.stringify(familyMembers));
+}
+function addFamilyMember(e) {
+  e.preventDefault();
+  const inp = document.getElementById("familyMemberInput");
+  const name = (inp.value || "").trim();
+  if (!name) return;
+  if (!familyMembers.includes(name)) {
+    familyMembers.push(name);
+    familyBag = [];
+    saveFamilyMembers();
+  }
+  inp.value = "";
+  renderFamilyChips();
+}
+function removeFamilyMember(idx) {
+  familyMembers.splice(idx, 1);
+  familyBag = [];
+  saveFamilyMembers();
+  renderFamilyChips();
+}
+function renderFamilyChips() {
+  const box = document.getElementById("familyChipsBox");
+  if (!familyMembers.length) {
+    box.innerHTML = `<span style="font-size:0.84rem; color:var(--ink-muted);">Aún no has añadido nombres (si pulsas «Sortear ahora» sin nombres, te daremos una dinámica simpática de grupo).</span>`;
+    return;
+  }
+  box.innerHTML = familyMembers.map((m, idx) => `
+    <span class="fam-chip">
+      🌿 ${escapeHtml(m)}
+      <button type="button" onclick="removeFamilyMember(${idx})" title="Quitar">✖</button>
+    </span>
+  `).join("");
+}
+function spinFamilyParticipant() {
+  let chosen = "";
+  if (familyMembers.length > 0) {
+    if (familyBag.length === 0) familyBag = [...familyMembers];
+    const rIdx = Math.floor(Math.random() * familyBag.length);
+    chosen = "🌿 " + familyBag.splice(rIdx, 1)[0];
+  } else {
+    chosen = FRIENDLY_PROMPTS[Math.floor(Math.random() * FRIENDLY_PROMPTS.length)];
+  }
+  playGentleChime("pick");
+  document.getElementById("rouletteWinnerLabel").textContent = chosen;
+  const banner = document.getElementById("familyTurnBanner");
+  document.getElementById("familyTurnText").textContent = `🎲 Turno para compartir en esta carta: ${chosen}`;
+  banner.classList.add("visible");
+}
+
+/* =====================================================================
+   SALA MULTIJUGADOR EN TIEMPO REAL (MQTT: esp-jb/q5/<CODE>/state & event)
+   ===================================================================== */
+const CHARS_BROKER0 = "ABCDEFGHJKLMN";
+const CHARS_BROKER1 = "PQRSTUVWXYZ";
+const CHARS_REST = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateRoomCode(brokerIdx) {
+  const firstPool = brokerIdx === 0 ? CHARS_BROKER0 : CHARS_BROKER1;
+  let code = firstPool[Math.floor(Math.random() * firstPool.length)];
+  for (let i = 0; i < 3; i++) {
+    code += CHARS_REST[Math.floor(Math.random() * CHARS_REST.length)];
+  }
+  return code;
+}
+function getBrokerForCode(code) {
+  const first = (code || "A")[0].toUpperCase();
+  return CHARS_BROKER1.includes(first) ? BROKERS[1] : BROKERS[0];
+}
+function topicState(code) { return `esp-jb/q5/${code}/state`; }
+function topicEvent(code) { return `esp-jb/q5/${code}/event`; }
+
+function openRoomModal() {
+  if (mp.active) {
+    openInviteModal();
+    return;
+  }
+  document.getElementById("roomStatusMsg").style.display = "none";
+  document.getElementById("roomModal").classList.add("open");
+}
+function closeRoomModal() {
+  document.getElementById("roomModal").classList.remove("open");
+}
+function switchRoomTab(tab) {
+  document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+  document.getElementById("tabHostBtn").classList.toggle("active", tab === "host");
+  document.getElementById("joinTabPane").style.display = tab === "join" ? "flex" : "none";
+  document.getElementById("hostTabPane").style.display = tab === "host" ? "flex" : "none";
+  document.getElementById("roomStatusMsg").style.display = "none";
+}
+function showRoomError(msg) {
+  const el = document.getElementById("roomStatusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function connectMqttClient(brokerUrl, onReady, onFail) {
+  if (typeof mqtt === "undefined") {
+    onFail("Cargando librería de sala... intenta de nuevo en 2 segundos.");
+    return;
+  }
+  let settled = false;
+  const client = mqtt.connect(brokerUrl, {
+    clientId: "jb5_" + Math.random().toString(36).slice(2, 10),
+    clean: true,
+    connectTimeout: 5000,
+    reconnectPeriod: 2500,
+    timerVariant: "native"
+  });
+  const timer = setTimeout(() => {
+    if (!settled) {
+      settled = true;
+      try { client.end(true); } catch (e) {}
+      onFail("Tiempo de espera agotado.");
+    }
+  }, 5500);
+
+  client.on("connect", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      onReady(client);
+    }
+  });
+  client.on("error", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      try { client.end(true); } catch (e) {}
+      onFail("Error de red.");
+    }
+  });
+}
+
+function createRoomNow() {
+  const hostName = (document.getElementById("hostNameInput").value || "Anfitrión").trim();
+  localStorage.setItem("jb_pname", hostName);
+  const btn = document.getElementById("connectHostBtn");
+  btn.disabled = true;
+  btn.textContent = "Creando sala en vivo...";
+
+  const tryCreate = (brokerIdx) => {
+    const code = generateRoomCode(brokerIdx);
+    connectMqttClient(BROKERS[brokerIdx], (client) => {
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Sala Nueva Ahora";
+      setupHostSession(client, code, hostName);
+    }, () => {
+      if (brokerIdx === 0) {
+        tryCreate(1);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Crear Sala Nueva Ahora";
+        alert("No fue posible conectar con el servidor de salas. Verifica tu conexión a internet.");
+      }
+    });
+  };
+  tryCreate(0);
+}
+
+function setupHostSession(client, code, hostName) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "host";
+  mp.code = code;
+  mp.myName = hostName;
+  mp.myAvatar = "👑";
+  mp.client = client;
+  mp.players = {};
+  mp.pickedHistory = [];
+  startNewMultiplayerRound();
+
+  client.subscribe(topicEvent(code), { qos: 0 });
+  client.on("message", (topic, payload) => {
+    if (topic !== topicEvent(code)) return;
+    try {
+      const ev = JSON.parse(payload.toString());
+      handleHostIncomingEvent(ev);
+    } catch (e) {}
+  });
+
+  applyMultiplayerUI();
+  closeRoomModal();
+  broadcastRoomState();
+  openInviteModal();
+}
+
+function startNewMultiplayerRound() {
+  const c = getCurrentCard();
+  mp.roundId = `r_${c.id}_${Date.now()}`;
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  mp.spotlightPid = "";
+  resetComposerUI();
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+function resetComposerUI() {
+  const inp = document.getElementById("answerInput");
+  if (inp) inp.value = "";
+  document.getElementById("composerSavedTag").style.display = "none";
+  document.getElementById("sendAnswerBtn").textContent = "🌿 Compartir en el muro";
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.remove("raised");
+  hBtn.textContent = "✋ Compartir por voz";
+}
+
+function handleHostIncomingEvent(ev) {
+  if (!ev || !ev.type) return;
+
+  if (ev.type === "join" && ev.pid) {
+    mp.players[ev.pid] = {
+      pid: ev.pid,
+      name: (ev.name || "Participante").slice(0, 24),
+      avatar: ev.avatar || "🌿"
+    };
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "leave" && ev.pid) {
+    delete mp.players[ev.pid];
+    mp.handsQueue = mp.handsQueue.filter(h => h.pid !== ev.pid);
+    renderRoomAlerts();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "share" && ev.pid && ev.roundId === mp.roundId) {
+    const cleanText = String(ev.text || "").trim().slice(0, 260);
+    if (!cleanText) return;
+    const p = mp.players[ev.pid] || { pid: ev.pid, name: (ev.name || "Participante").slice(0, 24), avatar: ev.avatar || "🌿" };
+    if (ev.pid !== mp.myId) mp.players[ev.pid] = p;
+    const prev = mp.responses[ev.pid];
+    mp.responses[ev.pid] = {
+      pid: ev.pid,
+      name: p.name,
+      avatar: p.avatar,
+      text: cleanText,
+      hearts: prev ? prev.hearts : 0,
+      ts: prev ? prev.ts : Date.now()
+    };
+    playGentleChime("share");
+    renderMpPlayers();
+    renderLiveWall();
+    broadcastRoomState();
+  } else if (ev.type === "hand" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid] || { pid: ev.pid, name: (ev.name || "Participante").slice(0, 24), avatar: ev.avatar || "🌿" };
+    const exists = mp.handsQueue.findIndex(h => h.pid === ev.pid);
+    if (ev.raised && exists < 0) {
+      mp.handsQueue.push({ pid: ev.pid, name: p.name, avatar: p.avatar, ts: Date.now() });
+      playGentleChime("hand");
+    } else if (!ev.raised && exists >= 0) {
+      mp.handsQueue.splice(exists, 1);
+    }
+    renderRoomAlerts();
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "heart_resp" && ev.targetPid && mp.responses[ev.targetPid]) {
+    mp.responses[ev.targetPid].hearts = (mp.responses[ev.targetPid].hearts || 0) + 1;
+    renderLiveWall();
+    broadcastRoomState();
+  } else if (ev.type === "react" && ev.emoji) {
+    spawnFloatingReaction(ev.emoji, ev.name || "");
+  }
+}
+
+function broadcastRoomState() {
+  if (!mp.active || mp.role !== "host" || !mp.client) return;
+  const c = getCurrentCard();
+  const state = {
+    v: 1,
+    ts: Date.now(),
+    code: mp.code,
+    cardId: c.id,
+    cardPos: currentIndex + 1,
+    deckLen: deck.length,
+    meditate: meditationOpen,
+    roundId: mp.roundId,
+    players: mp.players,
+    responses: mp.responses,
+    handsQueue: mp.handsQueue,
+    picked: mp.picked,
+    spotlightPid: mp.spotlightPid
+  };
+  mp.client.publish(topicState(mp.code), JSON.stringify(state), { qos: 1, retain: true });
+}
+
+function joinRoomNow() {
+  const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+  const name = (document.getElementById("joinNameInput").value || "").trim();
+  if (code.length !== 4) {
+    showRoomError("Escribe el código de 4 letras o números que aparece en la pantalla del anfitrión.");
+    return;
+  }
+  if (!name) {
+    showRoomError("Escribe tu nombre o familia para compartir en la sala.");
+    return;
+  }
+  localStorage.setItem("jb_pname", name);
+  const btn = document.getElementById("connectJoinBtn");
+  btn.disabled = true;
+  btn.textContent = "Conectando...";
+
+  const brokerUrl = getBrokerForCode(code);
+  connectMqttClient(brokerUrl, (client) => {
+    btn.disabled = false;
+    btn.textContent = "🌿 Entrar a la Conversación";
+    setupPlayerSession(client, code, name, selectedAvatar);
+  }, () => {
+    btn.disabled = false;
+    btn.textContent = "🌿 Entrar a la Conversación";
+    showRoomError("No se pudo conectar. Verifica tu conexión a internet e inténtalo nuevamente.");
+  });
+}
+
+let lastPlayerRoundId = "";
+
+function setupPlayerSession(client, code, name, avatar) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "player";
+  mp.code = code;
+  mp.myName = name;
+  mp.myAvatar = avatar;
+  mp.client = client;
+  mp.players = {};
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  lastPlayerRoundId = "";
+
+  client.subscribe(topicState(code), { qos: 1 });
+  client.subscribe(topicEvent(code), { qos: 0 });
+
+  client.on("message", (topic, payload) => {
+    try {
+      const data = JSON.parse(payload.toString());
+      if (topic === topicState(code)) {
+        handlePlayerIncomingState(data);
+      } else if (topic === topicEvent(code) && data.type === "react") {
+        spawnFloatingReaction(data.emoji, data.name || "");
+      }
+    } catch (e) {}
+  });
+
+  const sendJoin = () => {
+    client.publish(topicEvent(code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: name,
+      avatar: avatar
+    }), { qos: 1 });
+  };
+  sendJoin();
+  client.on("reconnect", sendJoin);
+
+  applyMultiplayerUI();
+  closeRoomModal();
+}
+
+function handlePlayerIncomingState(st) {
+  if (!st || st.closed) {
+    alert("El anfitrión finalizó la sala. ¡Gracias por compartir!");
+    leaveRoom(true);
+    return;
+  }
+  if (st.ts && (Date.now() - st.ts > 6 * 3600 * 1000)) return;
+
+  if (st.players && !st.players[mp.myId]) {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar
+    }), { qos: 1 });
+  }
+
+  const prevPickedPid = mp.picked ? mp.picked.pid : "";
+  mp.players = st.players || {};
+  mp.responses = st.responses || {};
+  mp.handsQueue = st.handsQueue || [];
+  mp.picked = st.picked || null;
+  mp.spotlightPid = st.spotlightPid || "";
+
+  if (mp.picked && mp.picked.pid && mp.picked.pid !== prevPickedPid) {
+    playGentleChime("pick");
+  }
+
+  const targetIdx = ALL_CARDS.findIndex(c => c.id === st.cardId);
+  if (targetIdx >= 0) {
+    deck = [...ALL_CARDS];
+    currentIndex = targetIdx;
+  }
+  meditationOpen = !!st.meditate;
+
+  if (st.roundId !== lastPlayerRoundId) {
+    lastPlayerRoundId = st.roundId;
+    mp.roundId = st.roundId;
+    showingBack = false;
+    resetComposerUI();
+  }
+
+  renderCard(true);
+  document.getElementById("progressText").textContent = `Carta ${st.cardPos || 1} de ${st.deckLen || 100} (Núm. ${getCurrentCard().number})`;
+
+  const myHand = mp.handsQueue.some(h => h.pid === mp.myId);
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.toggle("raised", myHand);
+  hBtn.textContent = myHand ? "✋ Mano levantada (toca para bajar)" : "✋ Compartir por voz";
+
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+function submitParadiseAnswer(e) {
+  e.preventDefault();
+  if (!mp.active || !mp.client) return;
+  const inp = document.getElementById("answerInput");
+  const text = (inp.value || "").trim();
+  if (!text) return;
+
+  document.getElementById("composerSavedTag").style.display = "inline";
+  document.getElementById("sendAnswerBtn").textContent = "✏️ Actualizar mi respuesta";
+
+  if (mp.role === "host") {
+    const prev = mp.responses[mp.myId];
+    mp.responses[mp.myId] = {
+      pid: mp.myId,
+      name: mp.myName || "Anfitrión",
+      avatar: "👑",
+      text: text.slice(0, 260),
+      hearts: prev ? prev.hearts : 0,
+      ts: prev ? prev.ts : Date.now()
+    };
+    playGentleChime("share");
+    renderLiveWall();
+    broadcastRoomState();
+  } else {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "share",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar,
+      roundId: mp.roundId,
+      text: text.slice(0, 260)
+    }), { qos: 1 });
+  }
+}
+
+function toggleRaiseHand() {
+  if (!mp.active || !mp.client) return;
+  const currentlyRaised = mp.handsQueue.some(h => h.pid === mp.myId);
+  const nextState = !currentlyRaised;
+
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.toggle("raised", nextState);
+  hBtn.textContent = nextState ? "✋ Mano levantada (toca para bajar)" : "✋ Compartir por voz";
+
+  if (mp.role === "host") {
+    if (nextState) {
+      mp.handsQueue.push({ pid: mp.myId, name: mp.myName || "Anfitrión", avatar: "👑", ts: Date.now() });
+      playGentleChime("hand");
+    } else {
+      mp.handsQueue = mp.handsQueue.filter(h => h.pid !== mp.myId);
+    }
+    renderRoomAlerts();
+    broadcastRoomState();
+  } else {
+    if (nextState) playGentleChime("hand");
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "hand",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: mp.myAvatar,
+      roundId: mp.roundId,
+      raised: nextState
+    }), { qos: 1 });
+  }
+}
+
+function pickRandomRoomParticipant() {
+  if (!mp.active || mp.role !== "host") return;
+  const list = Object.values(mp.players);
+  if (list.length === 0) {
+    alert("Aún no hay participantes conectados en la sala. Comparte el código o QR primero.");
+    return;
+  }
+  let pool = list.filter(p => !mp.pickedHistory.includes(p.pid));
+  if (pool.length === 0) {
+    mp.pickedHistory = [];
+    pool = list;
+  }
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  mp.pickedHistory.push(chosen.pid);
+  mp.picked = { pid: chosen.pid, name: chosen.name, avatar: chosen.avatar };
+  playGentleChime("pick");
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function clearPickedParticipant() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.picked = null;
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function clearRaisedHands() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.handsQueue = [];
+  const hBtn = document.getElementById("raiseHandBtn");
+  hBtn.classList.remove("raised");
+  hBtn.textContent = "✋ Compartir por voz";
+  renderRoomAlerts();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function toggleSpotlightResponse(pid) {
+  if (!mp.active || mp.role !== "host") return;
+  mp.spotlightPid = (mp.spotlightPid === pid) ? "" : pid;
+  renderLiveWall();
+  broadcastRoomState();
+}
+
+function sendHeartToResponse(targetPid) {
+  if (!mp.active || !mp.client) return;
+  if (mp.role === "host") {
+    if (mp.responses[targetPid]) {
+      mp.responses[targetPid].hearts = (mp.responses[targetPid].hearts || 0) + 1;
+      renderLiveWall();
+      broadcastRoomState();
+    }
+  } else {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "heart_resp",
+      targetPid: targetPid
+    }), { qos: 0 });
+  }
+}
+
+function sendReaction(emoji) {
+  if (!mp.active || !mp.client) return;
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "react",
+    pid: mp.myId,
+    name: mp.myName,
+    emoji: emoji
+  }), { qos: 0 });
+  if (mp.role === "host") spawnFloatingReaction(emoji, mp.myName);
+}
+
+function spawnFloatingReaction(emoji, name) {
+  const wrap = document.getElementById("floatingReactions");
+  const el = document.createElement("div");
+  el.className = "float-emoji";
+  el.style.right = (Math.floor(Math.random() * 54)) + "px";
+  el.textContent = name ? `${emoji} ${name}` : emoji;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2800);
+}
+
+function renderRoomAlerts() {
+  const pickedEl = document.getElementById("pickedBanner");
+  if (mp.picked && mp.picked.name) {
+    const isMe = mp.picked.pid === mp.myId;
+    document.getElementById("pickedText").textContent = isMe
+      ? `🎲 ¡Te tocó compartir en esta carta, ${mp.picked.avatar} ${mp.picked.name}! Escribe en el muro o habla por voz.`
+      : `🎲 ¡Nos encantaría escuchar la respuesta de ${mp.picked.avatar} ${mp.picked.name}!`;
+    pickedEl.classList.add("visible");
+  } else {
+    pickedEl.classList.remove("visible");
+  }
+
+  const handsEl = document.getElementById("handsBanner");
+  if (mp.handsQueue && mp.handsQueue.length > 0) {
+    const names = mp.handsQueue.map((h, i) => `${i + 1}. ${h.avatar} ${h.name}`).join("  •  ");
+    document.getElementById("handsText").textContent = `✋ Quieren compartir por voz: ${names}`;
+    handsEl.classList.add("visible");
+  } else {
+    handsEl.classList.remove("visible");
+  }
+}
+
+function renderMpPlayers() {
+  const strip = document.getElementById("mpPlayersStrip");
+  const list = Object.values(mp.players);
+  document.getElementById("mpCountLabel").textContent =
+    list.length === 0
+      ? "Esperando participantes..."
+      : `${list.length} ${list.length === 1 ? 'participante conectado' : 'participantes conectados'}`;
+
+  if (list.length === 0) {
+    strip.innerHTML = `<span style="font-size:0.85rem; opacity:0.9;">Comparte el código <strong>${mp.code}</strong> o el código QR para que los amigos entren desde sus celulares.</span>`;
+    return;
+  }
+
+  strip.innerHTML = list.map(p => {
+    const hasShared = !!mp.responses[p.pid];
+    const hasHand = mp.handsQueue.some(h => h.pid === p.pid);
+    const isPicked = mp.picked && mp.picked.pid === p.pid;
+    let cls = "mp-player-chip";
+    if (isPicked) cls += " picked-now";
+    else if (hasHand) cls += " hand-up";
+    else if (hasShared) cls += " shared";
+
+    const badge = isPicked ? "🎲" : (hasHand ? "✋" : (hasShared ? "🌿" : ""));
+    return `
+      <div class="${cls}">
+        <span>${p.avatar || '🌿'}</span>
+        <span>${escapeHtml(p.name)}</span>
+        ${badge ? `<span>${badge}</span>` : ''}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderLiveWall() {
+  const box = document.getElementById("wallCardsContainer");
+  const badge = document.getElementById("wallCountBadge");
+  const items = Object.values(mp.responses || {}).sort((a, b) => {
+    if (a.pid === mp.spotlightPid) return -1;
+    if (b.pid === mp.spotlightPid) return 1;
+    return (a.ts || 0) - (b.ts || 0);
+  });
+
+  badge.textContent = `${items.length} ${items.length === 1 ? 'respuesta' : 'respuestas'}`;
+
+  if (items.length === 0) {
+    box.innerHTML = `
+      <div class="wall-empty">
+        Aún nadie ha escrito en esta carta.<br>¡Comparte tu respuesta arriba para que aparezca aquí en vivo o toca <strong>«✋ Compartir por voz»</strong>!
+      </div>
+    `;
+    return;
+  }
+
+  box.innerHTML = `<div class="wall-cards-grid">${items.map(it => {
+    const isSpot = mp.spotlightPid === it.pid;
+    const spotBtn = mp.role === "host"
+      ? `<button type="button" class="wi-spot-btn" onclick="toggleSpotlightResponse('${it.pid}')">${isSpot ? '✨ Destacada' : '✨ Destacar'}</button>`
+      : (isSpot ? `<span style="font-size:0.75rem;font-weight:800;color:#476330;">✨ Destacada</span>` : "");
+    return `
+      <article class="wall-item ${isSpot ? 'spotlight' : ''}">
+        <div class="wi-author">
+          <div class="wi-who">
+            <span class="wi-avatar">${it.avatar || '🌿'}</span>
+            <span>${escapeHtml(it.name)}</span>
+          </div>
+          ${spotBtn}
+        </div>
+        <div class="wi-text">«${escapeHtml(it.text)}»</div>
+        <div class="wi-foot">
+          <button type="button" class="wi-heart-btn" onclick="sendHeartToResponse('${it.pid}')">❤️ ${it.hearts || 0}</button>
+        </div>
+      </article>
+    `;
+  }).join("")}</div>`;
+}
+
+function applyMultiplayerUI() {
+  const topBtn = document.getElementById("roomTopBtn");
+  const banner = document.getElementById("mpBanner");
+  const wsGrid = document.getElementById("workspaceGrid");
+  const wallCol = document.getElementById("wallColumn");
+
+  if (!mp.active) {
+    topBtn.textContent = "🌐 Sala Online";
+    topBtn.classList.remove("active-room");
+    banner.classList.remove("visible");
+    wsGrid.classList.remove("with-wall");
+    wallCol.classList.remove("visible");
+    document.querySelectorAll(".host-only-ctrl").forEach(el => el.style.display = "");
+    return;
+  }
+
+  topBtn.textContent = `🟢 Sala ${mp.code}`;
+  topBtn.classList.add("active-room");
+  banner.classList.add("visible");
+  wsGrid.classList.add("with-wall");
+  wallCol.classList.add("visible");
+  document.getElementById("familyTurnBanner").classList.remove("visible");
+
+  document.getElementById("mpCodeDisplay").textContent = mp.code;
+  document.getElementById("mpRoleLabel").textContent = mp.role === "host" ? "👑 Anfitrión • Sala:" : "📱 Participante • Sala:";
+
+  const isPlayer = mp.role === "player";
+  document.querySelectorAll(".host-only-ctrl").forEach(el => {
+    el.style.display = isPlayer ? "none" : "";
+  });
+
+  renderRoomAlerts();
+  renderMpPlayers();
+  renderLiveWall();
+}
+
+function leaveRoom(silent = false) {
+  if (!mp.active) return;
+  if (!silent && !confirm("¿Deseas salir de la sala de conversación?")) return;
+  try {
+    if (mp.client) {
+      if (mp.role === "host") {
+        mp.client.publish(topicState(mp.code), JSON.stringify({ closed: true, ts: Date.now() }), { qos: 1, retain: true });
+      } else {
+        mp.client.publish(topicEvent(mp.code), JSON.stringify({ type: "leave", pid: mp.myId }), { qos: 0 });
+      }
+      mp.client.end(true);
+    }
+  } catch (e) {}
+  mp.active = false;
+  mp.role = null;
+  mp.code = "";
+  mp.client = null;
+  mp.players = {};
+  mp.responses = {};
+  mp.handsQueue = [];
+  mp.picked = null;
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.history.replaceState({}, document.title, cleanUrl);
+  applyMultiplayerUI();
+  renderCard();
+}
+
+/* Invitación con QR SVG y WhatsApp */
+function getShareableRoomUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?sala=${mp.code}`;
+}
+
+function openInviteModal() {
+  if (!mp.active) return;
+  document.getElementById("inviteCodeBig").textContent = mp.code;
+  const url = getShareableRoomUrl();
+  const qrBox = document.getElementById("qrContainer");
+  qrBox.innerHTML = "";
+  if (typeof qrcode !== "undefined") {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    qrBox.innerHTML = qr.createSvgTag(5, 4);
+  }
+  document.getElementById("inviteModal").classList.add("open");
+}
+function closeInviteModal() {
+  document.getElementById("inviteModal").classList.remove("open");
+}
+
+function copyRoomLink() {
+  const url = getShareableRoomUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("copyLinkBtn");
+    btn.textContent = "✅ ¡Enlace copiado!";
+    setTimeout(() => { btn.textContent = "🔗 Copiar enlace directo de la sala"; }, 2200);
+  });
+}
+
+function shareWhatsAppInvite() {
+  const url = getShareableRoomUrl();
+  const text = `🌿 ¡Únete a nuestra sala de *Conversaciones Edificantes: La Vida en el Paraíso*!\n🔑 Código de sala: *${mp.code}*\n👉 Entra directo desde tu celular aquí:\n${url}`;
+  if (navigator.share) {
+    navigator.share({ title: "Conversaciones Edificantes — La Vida en el Paraíso", text: text, url: url }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+}
+
+/* Catálogo Buscable de las 100 Cartas */
+function openCatalog() {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("catalogModal").classList.add("open");
+  renderCatalog();
+}
+function closeCatalog() {
+  document.getElementById("catalogModal").classList.remove("open");
+}
+function renderCatalog() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const cat = document.getElementById("catalogCatSelect").value;
+  const filtered = ALL_CARDS.filter(c => {
+    if (cat !== "ALL" && c.category !== cat) return false;
+    if (!q) return true;
+    return (
+      c.question.toLowerCase().includes(q) ||
+      c.number.includes(q) ||
+      c.category.toLowerCase().includes(q) ||
+      c.scripture.toLowerCase().includes(q) ||
+      c.scripture_text.toLowerCase().includes(q)
+    );
+  });
+  document.getElementById("catalogGrid").innerHTML = filtered.map(c => `
+    <div class="cat-item" onclick="jumpToCard(${c.id})">
+      <img class="cat-item-thumb" src="${c.image}" alt="" loading="lazy">
+      <div class="cat-item-body">
+        <div class="cat-item-top">
+          <span class="cat-item-num">#${c.number}</span>
+          <span class="cat-item-cat">${escapeHtml(c.category)}</span>
+        </div>
+        <div class="cat-item-phr">${escapeHtml(c.question)}</div>
+        <div class="cat-item-ref">📖 ${escapeHtml(c.scripture)}</div>
+      </div>
+    </div>
+  `).join("");
+}
+function jumpToCard(id) {
+  if (mp.active && mp.role === "player") return;
+  document.getElementById("catFilter").value = "ALL";
+  deck = [...ALL_CARDS];
+  currentIndex = deck.findIndex(c => c.id === id);
+  if (currentIndex < 0) currentIndex = 0;
+  closeCatalog();
+  renderCard();
+}
+
+function toggleFullScreen() {
+  document.body.classList.toggle("tv-mode");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-backdrop.open")) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (mp.active && mp.role === "player") return;
+  if (e.key === "ArrowRight") nextCard();
+  else if (e.key === "ArrowLeft") prevCard();
+  else if (e.key.toLowerCase() === "m") toggleMeditation();
+  else if (e.key.toLowerCase() === "d") toggleCardBack();
+});
+
+/* Soporte automático para ?sala=XXXX, #sala y localStorage.getItem('open_room') */
+function checkUrlRoomParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get("sala") || "").trim().toUpperCase();
+  if (code && code.length === 4) {
+    document.getElementById("joinCodeInput").value = code;
+    switchRoomTab("join");
+    openRoomModal();
+    return;
+  }
+  if (window.location.hash === "#sala" || localStorage.getItem("open_room") === "1") {
+    localStorage.removeItem("open_room");
+    switchRoomTab("host");
+    openRoomModal();
+  }
+}
+
+initAvatarPicker();
+renderCard();
+checkUrlRoomParam();
+</script>
+</body>
+</html>

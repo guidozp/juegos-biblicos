@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juegos Bíblicos y Conversaciones Edificantes</title>
-<meta name="description" content="Colección de juegos bíblicos interactivos, salas multijugador en tiempo real y cartas imprimibles para la Adoración en Familia y reuniones sociales.">
+<title>Juegos Bíblicos y Conversaciones Edificantes — Colección Completa</title>
+<meta name="description" content="Colección de 6 juegos bíblicos interactivos en español con salas multijugador en tiempo real y cartas imprimibles A4 para la Adoración en Familia y reuniones sociales.">
 <meta name="theme-color" content="#0f4c81">
 <style>
   :root {
@@ -12,7 +12,7 @@
     --blue: #187bcd;
     --sky: #e8f6fe;
     --ink: #102a43;
-    --card-bg: rgba(255, 255, 255, 0.94);
+    --card-bg: rgba(255, 255, 255, 0.95);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -20,21 +20,21 @@
     background: radial-gradient(circle at 50% 0%, #f0faff 0%, #ccebfb 55%, #9ed5f2 100%);
     color: var(--ink);
     min-height: 100vh;
-    padding: 22px 16px 44px;
+    padding: 22px 16px 46px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .hero {
     width: 100%;
-    max-width: 1080px;
+    max-width: 1120px;
     background: linear-gradient(135deg, #0b4a78 0%, #1778be 60%, #2799df 100%);
     color: #fff;
     border-radius: 28px;
     padding: 28px 26px;
     box-shadow: 0 18px 42px rgba(9, 55, 88, 0.24);
     border: 2px solid rgba(255,255,255,0.45);
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -62,18 +62,18 @@
   .hero p {
     font-size: 1rem;
     line-height: 1.5;
-    opacity: 0.94;
+    opacity: 0.95;
   }
 
   /* Quick Join Box */
   .quick-join {
-    background: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.97);
     color: var(--ink);
     padding: 16px 18px;
     border-radius: 20px;
-    min-width: 280px;
+    min-width: 285px;
     flex: 1;
-    max-width: 360px;
+    max-width: 390px;
     box-shadow: 0 10px 26px rgba(0,0,0,0.16);
   }
   .quick-join h2 {
@@ -81,6 +81,18 @@
     font-weight: 900;
     color: #093758;
     margin-bottom: 8px;
+  }
+  .quick-join select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1.5px solid #b4ddf4;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #093758;
+    margin-bottom: 8px;
+    background: #f8fcff;
   }
   .quick-join form {
     display: flex;
@@ -108,14 +120,16 @@
     font-weight: 800;
     font-size: 0.92rem;
     cursor: pointer;
+    transition: filter 0.15s;
   }
+  .quick-join button:hover { filter: brightness(1.08); }
 
   /* Games Grid */
   .grid {
     width: 100%;
-    max-width: 1080px;
+    max-width: 1120px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
     gap: 18px;
   }
   .game-card {
@@ -129,12 +143,9 @@
     justify-content: space-between;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .game-card.active:hover {
+  .game-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 18px 38px rgba(11, 74, 120, 0.2);
-  }
-  .game-card.coming {
-    opacity: 0.84;
+    box-shadow: 0 18px 38px rgba(11, 74, 120, 0.21);
   }
   .card-banner {
     padding: 20px 20px 16px;
@@ -152,13 +163,13 @@
     display: inline-block;
     padding: 4px 11px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 900;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     margin-bottom: 10px;
+    background: #fef08a;
+    color: #713f12;
   }
-  .status-live { background: #fef08a; color: #713f12; }
-  .status-soon { background: rgba(255,255,255,0.22); color: #fff; }
 
   .card-banner .emojis {
     font-size: 1.9rem;
@@ -166,20 +177,20 @@
     display: block;
   }
   .card-banner h3 {
-    font-size: 1.32rem;
+    font-size: 1.3rem;
     font-weight: 900;
     line-height: 1.18;
   }
   .card-body {
-    padding: 18px 20px 20px;
+    padding: 18px 20px 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
     flex: 1;
     justify-content: space-between;
   }
   .card-body p {
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.48;
     color: #24455e;
   }
@@ -189,7 +200,7 @@
     gap: 6px;
   }
   .tag {
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     font-weight: 800;
     background: #eef7fd;
     color: #0e4f79;
@@ -197,6 +208,7 @@
     border-radius: 999px;
   }
   .actions {
+    padding: 0 20px 20px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -209,33 +221,28 @@
   .btn {
     text-decoration: none;
     text-align: center;
-    padding: 11px 14px;
+    padding: 11px 12px;
     border-radius: 13px;
     font-weight: 800;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     transition: filter 0.16s ease;
   }
   .btn:hover { filter: brightness(1.07); }
   .btn-play { background: linear-gradient(135deg, #1e88c7, #0b5d8a); color: #fff; }
   .btn-multi { background: linear-gradient(135deg, #7b2ff7, #4a15ad); color: #fff; }
   .btn-pdf { background: #fff0ef; color: #a82318; border: 1.5px solid #f5b9b4; }
-  .btn-disabled {
-    background: #f1f5f9;
-    color: #64748b;
-    cursor: default;
-  }
 
   footer {
-    margin-top: 32px;
+    margin-top: 34px;
     text-align: center;
-    max-width: 780px;
+    max-width: 800px;
     font-size: 0.84rem;
     color: #16486b;
-    line-height: 1.5;
+    line-height: 1.52;
     font-weight: 600;
   }
 </style>
@@ -244,12 +251,20 @@
 
 <section class="hero">
   <div class="hero-text">
-    <span class="hero-pill">📖 Adoración en Familia • Compañerismo Cristiano</span>
-    <h1>Colección de Juegos Bíblicos Interactivos</h1>
-    <p>Juega desde cualquier celular, tablet, computadora o TV, crea salas multijugador en tiempo real para compartir con los hermanos o descarga las cartas listas para imprimir.</p>
+    <span class="hero-pill">📖 6 Juegos • 620 Cartas • Traducción del Nuevo Mundo</span>
+    <h1>Colección de Juegos Bíblicos y Conversaciones Edificantes</h1>
+    <p>Juega desde cualquier celular, tablet, computadora o TV, crea salas multijugador en tiempo real con código o QR para compartir con los hermanos, o descarga los mazos completos listos para imprimir y armar.</p>
   </div>
   <div class="quick-join">
-    <h2>📱 ¿Tienes un código de sala?</h2>
+    <h2>📱 ¿Tienes un código de sala en vivo?</h2>
+    <select id="portalGameSelect" aria-label="Selecciona el juego">
+      <option value="01-quien-es">1. ¿Quién es? — Emojis de la Biblia</option>
+      <option value="02-esto-o-aquello">2. ¿Esto o Aquello? — Edición Bíblica</option>
+      <option value="03-desafio-5-segundos">3. Desafío de los 5 Segundos</option>
+      <option value="04-completa-la-frase">4. Completa la Frase — Edición Bíblica</option>
+      <option value="05-vida-en-el-paraiso">5. La Vida en el Paraíso</option>
+      <option value="06-cual-es-la-cancion">6. ¿Cuál es la canción? — Cánticos</option>
+    </select>
     <form onsubmit="joinByCode(event)">
       <input type="text" id="portalCode" maxlength="4" placeholder="FE24" aria-label="Código de sala">
       <button type="submit">Entrar 🚀</button>
@@ -258,135 +273,165 @@
 </section>
 
 <main class="grid">
-  <!-- JUEGO 1: ACTIVO -->
-  <article class="game-card active">
+  <!-- JUEGO 1 -->
+  <article class="game-card">
     <div>
       <div class="card-banner b-1">
-        <span class="status-pill status-live">🟢 DISPONIBLE ONLINE + MULTIJUGADOR</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">🌧️ 🚢 🦁 🌈</span>
         <h3>1. ¿Quién es? — Emojis de la Biblia</h3>
       </div>
       <div class="card-body">
-        <p>Descifra las pistas con emojis y descubre de qué personaje bíblico se trata. Incluye ilustraciones, textos de la <em>Traducción del Nuevo Mundo</em>, modo sala en vivo para jugar desde varios celulares y solucionario completo.</p>
+        <p>Descifra las pistas con emojis y descubre de qué personaje bíblico se trata. Incluye 100 ilustraciones, textos de la <em>Traducción del Nuevo Mundo</em>, sala multijugador y solucionario.</p>
         <div class="meta-tags">
           <span class="tag">100 Cartas</span>
-          <span class="tag">Sala Multijugador QR</span>
+          <span class="tag">Sala QR en Vivo</span>
           <span class="tag">3 Niveles</span>
-          <span class="tag">PDF A4 Imprimible</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;" class="actions">
+    <div class="actions">
       <div class="btn-row">
         <a class="btn btn-play" href="./01-quien-es/">▶ Jugar Ahora</a>
         <a class="btn btn-multi" href="./01-quien-es/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
       </div>
-      <a class="btn btn-pdf" href="./01-quien-es/Juego_01_Quien_es_Emojis_Biblia_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible (100 cartas + Caja)</a>
+      <a class="btn btn-pdf" href="./01-quien-es/Juego_01_Quien_es_Emojis_Biblia_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 
   <!-- JUEGO 2 -->
-  <article class="game-card coming">
+  <article class="game-card">
     <div>
       <div class="card-banner b-2">
-        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">🎵 ⚖️ 🌿</span>
         <h3>2. ¿Esto o Aquello? — Edición Bíblica</h3>
       </div>
       <div class="card-body">
-        <p>100 cartas ilustradas en 5 categorías para elegir entre dos alternativas bíblicas fascinantes, explicar por qué y conocer mejor a nuestros amigos.</p>
+        <p>100 cartas ilustradas en 5 categorías para elegir entre dos alternativas bíblicas fascinantes, votar en vivo desde el celular y explicar por qué elegimos cada opción.</p>
         <div class="meta-tags">
           <span class="tag">100 Cartas Ilustradas</span>
           <span class="tag">5 Categorías</span>
+          <span class="tag">Votación en Vivo</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;">
-      <span class="btn btn-disabled">En preparación</span>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./02-esto-o-aquello/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./02-esto-o-aquello/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./02-esto-o-aquello/Juego_02_Esto_o_Aquello_Biblico_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 
   <!-- JUEGO 3 -->
-  <article class="game-card coming">
+  <article class="game-card">
     <div>
       <div class="card-banner b-3">
-        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">⏱️ ⚡ 📖</span>
         <h3>3. Desafío de los 5 Segundos</h3>
       </div>
       <div class="card-body">
-        <p>Menciona 3, 4 o 5 respuestas bíblicas antes de que el cronómetro de 5 segundos llegue a cero. ¡120 cartas en niveles Fácil, Medio y Difícil!</p>
+        <p>Menciona 3, 4 o 5 respuestas bíblicas antes de que el cronómetro de 5 segundos llegue a cero. Incluye 120 cartas en niveles Fácil, Medio y Difícil con guía de respuestas.</p>
         <div class="meta-tags">
           <span class="tag">120 Cartas</span>
-          <span class="tag">3 Dificultades</span>
+          <span class="tag">Cronómetro 5s</span>
+          <span class="tag">3 Niveles</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;">
-      <span class="btn btn-disabled">En preparación</span>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./03-desafio-5-segundos/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./03-desafio-5-segundos/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./03-desafio-5-segundos/Juego_03_Desafio_5_Segundos_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 
   <!-- JUEGO 4 -->
-  <article class="game-card coming">
+  <article class="game-card">
     <div>
       <div class="card-banner b-4">
-        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">💬 💜 ✨</span>
         <h3>4. Completa la Frase — Edición Bíblica</h3>
       </div>
       <div class="card-body">
-        <p>100 cartas en 5 categorías espirituales para compartir conversaciones sinceras y edificantes sobre nuestra amistad con Jehová.</p>
+        <p>100 cartas en 5 categorías espirituales para compartir pensamientos edificantes sobre nuestra amistad con Jehová, con muro de respuestas en vivo desde el celular.</p>
         <div class="meta-tags">
           <span class="tag">100 Cartas</span>
           <span class="tag">5 Categorías</span>
+          <span class="tag">Muro en Vivo</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;">
-      <span class="btn btn-disabled">En preparación</span>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./04-completa-la-frase/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./04-completa-la-frase/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./04-completa-la-frase/Juego_04_Completa_la_Frase_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 
   <!-- JUEGO 5 -->
-  <article class="game-card coming">
+  <article class="game-card">
     <div>
       <div class="card-banner b-5">
-        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">🏡 🌳 🦌</span>
         <h3>5. Conversaciones: La Vida en el Paraíso</h3>
       </div>
       <div class="card-body">
-        <p>100 preguntas inspiradoras para imaginar juntos el Nuevo Mundo, fortalecer nuestra esperanza y conocer los sueños de nuestros hermanos.</p>
+        <p>100 preguntas inspiradoras ilustradas con escenas del Nuevo Mundo para imaginar juntos el Paraíso, fortalecer nuestra esperanza y conocer los sueños de nuestros amigos.</p>
         <div class="meta-tags">
-          <span class="tag">100 Cartas</span>
-          <span class="tag">Nuevo Mundo</span>
+          <span class="tag">100 Cartas Ilustradas</span>
+          <span class="tag">5 Temas del Paraíso</span>
+          <span class="tag">Sala en Vivo</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;">
-      <span class="btn btn-disabled">En preparación</span>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./05-vida-en-el-paraiso/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./05-vida-en-el-paraiso/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./05-vida-en-el-paraiso/Juego_05_Vida_en_el_Paraiso_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 
   <!-- JUEGO 6 -->
-  <article class="game-card coming">
+  <article class="game-card">
     <div>
       <div class="card-banner b-6">
-        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="status-pill">🟢 ONLINE + SALA MULTIJUGADOR</span>
         <span class="emojis">🎶 🎵 🎤</span>
         <h3>6. ¿Cuál es la canción? — Cánticos</h3>
       </div>
       <div class="card-body">
-        <p>Descubre a qué canción de nuestro cancionero <em>Cantemos con gozo a Jehová</em> pertenecen los fragmentos de letra en español.</p>
+        <p>Descubre a qué canción de nuestro cancionero oficial en español <em>Cantemos con gozo a Jehová</em> pertenecen los versos. Con modo de 4 opciones, timbre musical y enlace a wol.jw.org.</p>
         <div class="meta-tags">
-          <span class="tag">Cancionero en Español</span>
-          <span class="tag">Musical</span>
+          <span class="tag">100 Cánticos en Español</span>
+          <span class="tag">Sala Multijugador</span>
+          <span class="tag">Modo 4 Opciones</span>
+          <span class="tag">PDF + Caja</span>
         </div>
       </div>
     </div>
-    <div style="padding: 0 20px 20px;">
-      <span class="btn btn-disabled">En preparación</span>
+    <div class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./06-cual-es-la-cancion/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./06-cual-es-la-cancion/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./06-cual-es-la-cancion/Juego_06_Cual_es_la_Cancion_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible</a>
     </div>
   </article>
 </main>
@@ -399,12 +444,13 @@
 <script>
 function joinByCode(e) {
   e.preventDefault();
+  const folder = document.getElementById('portalGameSelect').value;
   const code = (document.getElementById('portalCode').value || '').trim().toUpperCase();
   if (code.length !== 4) {
     alert('Escribe el código de 4 letras o números de la sala.');
     return;
   }
-  window.location.href = `./01-quien-es/?sala=${encodeURIComponent(code)}`;
+  window.location.href = `./${folder}/?sala=${encodeURIComponent(code)}`;
 }
 </script>
 </body>
