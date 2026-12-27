@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos Bíblicos y Conversaciones Edificantes</title>
+<meta name="description" content="Colección de juegos bíblicos interactivos, salas multijugador en tiempo real y cartas imprimibles para la Adoración en Familia y reuniones sociales.">
+<meta name="theme-color" content="#0f4c81">
+<style>
+  :root {
+    --navy: #093758;
+    --blue: #187bcd;
+    --sky: #e8f6fe;
+    --ink: #102a43;
+    --card-bg: rgba(255, 255, 255, 0.94);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #f0faff 0%, #ccebfb 55%, #9ed5f2 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 22px 16px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero {
+    width: 100%;
+    max-width: 1080px;
+    background: linear-gradient(135deg, #0b4a78 0%, #1778be 60%, #2799df 100%);
+    color: #fff;
+    border-radius: 28px;
+    padding: 28px 26px;
+    box-shadow: 0 18px 42px rgba(9, 55, 88, 0.24);
+    border: 2px solid rgba(255,255,255,0.45);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .hero-text { max-width: 630px; }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.35rem);
+    font-weight: 900;
+    line-height: 1.14;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0.94;
+  }
+
+  /* Quick Join Box */
+  .quick-join {
+    background: rgba(255,255,255,0.96);
+    color: var(--ink);
+    padding: 16px 18px;
+    border-radius: 20px;
+    min-width: 280px;
+    flex: 1;
+    max-width: 360px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+  }
+  .quick-join h2 {
+    font-size: 0.95rem;
+    font-weight: 900;
+    color: #093758;
+    margin-bottom: 8px;
+  }
+  .quick-join form {
+    display: flex;
+    gap: 8px;
+  }
+  .quick-join input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #9fd4ee;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #093758;
+    width: 120px;
+  }
+  .quick-join button {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #7b2ff7, #4a15ad);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  /* Games Grid */
+  .grid {
+    width: 100%;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+    gap: 18px;
+  }
+  .game-card {
+    background: var(--card-bg);
+    border: 2px solid #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(11, 74, 120, 0.13);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .game-card.active:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(11, 74, 120, 0.2);
+  }
+  .game-card.coming {
+    opacity: 0.84;
+  }
+  .card-banner {
+    padding: 20px 20px 16px;
+    color: #fff;
+    position: relative;
+  }
+  .b-1 { background: linear-gradient(135deg, #2193d3 0%, #44b549 100%); }
+  .b-2 { background: linear-gradient(135deg, #1d5e7a 0%, #5b92b0 100%); }
+  .b-3 { background: linear-gradient(135deg, #0d2247 0%, #e03e36 100%); }
+  .b-4 { background: linear-gradient(135deg, #5e438f 0%, #8e70c4 100%); }
+  .b-5 { background: linear-gradient(135deg, #3c6e31 0%, #73a959 100%); }
+  .b-6 { background: linear-gradient(135deg, #c95b50 0%, #e89973 100%); }
+
+  .status-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  .status-live { background: #fef08a; color: #713f12; }
+  .status-soon { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .card-banner .emojis {
+    font-size: 1.9rem;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .card-banner h3 {
+    font-size: 1.32rem;
+    font-weight: 900;
+    line-height: 1.18;
+  }
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .card-body p {
+    font-size: 0.93rem;
+    line-height: 1.48;
+    color: #24455e;
+  }
+  .meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 0.77rem;
+    font-weight: 800;
+    background: #eef7fd;
+    color: #0e4f79;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn {
+    text-decoration: none;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: filter 0.16s ease;
+  }
+  .btn:hover { filter: brightness(1.07); }
+  .btn-play { background: linear-gradient(135deg, #1e88c7, #0b5d8a); color: #fff; }
+  .btn-multi { background: linear-gradient(135deg, #7b2ff7, #4a15ad); color: #fff; }
+  .btn-pdf { background: #fff0ef; color: #a82318; border: 1.5px solid #f5b9b4; }
+  .btn-disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: default;
+  }
+
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    max-width: 780px;
+    font-size: 0.84rem;
+    color: #16486b;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-pill">📖 Adoración en Familia • Compañerismo Cristiano</span>
+    <h1>Colección de Juegos Bíblicos Interactivos</h1>
+    <p>Juega desde cualquier celular, tablet, computadora o TV, crea salas multijugador en tiempo real para compartir con los hermanos o descarga las cartas listas para imprimir.</p>
+  </div>
+  <div class="quick-join">
+    <h2>📱 ¿Tienes un código de sala?</h2>
+    <form onsubmit="joinByCode(event)">
+      <input type="text" id="portalCode" maxlength="4" placeholder="FE24" aria-label="Código de sala">
+      <button type="submit">Entrar 🚀</button>
+    </form>
+  </div>
+</section>
+
+<main class="grid">
+  <!-- JUEGO 1: ACTIVO -->
+  <article class="game-card active">
+    <div>
+      <div class="card-banner b-1">
+        <span class="status-pill status-live">🟢 DISPONIBLE ONLINE + MULTIJUGADOR</span>
+        <span class="emojis">🌧️ 🚢 🦁 🌈</span>
+        <h3>1. ¿Quién es? — Emojis de la Biblia</h3>
+      </div>
+      <div class="card-body">
+        <p>Descifra las pistas con emojis y descubre de qué personaje bíblico se trata. Incluye ilustraciones, textos de la <em>Traducción del Nuevo Mundo</em>, modo sala en vivo para jugar desde varios celulares y solucionario completo.</p>
+        <div class="meta-tags">
+          <span class="tag">100 Cartas</span>
+          <span class="tag">Sala Multijugador QR</span>
+          <span class="tag">3 Niveles</span>
+          <span class="tag">PDF A4 Imprimible</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;" class="actions">
+      <div class="btn-row">
+        <a class="btn btn-play" href="./01-quien-es/">▶ Jugar Ahora</a>
+        <a class="btn btn-multi" href="./01-quien-es/#sala" onclick="localStorage.setItem('open_room','1')">🌐 Sala Online</a>
+      </div>
+      <a class="btn btn-pdf" href="./01-quien-es/Juego_01_Quien_es_Emojis_Biblia_Imprimible.pdf" download>🖨️ Descargar PDF Imprimible (100 cartas + Caja)</a>
+    </div>
+  </article>
+
+  <!-- JUEGO 2 -->
+  <article class="game-card coming">
+    <div>
+      <div class="card-banner b-2">
+        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="emojis">🎵 ⚖️ 🌿</span>
+        <h3>2. ¿Esto o Aquello? — Edición Bíblica</h3>
+      </div>
+      <div class="card-body">
+        <p>100 cartas ilustradas en 5 categorías para elegir entre dos alternativas bíblicas fascinantes, explicar por qué y conocer mejor a nuestros amigos.</p>
+        <div class="meta-tags">
+          <span class="tag">100 Cartas Ilustradas</span>
+          <span class="tag">5 Categorías</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;">
+      <span class="btn btn-disabled">En preparación</span>
+    </div>
+  </article>
+
+  <!-- JUEGO 3 -->
+  <article class="game-card coming">
+    <div>
+      <div class="card-banner b-3">
+        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="emojis">⏱️ ⚡ 📖</span>
+        <h3>3. Desafío de los 5 Segundos</h3>
+      </div>
+      <div class="card-body">
+        <p>Menciona 3, 4 o 5 respuestas bíblicas antes de que el cronómetro de 5 segundos llegue a cero. ¡120 cartas en niveles Fácil, Medio y Difícil!</p>
+        <div class="meta-tags">
+          <span class="tag">120 Cartas</span>
+          <span class="tag">3 Dificultades</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;">
+      <span class="btn btn-disabled">En preparación</span>
+    </div>
+  </article>
+
+  <!-- JUEGO 4 -->
+  <article class="game-card coming">
+    <div>
+      <div class="card-banner b-4">
+        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="emojis">💬 💜 ✨</span>
+        <h3>4. Completa la Frase — Edición Bíblica</h3>
+      </div>
+      <div class="card-body">
+        <p>100 cartas en 5 categorías espirituales para compartir conversaciones sinceras y edificantes sobre nuestra amistad con Jehová.</p>
+        <div class="meta-tags">
+          <span class="tag">100 Cartas</span>
+          <span class="tag">5 Categorías</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;">
+      <span class="btn btn-disabled">En preparación</span>
+    </div>
+  </article>
+
+  <!-- JUEGO 5 -->
+  <article class="game-card coming">
+    <div>
+      <div class="card-banner b-5">
+        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="emojis">🏡 🌳 🦌</span>
+        <h3>5. Conversaciones: La Vida en el Paraíso</h3>
+      </div>
+      <div class="card-body">
+        <p>100 preguntas inspiradoras para imaginar juntos el Nuevo Mundo, fortalecer nuestra esperanza y conocer los sueños de nuestros hermanos.</p>
+        <div class="meta-tags">
+          <span class="tag">100 Cartas</span>
+          <span class="tag">Nuevo Mundo</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;">
+      <span class="btn btn-disabled">En preparación</span>
+    </div>
+  </article>
+
+  <!-- JUEGO 6 -->
+  <article class="game-card coming">
+    <div>
+      <div class="card-banner b-6">
+        <span class="status-pill status-soon">⏳ PRÓXIMAMENTE</span>
+        <span class="emojis">🎶 🎵 🎤</span>
+        <h3>6. ¿Cuál es la canción? — Cánticos</h3>
+      </div>
+      <div class="card-body">
+        <p>Descubre a qué canción de nuestro cancionero <em>Cantemos con gozo a Jehová</em> pertenecen los fragmentos de letra en español.</p>
+        <div class="meta-tags">
+          <span class="tag">Cancionero en Español</span>
+          <span class="tag">Musical</span>
+        </div>
+      </div>
+    </div>
+    <div style="padding: 0 20px 20px;">
+      <span class="btn btn-disabled">En preparación</span>
+    </div>
+  </article>
+</main>
+
+<footer>
+  Material preparado exclusivamente para uso personal, Adoración en Familia y reuniones sociales cristianas sin fines comerciales.<br>
+  Textos bíblicos tomados de la <em>Traducción del Nuevo Mundo de las Santas Escrituras</em> • Consultas en <a href="https://wol.jw.org/es/" target="_blank" rel="noopener" style="color:#0b4a78;">wol.jw.org</a>.
+</footer>
+
+<script>
+function joinByCode(e) {
+  e.preventDefault();
+  const code = (document.getElementById('portalCode').value || '').trim().toUpperCase();
+  if (code.length !== 4) {
+    alert('Escribe el código de 4 letras o números de la sala.');
+    return;
+  }
+  window.location.href = `./01-quien-es/?sala=${encodeURIComponent(code)}`;
+}
+</script>
+</body>
+</html>

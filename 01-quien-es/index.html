@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>¿Quién es? — Emojis de la Biblia | Juego Interactivo y Multijugador</title>
+<meta name="description" content="Juego bíblico interactivo con 100 personajes de la Biblia, pistas con emojis, modo sala multijugador en tiempo real y PDF imprimible.">
+<meta name="theme-color" content="#0b5d8a">
+<style>
+  :root {
+    --sky-dark: #0b5d8a;
+    --sky-mid: #2898d4;
+    --sky-light: #bfe9fb;
+    --meadow-dark: #3b8c2a;
+    --meadow-light: #8ed051;
+    --gold: #ffd54f;
+    --ink: #0e2f44;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #e6f7ff 0%, #b8e3f8 55%, #8ecae8 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 14px 32px;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  .top-bar {
+    width: 100%;
+    max-width: 1080px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 10px 28px rgba(11, 93, 138, 0.14);
+    margin-bottom: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .home-link {
+    text-decoration: none;
+    background: #e7f5fd;
+    color: #0b5d8a;
+    border: 1.5px solid #a8daf4;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: all 0.16s ease;
+  }
+  .home-link:hover { background: #d0ecfb; transform: translateY(-1px); }
+  .brand-badge {
+    background: linear-gradient(135deg, #2898d4, #0b5d8a);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.3rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(11,93,138,0.28);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: clamp(1.08rem, 2.5vw, 1.38rem);
+    line-height: 1.12;
+    color: #093b5a;
+    font-weight: 900;
+  }
+  .brand span {
+    font-size: 0.8rem;
+    color: #2b6a90;
+    font-weight: 600;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  select, button, .btn-link {
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+  }
+  select {
+    background: #fff;
+    color: var(--ink);
+    padding: 8px 10px;
+    border: 1.5px solid #9fd4ee;
+  }
+  .btn, .btn-link {
+    padding: 8px 13px;
+    background: #fff;
+    color: #0b5d8a;
+    border: 1.5px solid #9fd4ee;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn:hover, .btn-link:hover { background: #eef9ff; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, #1e88c7, #0b5d8a);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(11,93,138,0.28);
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, #2596d8, #0e6ca0); color: #fff; }
+  .btn-success {
+    background: linear-gradient(135deg, #56ab2f, #3b8c2a);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(59,140,42,0.28);
+  }
+  .btn-success:hover { filter: brightness(1.06); color: #fff; }
+  .btn-room {
+    background: linear-gradient(135deg, #7b2ff7, #4a15ad);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(100, 35, 210, 0.28);
+  }
+  .btn-room:hover { filter: brightness(1.08); color: #fff; }
+  .btn-room.active-room {
+    background: linear-gradient(135deg, #139a5a, #0b6e3f);
+    box-shadow: 0 4px 14px rgba(19, 154, 90, 0.35);
+  }
+  .btn-pdf {
+    background: linear-gradient(135deg, #d9483b, #a82318);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(185, 43, 32, 0.24);
+  }
+  .btn-pdf:hover { filter: brightness(1.08); color: #fff; }
+
+  /* Multiplayer Live Banner */
+  .mp-banner {
+    width: 100%;
+    max-width: 1080px;
+    background: linear-gradient(135deg, rgba(15, 76, 129, 0.95), rgba(20, 108, 164, 0.95));
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 11px 16px;
+    margin-bottom: 12px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 10px 26px rgba(9, 55, 92, 0.24);
+  }
+  .mp-banner.visible { display: flex; }
+  .mp-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mp-room-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.16);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+  .mp-code-highlight {
+    background: #ffd54f;
+    color: #072f49;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-size: 1.05rem;
+  }
+  .dot-live {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    display: inline-block;
+  }
+  .mp-players-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mp-player-chip {
+    background: rgba(255,255,255,0.93);
+    color: #093b5a;
+    border-radius: 13px;
+    padding: 5px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    border: 2px solid transparent;
+  }
+  .mp-player-chip.answered {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+  }
+  .mp-player-chip.correct-reveal {
+    border-color: #22c55e;
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .mp-player-chip.buzzed-first {
+    border-color: #f59e0b;
+    background: #fef3c7;
+  }
+  .mp-p-score {
+    background: #0f4c81;
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+  .mp-host-mini {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 0.75rem;
+    font-weight: 900;
+    border: 1px solid #86efac;
+    cursor: pointer;
+  }
+  .mp-host-mini.minus {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+  }
+
+  /* Buzz Alert Toast */
+  .buzz-banner {
+    background: linear-gradient(90deg, #fef08a, #fde047);
+    color: #713f12;
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 0.9rem;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .buzz-banner.visible { display: flex; }
+
+  /* Solo Scoreboard & Timer Strip */
+  .status-strip {
+    width: 100%;
+    max-width: 1080px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .teams-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: 1;
+  }
+  .team-chip {
+    background: rgba(255,255,255,0.9);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 12px rgba(11,93,138,0.1);
+  }
+  .team-name {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #0b4a6f;
+    border: none;
+    background: transparent;
+    width: 86px;
+  }
+  .team-score {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #1b7a2e;
+    min-width: 24px;
+    text-align: center;
+  }
+  .mini-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: #e3f4fc;
+    color: #0b5d8a;
+    font-weight: 900;
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .mini-btn.plus { background: #dcf5d6; color: #257319; }
+
+  .timer-box {
+    background: rgba(255,255,255,0.93);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    padding: 6px 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(11,93,138,0.1);
+    font-weight: 800;
+  }
+  .timer-display {
+    font-size: 1.22rem;
+    font-weight: 900;
+    color: #0b5d8a;
+    min-width: 44px;
+    text-align: center;
+  }
+  .timer-display.urgent { color: #d32f2f; animation: pulse 0.65s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+  /* Main Stage & 3D Flip Card */
+  .stage {
+    width: 100%;
+    max-width: 700px;
+    perspective: 1500px;
+    margin: 2px auto 14px;
+  }
+  .card-3d {
+    width: 100%;
+    min-height: 430px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-3d.flipped { transform: rotateY(180deg); }
+  .card-face {
+    width: 100%;
+    min-height: 430px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 18px 42px rgba(9, 64, 99, 0.26), inset 0 0 0 5px rgba(255,255,255,0.76);
+    border: 4px solid #5bbbe9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* FRONT OF CARD */
+  .card-front {
+    background:
+      radial-gradient(circle at 50% 78%, rgba(255, 249, 196, 0.95) 0%, rgba(255, 249, 196, 0) 38%),
+      linear-gradient(180deg, #74c7ef 0%, #bce7fb 58%, #e4f6fd 78%, #7cc543 79%, #3f912c 100%);
+    position: relative;
+  }
+  .card-front-top {
+    padding: 18px 22px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-num-pill {
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid #fff;
+    color: #093b5a;
+    font-weight: 900;
+    font-size: 1.25rem;
+    padding: 5px 15px;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(11,93,138,0.15);
+  }
+  .card-title-center { text-align: center; flex: 1; }
+  .card-title-center h2 {
+    font-size: clamp(1.5rem, 4.5vw, 2.02rem);
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    color: #072f49;
+    text-shadow: 0 2px 0 rgba(255,255,255,0.82);
+    line-height: 1.05;
+  }
+  .card-subtitle-pill {
+    display: inline-block;
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.84);
+    padding: 3px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #0e4b70;
+  }
+  .diff-badge {
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.88);
+    color: #0b5d8a;
+    border: 1.5px solid #fff;
+  }
+  .diff-Fácil { color: #237a1e; background: #e8fbe5; }
+  .diff-Media { color: #b26a00; background: #fff6db; }
+  .diff-Avanzada { color: #a82020; background: #ffe7e7; }
+
+  .emoji-capsule {
+    margin: 10px 22px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(235,249,255,0.78) 100%);
+    border: 3px solid rgba(255, 255, 255, 0.96);
+    border-radius: 24px;
+    padding: 24px 14px 18px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(11, 93, 138, 0.14), inset 0 2px 8px rgba(255,255,255,0.9);
+  }
+  .emoji-row {
+    font-size: clamp(2.15rem, 8vw, 4rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(6px, 2.2vw, 18px);
+    margin-bottom: 14px;
+    filter: drop-shadow(0 5px 6px rgba(0,0,0,0.14));
+    user-select: none;
+  }
+  .question-label {
+    font-size: clamp(1.12rem, 3.5vw, 1.38rem);
+    font-weight: 800;
+    color: #083754;
+  }
+
+  .hint-box {
+    margin: 0 22px 10px;
+    background: rgba(255, 253, 235, 0.96);
+    border: 2px solid #ffe082;
+    border-radius: 14px;
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #5d4037;
+    display: none;
+  }
+  .hint-box.visible { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .meadow-footer {
+    background: linear-gradient(90deg, #3c8d29 0%, #68b836 50%, #3c8d29 100%);
+    color: #fff;
+    text-align: center;
+    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    border-top: 2px solid rgba(255,255,255,0.55);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+
+  /* BACK OF CARD */
+  .card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotateY(180deg);
+    background: linear-gradient(180deg, #ffffff 0%, #edf8fe 100%);
+  }
+  .answer-header {
+    background: linear-gradient(135deg, #0f4c81, #1e88c7);
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .answer-header .num {
+    background: rgba(255,255,255,0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 0.9rem;
+  }
+  .answer-header .emojis-mini {
+    font-size: 1.35rem;
+    letter-spacing: 3px;
+  }
+  .answer-body {
+    padding: 15px 20px;
+    display: grid;
+    grid-template-columns: 215px 1fr;
+    gap: 18px;
+    align-items: center;
+    flex: 1;
+  }
+  @media (max-width: 620px) {
+    .card-3d, .card-face { min-height: 400px; }
+    .card-back { position: relative; display: none; transform: none; }
+    .card-3d.flipped { transform: none; }
+    .card-3d.flipped .card-front { display: none; }
+    .card-3d.flipped .card-back { display: flex; animation: fadeIn 0.28s ease; }
+    .answer-body { grid-template-columns: 1fr; text-align: center; padding: 14px 16px; gap: 12px; }
+    .illus-frame { height: 185px !important; max-width: 260px; margin: 0 auto; }
+  }
+  .illus-frame {
+    width: 100%;
+    height: 215px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(11,93,138,0.2);
+    border: 3px solid #fff;
+    background: #d7eefb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .illus-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+  .answer-info h3 {
+    font-size: clamp(1.55rem, 4.5vw, 1.95rem);
+    font-weight: 900;
+    color: #0b466c;
+    margin-bottom: 6px;
+    line-height: 1.12;
+  }
+  .scripture-tag {
+    display: inline-block;
+    background: #fdf0f0;
+    color: #8b0000;
+    border: 1.5px solid #efbcbc;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+  .answer-expl {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: #1f3b4d;
+    margin-bottom: 10px;
+  }
+  .pub-ref {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #2b6a90;
+    margin-bottom: 10px;
+  }
+  .wol-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    background: #0f4c81;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .wol-link:hover { background: #1967a8; }
+
+  .round-winners-box {
+    margin: 0 20px 10px;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: #ecfdf5;
+    border: 1.5px solid #6ee7b7;
+    color: #065f46;
+    font-weight: 800;
+    font-size: 0.88rem;
+    text-align: center;
+    display: none;
+  }
+  .round-winners-box.visible { display: block; }
+
+  /* Player Answer Box (Mobile Client in Room) */
+  .player-panel {
+    width: 100%;
+    max-width: 700px;
+    background: rgba(255,255,255,0.93);
+    border: 2px solid #fff;
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 25px rgba(11, 93, 138, 0.14);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .player-panel.visible { display: flex; }
+  .answer-form-row {
+    display: flex;
+    gap: 8px;
+  }
+  .answer-input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 2px solid #9fd4ee;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #083754;
+    outline: none;
+  }
+  .answer-input:focus { border-color: #1e88c7; background: #f8fdff; }
+  .player-feedback {
+    padding: 9px 13px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-align: center;
+    display: none;
+  }
+  .player-feedback.sent { display: block; background: #e0f2fe; color: #075985; border: 1.5px solid #7dd3fc; }
+  .player-feedback.right { display: block; background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+  .player-feedback.wrong { display: block; background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+
+  .player-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-buzz {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 13px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+  }
+  .reactions-bar {
+    display: flex;
+    gap: 6px;
+  }
+  .react-btn {
+    font-size: 1.2rem;
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .react-btn:active { transform: scale(1.22); }
+
+  /* Floating Reactions Container */
+  .floating-reactions {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    pointer-events: none;
+    z-index: 250;
+  }
+  .float-emoji {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(255,255,255,0.92);
+    padding: 5px 11px;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    animation: floatUp 2.6s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-170px) scale(1.05); }
+  }
+
+  /* Host / Solo Bottom Action Bar */
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .action-bar .btn {
+    font-size: 0.96rem;
+    padding: 11px 18px;
+    border-radius: 14px;
+  }
+  .progress-text {
+    font-weight: 800;
+    color: #0b4a6f;
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 36, 56, 0.65);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 150;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .modal.modal-sm { max-width: 520px; }
+  .modal-head {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #0f4c81, #1e88c7);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Room Setup Tabs & Cards */
+  .room-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #eef7fc;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .room-tab {
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    background: transparent;
+    color: #2b6a90;
+  }
+  .room-tab.active {
+    background: #fff;
+    color: #093b5a;
+    box-shadow: 0 3px 10px rgba(11,93,138,0.12);
+  }
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-group label {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #0b4a6f;
+  }
+  .field-group input {
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 2px solid #b6dff5;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #072f49;
+  }
+  .code-input {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.35rem !important;
+    text-align: center;
+  }
+  .avatar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .avatar-opt {
+    font-size: 1.45rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f0f8fd;
+    border: 2px solid #d5eaf7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .avatar-opt.selected {
+    border-color: #1e88c7;
+    background: #dff3fe;
+    transform: scale(1.08);
+  }
+
+  .qr-box {
+    background: #f8fcff;
+    border: 2px dashed #9fd4ee;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .qr-code-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #093b5a;
+    background: #ffd54f;
+    padding: 4px 18px;
+    border-radius: 12px;
+  }
+  #qrContainer img, #qrContainer svg {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    background: #fff;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(11,93,138,0.12);
+  }
+
+  /* Catalog Grid */
+  .modal-search {
+    padding: 12px 20px;
+    background: #f0f8fd;
+    border-bottom: 1px solid #d5eaf7;
+    display: flex;
+    gap: 10px;
+  }
+  .modal-search input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #9fd4ee;
+    font-size: 0.95rem;
+  }
+  .catalog-grid {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 11px;
+  }
+  .cat-item {
+    border: 1.5px solid #d6ebf8;
+    border-radius: 14px;
+    padding: 9px 11px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .cat-item:hover { background: #eef8ff; border-color: #5bbbe9; }
+  .cat-item img {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .cat-item .c-title { font-weight: 800; color: #093b5a; font-size: 0.93rem; }
+  .cat-item .c-em { font-size: 1.02rem; }
+  .cat-item .c-ref { font-size: 0.77rem; color: #8b0000; font-weight: 700; }
+
+  /* Podium List */
+  .podium-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .podium-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 15px;
+    border-radius: 14px;
+    background: #f4faff;
+    border: 1.5px solid #d5eaf7;
+    font-weight: 800;
+  }
+  .podium-row.rank-1 { background: #fef9c3; border-color: #facc15; font-size: 1.08rem; }
+  .podium-row.rank-2 { background: #f1f5f9; border-color: #cbd5e1; }
+  .podium-row.rank-3 { background: #ffedd5; border-color: #fdba74; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <a class="home-link" href="../index.html" title="Volver al menú de Juegos Bíblicos">🏠</a>
+    <div class="brand-badge">?</div>
+    <div>
+      <h1>¿Quién es? — Emojis de la Biblia</h1>
+      <span>100 personajes bíblicos • Traducción del Nuevo Mundo</span>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn btn-room" id="roomTopBtn" onclick="openRoomModal()">🌐 Sala Online</button>
+    <a class="btn-link btn-pdf" href="./Juego_01_Quien_es_Emojis_Biblia_Imprimible.pdf" download title="Descargar las 100 cartas, caja armable y solucionario en PDF A4">🖨️ PDF Imprimible</a>
+    <select id="diffFilter" class="host-only-ctrl" title="Filtrar por nivel">
+      <option value="ALL">Todas (100)</option>
+      <option value="Fácil">Fácil</option>
+      <option value="Media">Intermedio</option>
+      <option value="Avanzada">Avanzado</option>
+    </select>
+    <select id="timerSelect" class="host-only-ctrl" title="Temporizador">
+      <option value="0">⏱️ Sin tiempo</option>
+      <option value="15">⏱️ 15 s</option>
+      <option value="30" selected>⏱️ 30 s</option>
+      <option value="45">⏱️ 45 s</option>
+    </select>
+    <button class="btn host-only-ctrl" onclick="shuffleDeck()" title="Barajar mazo">🔀 Barajar</button>
+    <button class="btn host-only-ctrl" id="catalogBtn" onclick="openCatalog()" title="Ver las 100 cartas">📚 100 Cartas</button>
+    <button class="btn" onclick="toggleFullScreen()" title="Pantalla completa">⛶ TV</button>
+  </div>
+</header>
+
+<!-- Banner de Sala Multijugador en Tiempo Real -->
+<section class="mp-banner" id="mpBanner">
+  <div class="mp-top-row">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <div class="mp-room-pill">
+        <span class="dot-live"></span>
+        <span id="mpRoleLabel">Sala en vivo:</span>
+        <span class="mp-code-highlight" id="mpCodeDisplay">----</span>
+      </div>
+      <span id="mpCountLabel" style="font-size:0.86rem; font-weight:700; opacity:0.92;">1 conectado</span>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:7px;">
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openInviteModal()" id="mpInviteBtn">📲 Invitar / QR</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem;" onclick="openPodiumModal()">🏆 Posiciones</button>
+      <button class="btn" style="padding:6px 11px; font-size:0.82rem; background:#fee2e2; color:#991b1b; border-color:#fca5a5;" onclick="leaveRoom()">✖ Salir</button>
+    </div>
+  </div>
+  <div class="buzz-banner" id="buzzBanner">
+    <span id="buzzText">🔔 ¡Pidió la palabra!</span>
+    <button class="btn host-only-ctrl" style="padding:3px 9px; font-size:0.78rem;" onclick="clearBuzz()">Limpiar timbre</button>
+  </div>
+  <div class="mp-players-strip" id="mpPlayersStrip"></div>
+</section>
+
+<!-- Marcador Local de Equipos + Temporizador -->
+<section class="status-strip" id="soloStatusStrip">
+  <div class="teams-bar" id="teamsBar"></div>
+  <div class="timer-box">
+    <span class="timer-display" id="timerDisplay">--</span>
+    <button class="btn host-only-ctrl" style="padding:5px 10px" onclick="startTimer()" title="Iniciar cuenta regresiva">▶</button>
+    <button class="btn" id="addTeamBtn" style="padding:5px 10px" onclick="addTeam()" title="Añadir equipo">+ Equipo</button>
+  </div>
+</section>
+
+<main class="stage">
+  <div class="card-3d" id="card3d">
+    <!-- FRENTE -->
+    <div class="card-face card-front">
+      <div class="card-front-top">
+        <div class="card-num-pill" id="frontNum">01</div>
+        <div class="card-title-center">
+          <h2>¿QUIÉN ES?</h2>
+          <div class="card-subtitle-pill">EMOJIS DE LA BIBLIA</div>
+        </div>
+        <div class="diff-badge diff-Fácil" id="frontDiff">Fácil</div>
+      </div>
+
+      <div class="emoji-capsule">
+        <div class="emoji-row" id="frontEmojis">🌧️ 🚢 🦁 🦁 🌈</div>
+        <div class="question-label">¿Qué personaje es?</div>
+      </div>
+
+      <div class="hint-box" id="hintBox"></div>
+
+      <div class="meadow-footer">UNA HISTORIA EN CADA PISTA</div>
+    </div>
+
+    <!-- DORSO / RESPUESTA -->
+    <div class="card-face card-back">
+      <div class="answer-header">
+        <span class="num" id="backNum">Carta #01</span>
+        <span class="emojis-mini" id="backEmojis">🌧️🚢🦁🦁🌈</span>
+      </div>
+      <div class="answer-body">
+        <div class="illus-frame">
+          <img id="backImg" src="" alt="Ilustración bíblica">
+        </div>
+        <div class="answer-info">
+          <h3 id="backName">Noé</h3>
+          <div class="scripture-tag" id="backScripture">📖 Génesis 6:13-22; 9:13</div>
+          <p class="answer-expl" id="backExpl"></p>
+          <div class="pub-ref" id="backPub"></div>
+          <a id="backWol" class="wol-link" href="#" target="_blank" rel="noopener">🔗 Ver relato en wol.jw.org</a>
+        </div>
+      </div>
+      <div class="round-winners-box" id="roundWinnersBox"></div>
+      <div class="meadow-footer">TRADUCCIÓN DEL NUEVO MUNDO • ESTUDIO Y REUNIÓN SOCIAL</div>
+    </div>
+  </div>
+</main>
+
+<!-- Panel Interactivo del Jugador en Celular (Modo Sala) -->
+<section class="player-panel" id="playerPanel">
+  <form class="answer-form-row" id="answerForm" onsubmit="submitPlayerAnswer(event)">
+    <input type="text" class="answer-input" id="playerAnswerInput" placeholder="Escribe el nombre del personaje..." autocomplete="off">
+    <button type="submit" class="btn btn-primary" id="playerSendBtn" style="padding:0 18px; font-size:0.95rem;">✅ Enviar</button>
+  </form>
+  <div class="player-feedback" id="playerFeedback"></div>
+  <div class="player-quick-row">
+    <button type="button" class="btn-buzz" id="playerBuzzBtn" onclick="sendBuzz()">🔔 ¡Yo lo sé! (Pedir palabra)</button>
+    <div class="reactions-bar">
+      <button type="button" class="react-btn" onclick="sendReaction('👏')" title="Aplauso">👏</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🎉')" title="Celebrar">🎉</button>
+      <button type="button" class="react-btn" onclick="sendReaction('🤔')" title="Pensando">🤔</button>
+      <button type="button" class="react-btn" onclick="sendReaction('💡')" title="¡Ya sé!">💡</button>
+      <button type="button" class="react-btn" onclick="sendReaction('❤️')" title="Me encanta">❤️</button>
+    </div>
+  </div>
+</section>
+
+<!-- Controles del Anfitrión / Modo Individual -->
+<div class="action-bar" id="hostActionBar">
+  <button class="btn" onclick="prevCard()">⬅ Anterior</button>
+  <button class="btn" onclick="showHint()">💡 Pista Bíblica</button>
+  <button class="btn btn-primary" onclick="flipCard()" id="flipBtn">🔄 Revelar Personaje</button>
+  <button class="btn btn-success" onclick="nextCard()">Siguiente Carta ➡</button>
+</div>
+<div class="progress-text" id="progressText">Carta 1 de 100</div>
+
+<div class="floating-reactions" id="floatingReactions"></div>
+
+<!-- Modal Crear / Unirse a Sala Online -->
+<div class="modal-backdrop" id="roomModal" onclick="if(event.target===this)closeRoomModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🌐 Sala Multijugador en Tiempo Real</h3>
+      <button class="btn" onclick="closeRoomModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="room-tabs">
+        <button class="room-tab active" id="tabJoinBtn" onclick="switchRoomTab('join')">📱 Unirme con Código</button>
+        <button class="room-tab" id="tabHostBtn" onclick="switchRoomTab('host')">👑 Crear Sala (Anfitrión)</button>
+      </div>
+
+      <div id="joinTabPane" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field-group">
+          <label>Código de la Sala (4 letras/números)</label>
+          <input type="text" id="joinCodeInput" class="code-input" maxlength="4" placeholder="EJ: FE24">
+        </div>
+        <div class="field-group">
+          <label>Tu nombre o familia</label>
+          <input type="text" id="joinNameInput" maxlength="22" placeholder="Ej: Carlos / Fam. Miranda">
+        </div>
+        <div class="field-group">
+          <label>Elige tu ícono</label>
+          <div class="avatar-grid" id="joinAvatarGrid"></div>
+        </div>
+        <div id="roomStatusMsg" style="font-size:0.88rem; font-weight:700; color:#b91c1c; display:none;"></div>
+        <button class="btn btn-primary" style="padding:13px; font-size:1rem;" id="connectJoinBtn" onclick="joinRoomNow()">🚀 Entrar a la Sala</button>
+      </div>
+
+      <div id="hostTabPane" style="display:none; flex-direction:column; gap:13px;">
+        <p style="font-size:0.93rem; line-height:1.45; color:#234963;">
+          Como <strong>Anfitrión</strong>, tú controlas las cartas, las pistas y el temporizador desde tu pantalla (celular, PC o TV). Los hermanos entran desde sus celulares con un código o QR para escribir su respuesta o tocar el timbre en vivo.
+        </p>
+        <div class="field-group">
+          <label>Tu nombre (Anfitrión)</label>
+          <input type="text" id="hostNameInput" maxlength="22" placeholder="Ej: Anfitrión">
+        </div>
+        <button class="btn btn-success" style="padding:13px; font-size:1rem;" id="connectHostBtn" onclick="createRoomNow()">✨ Crear Sala Nueva Ahora</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Invitación QR + Enlace WhatsApp -->
+<div class="modal-backdrop" id="inviteModal" onclick="if(event.target===this)closeInviteModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>📲 Invitar Hermanos a la Sala</h3>
+      <button class="btn" onclick="closeInviteModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <div style="font-size:0.88rem; font-weight:800; color:#2b6a90;">CÓDIGO DE SALA</div>
+        <div class="qr-code-big" id="inviteCodeBig">----</div>
+        <div id="qrContainer"></div>
+        <div style="font-size:0.84rem; color:#234963; font-weight:600;">Escanea el código QR con la cámara del celular o comparte el enlace directo:</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-success" style="padding:12px; font-size:0.98rem;" onclick="shareWhatsAppInvite()">💬 Compartir invitación por WhatsApp</button>
+        <button class="btn" style="padding:11px; font-size:0.92rem;" onclick="copyRoomLink()" id="copyLinkBtn">🔗 Copiar enlace directo de la sala</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tabla de Posiciones / Podio -->
+<div class="modal-backdrop" id="podiumModal" onclick="if(event.target===this)closePodiumModal()">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3>🏆 Tabla de Posiciones en Vivo</h3>
+      <button class="btn" onclick="closePodiumModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <div class="podium-list" id="podiumList"></div>
+      <button class="btn host-only-ctrl" style="align-self:center; font-size:0.84rem;" onclick="resetMultiplayerScores()">🔄 Reiniciar puntajes a cero</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Catálogo / Solucionario -->
+<div class="modal-backdrop" id="catalogModal" onclick="if(event.target===this)closeCatalog()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📚 Solucionario Ilustrado (100 Personajes Bíblicos)</h3>
+      <button class="btn" onclick="closeCatalog()">✖ Cerrar</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="searchInput" placeholder="Buscar por nombre, texto bíblico o palabra clave..." oninput="renderCatalog()">
+    </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</div>
+
+<script src="../assets/mqtt.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';document.head.appendChild(s);"></script>
+<script src="../assets/qrcode.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcode-generator@1.4.4/qrcode.js';document.head.appendChild(s);"></script>
+
+<script>
+const ALL_CARDS = [{"id": 1, "number": "01", "name": "Noé", "emojis": ["🌧️", "🚢", "🦁", "🦁", "🌈"], "emojis_str": "🌧️ 🚢 🦁 🦁 🌈", "difficulty": "Fácil", "scripture": "Génesis 6:13-22; 9:13", "publication": "Aprendo de la Biblia, lección 5", "explanation": "Construyó el arca obedeciendo a Jehová, salvó a su familia y a los animales del Diluvio, y vio el arcoíris del pacto de Dios.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016015", "image": "img/card_001.jpg"}, {"id": 2, "number": "02", "name": "Daniel", "emojis": ["👦", "🙏", "🦁", "🦁", "🛡️"], "emojis_str": "👦 🙏 🦁 🦁 🛡️", "difficulty": "Fácil", "scripture": "Daniel 6:10, 16-22", "publication": "Aprendo de la Biblia, lección 64", "explanation": "Oraba a Jehová tres veces al día sin temor, y un ángel cerró la boca de los leones para que no le hicieran ningún daño.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016074", "image": "img/card_002.jpg"}, {"id": 3, "number": "03", "name": "Moisés", "emojis": ["👶", "🧺", "🔥", "🌊", "📜"], "emojis_str": "👶 🧺 🔥 🌊 📜", "difficulty": "Fácil", "scripture": "Éxodo 2:3; 3:2; 14:21; 20:1-17", "publication": "Aprendo de la Biblia, lecciones 17 y 22", "explanation": "Fue salvado en una cesta en el río Nilo, habló con Jehová ante el arbusto en llamas, dividió el mar Rojo y recibió la Ley.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016032", "image": "img/card_003.jpg"}, {"id": 4, "number": "04", "name": "Jonás", "emojis": ["🏃‍♂️", "⛵", "⛈️", "🐟", "🙏"], "emojis_str": "🏃‍♂️ ⛵ ⛈️ 🐟 🙏", "difficulty": "Fácil", "scripture": "Jonás 1:3, 17; 2:1; 3:1-5", "publication": "Aprendo de la Biblia, lección 54", "explanation": "Huyó en barco hacia Tarsis, fue tragado por un gran pez, oró arrepentido a Jehová y predicó a los habitantes de Nínive.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016064", "image": "img/card_004.jpg"}, {"id": 5, "number": "05", "name": "David", "emojis": ["🐑", "🎵", "🪨", "⚔️", "👑"], "emojis_str": "🐑 🎵 🪨 ⚔️ 👑", "difficulty": "Fácil", "scripture": "1 Samuel 16:23; 17:49; 2 Samuel 5:3", "publication": "Aprendo de la Biblia, lección 40", "explanation": "Pastor valiente y músico de arpa que derrotó al gigante Goliat con una honda gracias a su fe en Jehová y llegó a ser rey.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016050", "image": "img/card_005.jpg"}, {"id": 6, "number": "06", "name": "Adán", "emojis": ["🌱", "👨", "🌳", "🍎", "😔"], "emojis_str": "🌱 👨 🌳 🍎 😔", "difficulty": "Fácil", "scripture": "Génesis 2:7, 15; 3:6, 19", "publication": "Aprendo de la Biblia, lecciones 2 y 3", "explanation": "El primer hombre, formado del polvo de la tierra para cuidar el jardín de Edén, pero perdió la vida perfecta al desobedecer.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016012", "image": "img/card_006.jpg"}, {"id": 7, "number": "07", "name": "Eva", "emojis": ["👩", "🐍", "🌳", "🍎", "😢"], "emojis_str": "👩 🐍 🌳 🍎 😢", "difficulty": "Fácil", "scripture": "Génesis 3:1-6, 20", "publication": "Aprendo de la Biblia, lección 3", "explanation": "La primera mujer; se dejó engañar por Satanás mediante una serpiente y comió del fruto que Jehová había prohibido.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016013", "image": "img/card_007.jpg"}, {"id": 8, "number": "08", "name": "Abel", "emojis": ["🐑", "🔥", "🙏", "🩸", "😢"], "emojis_str": "🐑 🔥 🙏 🩸 😢", "difficulty": "Fácil", "scripture": "Génesis 4:2-10; Hebreos 11:4", "publication": "Ejemplos de fe, cap. 1", "explanation": "Pastor de ovejas que ofreció a Jehová un sacrificio con fe sincera, pero fue asesinado por su hermano Caín.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013271", "image": "img/card_008.jpg"}, {"id": 9, "number": "09", "name": "Caín", "emojis": ["🌾", "😡", "🪨", "🩸", "🚶‍♂️"], "emojis_str": "🌾 😡 🪨 🩸 🚶‍♂️", "difficulty": "Fácil", "scripture": "Génesis 4:3-12", "publication": "Aprendo de la Biblia, lección 4", "explanation": "Agricultor primogénito de Adán que dejó crecer la envidia y el enojo en su corazón hasta matar a su hermano Abel.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016014", "image": "img/card_009.jpg"}, {"id": 10, "number": "10", "name": "Enoc", "emojis": ["🚶‍♂️", "✨", "🗣️", "⏳", "😴"], "emojis_str": "🚶‍♂️ ✨ 🗣️ ⏳ 😴", "difficulty": "Media", "scripture": "Génesis 5:24; Judas 14, 15", "publication": "Historias bíblicas, historia 7", "explanation": "Anduvo fielmente con el Dios verdadero en un mundo violento, anunció su juicio y Jehová lo transfirió en paz.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978059", "image": "img/card_010.jpg"}, {"id": 11, "number": "11", "name": "Abrahán", "emojis": ["⛺", "🌌", "⭐", "🚶‍♂️", "🐑"], "emojis_str": "⛺ 🌌 ⭐ 🚶‍♂️ 🐑", "difficulty": "Fácil", "scripture": "Génesis 12:1; 15:5; 22:12, 13", "publication": "Aprendo de la Biblia, lecciones 8 y 11", "explanation": "Llamado amigo de Jehová; dejó la ciudad de Ur por fe y estuvo dispuesto a ofrecer a su amado hijo Isaac.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016018", "image": "img/card_011.jpg"}, {"id": 12, "number": "12", "name": "Sara", "emojis": ["👵", "⛺", "🤭", "👶", "💖"], "emojis_str": "👵 ⛺ 🤭 👶 💖", "difficulty": "Fácil", "scripture": "Génesis 18:12; 21:1-3", "publication": "Aprendo de la Biblia, lección 9", "explanation": "Esposa leal de Abrahán que se rio en su interior al oír que sería madre en su vejez y dio a luz a Isaac a los 90 años.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016019", "image": "img/card_012.jpg"}, {"id": 13, "number": "13", "name": "Lot", "emojis": ["🏙️", "👼", "🏃‍♂️", "🔥", "⛰️"], "emojis_str": "🏙️ 👼 🏃‍♂️ 🔥 ⛰️", "difficulty": "Media", "scripture": "Génesis 19:15-25; 2 Pedro 2:7", "publication": "Aprendo de la Biblia, lección 10", "explanation": "Sobrino justo de Abrahán que escapó con sus hijas guiado por los ángeles antes de la destrucción de Sodoma.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016020", "image": "img/card_013.jpg"}, {"id": 14, "number": "14", "name": "La esposa de Lot", "emojis": ["🏃‍♀️", "🔥", "👀", "🏙️", "🧂"], "emojis_str": "🏃‍♀️ 🔥 👀 🏙️ 🧂", "difficulty": "Fácil", "scripture": "Génesis 19:26; Lucas 17:32", "publication": "Aprendo de la Biblia, lección 10", "explanation": "Mientras huía de Sodoma desobedeció mirando atrás con nostalgia por sus cosas materiales y se convirtió en columna de sal.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978068", "image": "img/card_014.jpg"}, {"id": 15, "number": "15", "name": "Isaac", "emojis": ["👦", "🪵", "🐑", "🙏", "👰"], "emojis_str": "👦 🪵 🐑 🙏 👰", "difficulty": "Fácil", "scripture": "Génesis 22:7-9; 24:63-67", "publication": "Aprendo de la Biblia, lección 11", "explanation": "El hijo prometido a Abrahán y Sara; cooperó con fe en el monte Moria y más tarde formó un hogar fiel con Rebeca.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016021", "image": "img/card_015.jpg"}, {"id": 16, "number": "16", "name": "Rebeca", "emojis": ["🏺", "💧", "🐪", "🐪", "👰"], "emojis_str": "🏺 💧 🐪 🐪 👰", "difficulty": "Fácil", "scripture": "Génesis 24:15-20, 67", "publication": "Historias bíblicas, historia 16", "explanation": "Joven bondadosa y muy trabajadora que sacó agua del pozo para diez camellos sedientos y aceptó casarse con Isaac.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978069", "image": "img/card_016.jpg"}, {"id": 17, "number": "17", "name": "Esaú", "emojis": ["🏹", "🦌", "🍲", "🍞", "💔"], "emojis_str": "🏹 🦌 🍲 🍞 💔", "difficulty": "Media", "scripture": "Génesis 25:27-34; Hebreos 12:16", "publication": "Aprendo de la Biblia, lección 12", "explanation": "Cazador experto que no valoró las cosas sagradas y vendió sus derechos de primogénito por un plato de lentejas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016022", "image": "img/card_017.jpg"}, {"id": 18, "number": "18", "name": "Jacob (Israel)", "emojis": ["🍲", "🪨", "🪜", "👼", "🤼‍♂️"], "emojis_str": "🍲 🪨 🪜 👼 🤼‍♂️", "difficulty": "Fácil", "scripture": "Génesis 28:12; 32:24-28", "publication": "Aprendo de la Biblia, lección 13", "explanation": "Soñó con una escalera hacia el cielo, luchó toda la noche con un ángel buscando una bendición y recibió el nombre de Israel.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016023", "image": "img/card_018.jpg"}, {"id": 19, "number": "19", "name": "Raquel", "emojis": ["🐑", "💧", "💑", "⏳", "👶"], "emojis_str": "🐑 💧 💑 ⏳ 👶", "difficulty": "Media", "scripture": "Génesis 29:9, 18-20; 30:22-24", "publication": "Historias bíblicas, historia 18", "explanation": "Pastora por quien Jacob trabajó catorce años debido a su gran amor; fue la madre de José y de Benjamín.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978071", "image": "img/card_019.jpg"}, {"id": 20, "number": "20", "name": "José", "emojis": ["🧥", "🕳️", "⛓️", "🌾", "👑"], "emojis_str": "🧥 🕳️ ⛓️ 🌾 👑", "difficulty": "Fácil", "scripture": "Génesis 37:3, 28; 41:41; 45:4, 5", "publication": "Aprendo de la Biblia, lecciones 14 y 15", "explanation": "Vendido por sus hermanos envidiosos a Egipto, permaneció fiel ante la tentación y la cárcel, salvando del hambre a su familia.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016024", "image": "img/card_020.jpg"}, {"id": 21, "number": "21", "name": "Job", "emojis": ["🐪", "💔", "🤒", "🌪️", "🙌"], "emojis_str": "🐪 💔 🤒 🌪️ 🙌", "difficulty": "Fácil", "scripture": "Job 1:21; 38:1; 42:10", "publication": "Aprendo de la Biblia, lección 16", "explanation": "Perdió sus bienes, a sus diez hijos y su salud bajo ataque de Satanás, pero nunca renegó de Jehová y fue muy bendecido.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016026", "image": "img/card_021.jpg"}, {"id": 22, "number": "22", "name": "Míriam", "emojis": ["👧", "🧺", "👀", "🎶", "🪘"], "emojis_str": "👧 🧺 👀 🎶 🪘", "difficulty": "Media", "scripture": "Éxodo 2:4, 7; 15:20, 21", "publication": "Aprendo de la Biblia, lección 17", "explanation": "Hermana mayor de Moisés que vigiló su cesta en el río Nilo y dirigió a las israelitas con panderetas junto al mar Rojo.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016027", "image": "img/card_022.jpg"}, {"id": 23, "number": "23", "name": "Aarón", "emojis": ["🗣️", "🐍", "🌸", "👔", "⛺"], "emojis_str": "🗣️ 🐍 🌸 👔 ⛺", "difficulty": "Fácil", "scripture": "Éxodo 4:14-16; Números 17:8", "publication": "Aprendo de la Biblia, lecciones 19 y 27", "explanation": "Hermano de Moisés y primer sumo sacerdote de Israel; Jehová hizo que su vara de almendro brotara y diera fruto.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016029", "image": "img/card_023.jpg"}, {"id": 24, "number": "24", "name": "Coré", "emojis": ["⛺", "🔥", "💨", "🌍", "⬇️"], "emojis_str": "⛺ 🔥 💨 🌍 ⬇️", "difficulty": "Media", "scripture": "Números 16:1-3, 31-33", "publication": "Aprendo de la Biblia, lección 27", "explanation": "Levita ambicioso que promovió una rebelión contra Moisés y Aarón y murió cuando Jehová ejecutó su juicio.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016037", "image": "img/card_024.jpg"}, {"id": 25, "number": "25", "name": "Balaam", "emojis": ["💰", "🫏", "🗡️", "👼", "🗣️"], "emojis_str": "💰 🫏 🗡️ 👼 🗣️", "difficulty": "Media", "scripture": "Números 22:21-31", "publication": "Aprendo de la Biblia, lección 28", "explanation": "Fue contratado para maldecir a Israel, pero un ángel le cerró el camino y Jehová hizo que su burra le hablara.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016038", "image": "img/card_025.jpg"}, {"id": 26, "number": "26", "name": "Finehás", "emojis": ["⛺", "🗡️", "🛡️", "🛑", "🏅"], "emojis_str": "⛺ 🗡️ 🛡️ 🛑 🏅", "difficulty": "Avanzada", "scripture": "Números 25:7, 8, 11-13", "publication": "Aprendo de la Biblia, lección 25", "explanation": "Nieto del sacerdote Aarón que actuó con decisión para defender la adoración limpia, deteniendo un azote en Israel.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016035", "image": "img/card_026.jpg"}, {"id": 27, "number": "27", "name": "Josué", "emojis": ["🍇", "🛡️", "🎺", "🧱", "☀️"], "emojis_str": "🍇 🛡️ 🎺 🧱 ☀️", "difficulty": "Fácil", "scripture": "Números 14:6-9; Josué 6:20; 10:12, 13", "publication": "Aprendo de la Biblia, lecciones 29 y 31", "explanation": "Sucesor valiente de Moisés; guio al pueblo alrededor de las murallas de Jericó y pidió a Jehová que el sol se detuviera.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016039", "image": "img/card_027.jpg"}, {"id": 28, "number": "28", "name": "Caleb", "emojis": ["🍇", "🕵️‍♂️", "💪", "👴", "⛰️"], "emojis_str": "🍇 🕵️‍♂️ 💪 👴 ⛰️", "difficulty": "Media", "scripture": "Números 13:30; Josué 14:10-12", "publication": "Aprendo de la Biblia, lección 26", "explanation": "Junto con Josué trajo un buen informe de Canaán y a sus 85 años seguía con fuerzas para conquistar las montañas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016036", "image": "img/card_028.jpg"}, {"id": 29, "number": "29", "name": "Rahab", "emojis": ["🏠", "🕵️‍♂️", "🕵️‍♂️", "🧶", "🧱"], "emojis_str": "🏠 🕵️‍♂️ 🕵️‍♂️ 🧶 🧱", "difficulty": "Fácil", "scripture": "Josué 2:1, 18; 6:25", "publication": "Aprendo de la Biblia, lección 30", "explanation": "Habitante de Jericó que escondió a los espías israelitas, ató un cordón escarlata en su ventana y salvó a su familia.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016040", "image": "img/card_029.jpg"}, {"id": 30, "number": "30", "name": "Débora", "emojis": ["🌴", "⚖️", "👩‍⚖️", "⚔️", "🎵"], "emojis_str": "🌴 ⚖️ 👩‍⚖️ ⚔️ 🎵", "difficulty": "Media", "scripture": "Jueces 4:4-9; 5:1", "publication": "Aprendo de la Biblia, lección 32", "explanation": "Profetisa fiel que atendía asuntos bajo una palmera, animó a Barac a liberar a Israel y entonó un canto de victoria.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016042", "image": "img/card_030.jpg"}, {"id": 31, "number": "31", "name": "Jael", "emojis": ["⛺", "🥛", "😴", "🔨", "🪵"], "emojis_str": "⛺ 🥛 😴 🔨 🪵", "difficulty": "Media", "scripture": "Jueces 4:17-22", "publication": "Aprendo de la Biblia, lección 32", "explanation": "Mujer decidida que dio leche al general enemigo Sísara en su tienda y, cuando se durmió, derrotó al opresor de Israel.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978104", "image": "img/card_031.jpg"}, {"id": 32, "number": "32", "name": "Gedeón", "emojis": ["🌾", "🐑", "🎺", "🏺", "🔥"], "emojis_str": "🌾 🐑 🎺 🏺 🔥", "difficulty": "Fácil", "scripture": "Jueces 6:37; 7:16-21", "publication": "Aprendo de la Biblia, lección 34", "explanation": "Con la ayuda de Jehová derrotó al enorme ejército madianita con solo 300 hombres usando cuernos, jarrones y antorchas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016044", "image": "img/card_032.jpg"}, {"id": 33, "number": "33", "name": "La hija de Jefté", "emojis": ["🥁", "💃", "🤝", "⛺", "💛"], "emojis_str": "🥁 💃 🤝 ⛺ 💛", "difficulty": "Media", "scripture": "Jueces 11:34-40", "publication": "Aprendo de la Biblia, lección 36", "explanation": "Joven ejemplar que puso a Jehová primero al cumplir de corazón el voto de su padre sirviendo en el tabernáculo.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016046", "image": "img/card_033.jpg"}, {"id": 34, "number": "34", "name": "Sansón", "emojis": ["🦁", "🍯", "💪", "💇‍♂️", "🏛️"], "emojis_str": "🦁 🍯 💪 💇‍♂️ 🏛️", "difficulty": "Fácil", "scripture": "Jueces 14:6; 16:17-30", "publication": "Aprendo de la Biblia, lección 38", "explanation": "Nazareo dotado de fuerza sobrenatural por espíritu santo; fue traicionado por Dalila pero al final venció a los filisteos.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016048", "image": "img/card_034.jpg"}, {"id": 35, "number": "35", "name": "Rut", "emojis": ["🌾", "👩‍🦳", "🤝", "🚶‍♀️", "❤️"], "emojis_str": "🌾 👩‍🦳 🤝 🚶‍♀️ ❤️", "difficulty": "Fácil", "scripture": "Rut 1:16, 17; 2:2, 3", "publication": "Aprendo de la Biblia, lección 33", "explanation": "Joven moabita que demostró amor leal a su suegra Noemí diciendo «Tu Dios será mi Dios» y fue antepasada de Jesús.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016043", "image": "img/card_035.jpg"}, {"id": 36, "number": "36", "name": "Noemí", "emojis": ["😢", "🚶‍♀️", "🏠", "🌾", "👶"], "emojis_str": "😢 🚶‍♀️ 🏠 🌾 👶", "difficulty": "Media", "scripture": "Rut 1:19-22; 4:14-17", "publication": "Ejemplos de fe, cap. 4", "explanation": "Viuda israelita que regresó de Moab a Belén enseñándole acerca de Jehová a su nuera Rut y abrazó feliz al pequeño Obed.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013250", "image": "img/card_036.jpg"}, {"id": 37, "number": "37", "name": "Booz", "emojis": ["🌾", "👨‍🌾", "🥖", "🤝", "💍"], "emojis_str": "🌾 👨‍🌾 🥖 🤝 💍", "difficulty": "Media", "scripture": "Rut 2:8-16; 4:9-13", "publication": "Ejemplos de fe, cap. 5", "explanation": "Hombre espiritual y generoso de Belén que protegió a Rut mientras espigaba en sus campos y se casó con ella.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013251", "image": "img/card_037.jpg"}, {"id": 38, "number": "38", "name": "Ana", "emojis": ["😢", "🙏", "🤐", "👶", "🧥"], "emojis_str": "😢 🙏 🤐 👶 🧥", "difficulty": "Fácil", "scripture": "1 Samuel 1:10-13, 27, 28; 2:19", "publication": "Aprendo de la Biblia, lección 35", "explanation": "Oró en silencio con mucha fe pidiendo un hijo, cumplió su promesa llevando a Samuel al tabernáculo y le cosía una túnica cada año.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016045", "image": "img/card_038.jpg"}, {"id": 39, "number": "39", "name": "Samuel", "emojis": ["👦", "🛌", "👂", "🕯️", "🫗"], "emojis_str": "👦 🛌 👂 🕯️ 🫗", "difficulty": "Fácil", "scripture": "1 Samuel 3:4-10; 16:13", "publication": "Aprendo de la Biblia, lección 37", "explanation": "Sirvió en el tabernáculo desde muy pequeño, escuchó el llamado de Jehová de noche y fue profeta fiel toda su vida.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016047", "image": "img/card_039.jpg"}, {"id": 40, "number": "40", "name": "Saúl", "emojis": ["👑", "📏", "😡", "🗡️", "👻"], "emojis_str": "👑 📏 😡 🗡️ 👻", "difficulty": "Fácil", "scripture": "1 Samuel 9:2; 15:22, 23; 28:7", "publication": "Aprendo de la Biblia, lecciones 39 y 41", "explanation": "Primer rey de Israel; empezó siendo modesto pero se volvió orgulloso y desobediente, persiguiendo a David por envidia.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016049", "image": "img/card_040.jpg"}, {"id": 41, "number": "41", "name": "Jonatán", "emojis": ["🏹", "🧥", "⚔️", "🤝", "❤️"], "emojis_str": "🏹 🧥 ⚔️ 🤝 ❤️", "difficulty": "Fácil", "scripture": "1 Samuel 18:1-4; 20:42", "publication": "Aprendo de la Biblia, lección 42", "explanation": "Hijo valiente del rey Saúl que no sintió celos de David, sino que le entregó su arco y su manto como amigo leal.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016052", "image": "img/card_041.jpg"}, {"id": 42, "number": "42", "name": "Goliat", "emojis": ["📏", "🛡️", "🗡️", "🤬", "🪨"], "emojis_str": "📏 🛡️ 🗡️ 🤬 🪨", "difficulty": "Fácil", "scripture": "1 Samuel 17:4-10, 48, 49", "publication": "Historias bíblicas, historia 58", "explanation": "Guerrero filisteo gigante que se burló del pueblo de Jehová durante cuarenta días hasta caer ante la honda de David.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978113", "image": "img/card_042.jpg"}, {"id": 43, "number": "43", "name": "Abigaíl", "emojis": ["🫏", "🍞", "🍷", "🙇‍♀️", "🕊️"], "emojis_str": "🫏 🍞 🍷 🙇‍♀️ 🕊️", "difficulty": "Media", "scripture": "1 Samuel 25:18, 23-33", "publication": "Ejemplos de fe, cap. 9", "explanation": "Mujer prudente y valiente que salió con alimentos al encuentro de David y evitó con tacto una tragedia.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013255", "image": "img/card_043.jpg"}, {"id": 44, "number": "44", "name": "Mefibóset", "emojis": ["👶", "🏃‍♀️", "🦶", "👑", "🍽️"], "emojis_str": "👶 🏃‍♀️ 🦶 👑 🍽️", "difficulty": "Avanzada", "scripture": "2 Samuel 4:4; 9:6-13", "publication": "Aprendo de la Biblia, lección 42", "explanation": "Hijo de Jonatán que quedó lisiado de ambos pies a los cinco años y a quien el rey David invitó a comer siempre en su mesa.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978116", "image": "img/card_044.jpg"}, {"id": 45, "number": "45", "name": "Absalón", "emojis": ["👑", "💇‍♂️", "🫏", "🌳", "🗡️"], "emojis_str": "👑 💇‍♂️ 🫏 🌳 🗡️", "difficulty": "Media", "scripture": "2 Samuel 14:25, 26; 15:1-6; 18:9", "publication": "Historias bíblicas, historia 62", "explanation": "Hijo ambicioso de David que conspiró para quitarle el trono y quedó atrapado por la cabeza en las ramas de un gran árbol.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978117", "image": "img/card_045.jpg"}, {"id": 46, "number": "46", "name": "Salomón", "emojis": ["👑", "💤", "🙏", "🧠", "🏛️"], "emojis_str": "👑 💤 🙏 🧠 🏛️", "difficulty": "Fácil", "scripture": "1 Reyes 3:5-12; 6:1", "publication": "Aprendo de la Biblia, lección 44", "explanation": "Pidió a Jehová sabiduría en vez de riquezas, escribió proverbios inspirados y edificó el magnífico templo de Jerusalén.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016054", "image": "img/card_046.jpg"}, {"id": 47, "number": "47", "name": "La reina de Seba", "emojis": ["🐪", "👑", "💎", "❓", "😮"], "emojis_str": "🐪 👑 💎 ❓ 😮", "difficulty": "Media", "scripture": "1 Reyes 10:1-9", "publication": "Historias bíblicas, historia 63", "explanation": "Viajó desde una tierra lejana con regalos valiosos para comprobar con preguntas difíciles la sabiduría que Dios dio a Salomón.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978118", "image": "img/card_047.jpg"}, {"id": 48, "number": "48", "name": "Elías", "emojis": ["🐦", "🍞", "🔥", "🌧️", "🌪️"], "emojis_str": "🐦 🍞 🔥 🌧️ 🌪️", "difficulty": "Fácil", "scripture": "1 Reyes 17:6; 18:38; 2 Reyes 2:11", "publication": "Aprendo de la Biblia, lecciones 46 y 47", "explanation": "Profeta alimentado por cuervos que probó ante los sacerdotes de Baal en el monte Carmelo que Jehová es el único Dios verdadero.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016056", "image": "img/card_048.jpg"}, {"id": 49, "number": "49", "name": "La viuda de Sarepta", "emojis": ["🪵", "🫙", "🫓", "👦", "❤️‍🩹"], "emojis_str": "🪵 🫙 🫓 👦 ❤️‍🩹", "difficulty": "Media", "scripture": "1 Reyes 17:10-24", "publication": "Aprendo de la Biblia, lección 48", "explanation": "Pese a su pobreza compartió su último pan con el profeta Elías; su harina y aceite no se agotaron y su hijo fue resucitado.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016058", "image": "img/card_049.jpg"}, {"id": 50, "number": "50", "name": "Jezabel", "emojis": ["👑", "💄", "😡", "🍇", "🐕"], "emojis_str": "👑 💄 😡 🍇 🐕", "difficulty": "Media", "scripture": "1 Reyes 18:4; 21:7-15; 2 Reyes 9:30-37", "publication": "Aprendo de la Biblia, lección 49", "explanation": "Reina fenicia cruel, esposa de Acab, que promovió el culto a Baal, persiguió a Elías y tramó el asesinato del inocente Nabot.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016059", "image": "img/card_050.jpg"}, {"id": 51, "number": "51", "name": "Nabot", "emojis": ["🍇", "🏡", "🙅‍♂️", "📜", "🪨"], "emojis_str": "🍇 🏡 🙅‍♂️ 📜 🪨", "difficulty": "Avanzada", "scripture": "1 Reyes 21:1-3, 11-14", "publication": "Aprendo de la Biblia, lección 49", "explanation": "Israelita íntegro que rehusó vender al rey Acab la viña heredada de sus padres por lealtad a la Ley de Jehová.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978121", "image": "img/card_051.jpg"}, {"id": 52, "number": "52", "name": "Eliseo", "emojis": ["🧥", "🌊", "🫙", "🔥", "🐎"], "emojis_str": "🧥 🌊 🫙 🔥 🐎", "difficulty": "Media", "scripture": "2 Reyes 2:14; 4:1-7; 6:17", "publication": "Aprendo de la Biblia, lección 52", "explanation": "Compañero y sucesor de Elías; realizó numerosos milagros y vio las montañas llenas de caballos y carros de fuego de Jehová.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016062", "image": "img/card_052.jpg"}, {"id": 53, "number": "53", "name": "Jehosafat", "emojis": ["👑", "😨", "👨‍👩‍👧‍👦", "🙏", "🎶"], "emojis_str": "👑 😨 👨‍👩‍👧‍👦 🙏 🎶", "difficulty": "Media", "scripture": "2 Crónicas 20:3, 12, 17, 21", "publication": "Aprendo de la Biblia, lección 50", "explanation": "Rey fiel de Judá que oró a Jehová ante tres ejércitos invasores y puso cantores delante de sus tropas viendo la salvación divina.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016060", "image": "img/card_053.jpg"}, {"id": 54, "number": "54", "name": "Naamán", "emojis": ["⚔️", "🤒", "👧", "🌊", "7️⃣"], "emojis_str": "⚔️ 🤒 👧 🌊 7️⃣", "difficulty": "Fácil", "scripture": "2 Reyes 5:1-14", "publication": "Aprendo de la Biblia, lección 51", "explanation": "Jefe militar de Siria enfermo de lepra que, siguiendo las instrucciones de Eliseo, se sumergió siete veces en el Jordán y quedó sano.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016061", "image": "img/card_054.jpg"}, {"id": 55, "number": "55", "name": "La niña israelita", "emojis": ["👧", "🏠", "⚔️", "🗣️", "🙏"], "emojis_str": "👧 🏠 ⚔️ 🗣️ 🙏", "difficulty": "Fácil", "scripture": "2 Reyes 5:2-4", "publication": "Historias bíblicas, historia 69", "explanation": "Pequeña sierva llevada cautiva a Siria que habló con valor de su fe en Jehová para que su amo Naamán fuera curado.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978124", "image": "img/card_055.jpg"}, {"id": 56, "number": "56", "name": "Jehoiadá", "emojis": ["👴", "⛪", "👶", "👑", "🛡️"], "emojis_str": "👴 ⛪ 👶 👑 🛡️", "difficulty": "Avanzada", "scripture": "2 Reyes 11:1-12; 2 Crónicas 23:11", "publication": "Aprendo de la Biblia, lección 53", "explanation": "Sumo sacerdote valiente que protegió en secreto durante seis años al pequeño príncipe Jehoás de la malvada Atalía.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016063", "image": "img/card_056.jpg"}, {"id": 57, "number": "57", "name": "Ezequías", "emojis": ["👑", "📜", "🙏", "👼", "⚔️"], "emojis_str": "👑 📜 🙏 👼 ⚔️", "difficulty": "Media", "scripture": "2 Reyes 19:14-19, 35", "publication": "Aprendo de la Biblia, lección 55", "explanation": "Extendió las cartas amenazantes de Asiria delante de Jehová en el templo, y un solo ángel destruyó a 185.000 soldados enemigos.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016065", "image": "img/card_057.jpg"}, {"id": 58, "number": "58", "name": "Josías", "emojis": ["👦", "👑", "🔨", "🗿", "📜"], "emojis_str": "👦 👑 🔨 🗿 📜", "difficulty": "Media", "scripture": "2 Crónicas 34:1-3, 14-19", "publication": "Aprendo de la Biblia, lección 56", "explanation": "Empezó a reinar a los ocho años, limpió el país de ídolos, reparó el templo y leyó con humildad el libro de la Ley.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016066", "image": "img/card_058.jpg"}, {"id": 59, "number": "59", "name": "Isaías", "emojis": ["🔥", "👄", "🙋‍♂️", "📜", "🕊️"], "emojis_str": "🔥 👄 🙋‍♂️ 📜 🕊️", "difficulty": "Media", "scripture": "Isaías 6:6-8; 11:6-9", "publication": "Historias bíblicas, historia 71", "explanation": "Respondió con entusiasmo «¡Aquí estoy yo! ¡Envíame a mí!» y escribió profecías maravillosas sobre el Mesías y el Paraíso.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978126", "image": "img/card_059.jpg"}, {"id": 60, "number": "60", "name": "Jeremías", "emojis": ["👦", "🗣️", "😢", "🕳️", "🪢"], "emojis_str": "👦 🗣️ 😢 🕳️ 🪢", "difficulty": "Fácil", "scripture": "Jeremías 1:6-8; 38:6", "publication": "Aprendo de la Biblia, lección 57", "explanation": "Nombrado profeta desde joven; predicó con valor por décadas aunque lo arrojaron a una cisterna profunda llena de barro.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016067", "image": "img/card_060.jpg"}, {"id": 61, "number": "61", "name": "Baruc", "emojis": ["✍️", "📜", "🔥", "😮‍💨", "🛡️"], "emojis_str": "✍️ 📜 🔥 😮‍💨 🛡️", "difficulty": "Avanzada", "scripture": "Jeremías 36:4, 32; 45:2-5", "publication": "Aprendo de la Biblia, lección 57", "explanation": "Secretario leal que escribió al dictado los rollos de Jeremías y aceptó el consejo de Jehová de no buscar grandezas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978129", "image": "img/card_061.jpg"}, {"id": 62, "number": "62", "name": "Ébed-Mélec", "emojis": ["🏃‍♂️", "👑", "🕳️", "🧺", "🪢"], "emojis_str": "🏃‍♂️ 👑 🕳️ 🧺 🪢", "difficulty": "Avanzada", "scripture": "Jeremías 38:7-13; 39:16-18", "publication": "Aprendo de la Biblia, lección 58", "explanation": "Hombre etíope temeroso de Dios que habló con valentía ante el rey Sedequías y sacó a Jeremías de la cisterna con sogas y trapos.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016068", "image": "img/card_062.jpg"}, {"id": 63, "number": "63", "name": "Ezequiel", "emojis": ["👁️", "🛞", "✨", "🦴", "🏛️"], "emojis_str": "👁️ 🛞 ✨ 🦴 🏛️", "difficulty": "Avanzada", "scripture": "Ezequiel 1:15-28; 37:1-10", "publication": "Aprendo de la Biblia, lección 58", "explanation": "Profeta entre los desterrados en Babilonia que vio en visiones el carro celestial de Jehová, huesos que revivían y un gran templo.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978131", "image": "img/card_063.jpg"}, {"id": 64, "number": "64", "name": "Sadrac, Mesac y Abednego", "emojis": ["👦", "👦", "👦", "🗿", "🔥"], "emojis_str": "👦 👦 👦 🗿 🔥", "difficulty": "Fácil", "scripture": "Daniel 3:16-28", "publication": "Aprendo de la Biblia, lección 61", "explanation": "Tres jóvenes hebreos fieles que rehusaron arrodillarse ante la imagen de oro en Babilonia y salieron ilesos del horno ardiente.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016071", "image": "img/card_064.jpg"}, {"id": 65, "number": "65", "name": "Nabucodonosor", "emojis": ["👑", "🗿", "🌳", "🐂", "🌿"], "emojis_str": "👑 🗿 🌳 🐂 🌿", "difficulty": "Media", "scripture": "Daniel 2:31; 4:28-37", "publication": "Aprendo de la Biblia, lecciones 60 y 62", "explanation": "Rey de Babilonia que soñó con una inmensa estatua y un gran árbol, y perdió la razón siete tiempos hasta reconocer la soberanía de Dios.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016072", "image": "img/card_065.jpg"}, {"id": 66, "number": "66", "name": "Belsasar", "emojis": ["👑", "🍷", "🏆", "✋", "🧱"], "emojis_str": "👑 🍷 🏆 ✋ 🧱", "difficulty": "Media", "scripture": "Daniel 5:1-5, 25-30", "publication": "Aprendo de la Biblia, lección 63", "explanation": "Profanó las copas del templo de Jehová en un banquete en Babilonia y tembló al ver una mano escribir en la pared su caída.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016073", "image": "img/card_066.jpg"}, {"id": 67, "number": "67", "name": "Ester", "emojis": ["👸", "🤫", "🍽️", "👉", "📜"], "emojis_str": "👸 🤫 🍽️ 👉 📜", "difficulty": "Fácil", "scripture": "Ester 4:14-16; 7:3-6", "publication": "Aprendo de la Biblia, lección 65", "explanation": "Reina judía que ayunó, se presentó con valor ante el rey Asuero arriesgando la vida y frustró el plan genocida de Hamán.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016075", "image": "img/card_067.jpg"}, {"id": 68, "number": "68", "name": "Mardoqueo", "emojis": ["👴", "🚪", "👂", "📜", "🐎"], "emojis_str": "👴 🚪 👂 📜 🐎", "difficulty": "Media", "scripture": "Ester 2:21-23; 3:2; 6:10, 11", "publication": "Ejemplos de fe, cap. 15", "explanation": "Primo mayor que crio a Ester, denunció un asesinato contra el rey, rehusó inclinarse ante Hamán y protegió al pueblo de Dios.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013261", "image": "img/card_068.jpg"}, {"id": 69, "number": "69", "name": "Esdras", "emojis": ["✍️", "📜", "🚶‍♂️", "🙏", "📖"], "emojis_str": "✍️ 📜 🚶‍♂️ 🙏 📖", "difficulty": "Media", "scripture": "Esdras 7:6, 10; 8:21-23", "publication": "Aprendo de la Biblia, lección 66", "explanation": "Sacerdote y copista experto que confió en la protección de Jehová para viajar desde Babilonia y enseñar la Ley en Jerusalén.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016076", "image": "img/card_069.jpg"}, {"id": 70, "number": "70", "name": "Nehemías", "emojis": ["🍷", "😢", "🙏", "🧱", "🗡️"], "emojis_str": "🍷 😢 🙏 🧱 🗡️", "difficulty": "Fácil", "scripture": "Nehemías 1:4; 2:4, 5; 4:17; 6:15", "publication": "Aprendo de la Biblia, lección 67", "explanation": "Dejó su puesto de copero en la corte persa y organizó con oración y valentía la reconstrucción de las murallas de Jerusalén.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016077", "image": "img/card_070.jpg"}, {"id": 71, "number": "71", "name": "Juan el Bautista", "emojis": ["🐪", "🦗", "🍯", "🌊", "🗣️"], "emojis_str": "🐪 🦗 🍯 🌊 🗣️", "difficulty": "Fácil", "scripture": "Mateo 3:1-6, 13-17", "publication": "Aprendo de la Biblia, lección 73", "explanation": "Vestía de pelo de camello, se alimentaba de langostas y miel silvestre, predicó el arrepentimiento y bautizó a Jesús.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016083", "image": "img/card_071.jpg"}, {"id": 72, "number": "72", "name": "María (madre de Jesús)", "emojis": ["👼", "💬", "🤰", "🫏", "👶"], "emojis_str": "👼 💬 🤰 🫏 👶", "difficulty": "Fácil", "scripture": "Lucas 1:28-38; 2:7", "publication": "Aprendo de la Biblia, lección 69", "explanation": "Joven humilde de Nazaret que respondió al ángel Gabriel «¡Mira! Soy la esclava de Jehová» y crio con amor al Mesías.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016079", "image": "img/card_072.jpg"}, {"id": 73, "number": "73", "name": "José (esposo de María)", "emojis": ["🪚", "💤", "👼", "🫏", "🛡️"], "emojis_str": "🪚 💤 👼 🫏 🛡️", "difficulty": "Fácil", "scripture": "Mateo 1:19-24; 2:13-15", "publication": "Aprendo de la Biblia, lección 71", "explanation": "Carpintero piadoso que siguió al instante la guía de los ángeles de Jehová llevando a su familia a salvo a Egipto y luego a Nazaret.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016081", "image": "img/card_073.jpg"}, {"id": 74, "number": "74", "name": "Elisabet", "emojis": ["👵", "🤰", "🙌", "👶", "❤️"], "emojis_str": "👵 🤰 🙌 👶 ❤️", "difficulty": "Media", "scripture": "Lucas 1:13, 39-45, 57-60", "publication": "Aprendo de la Biblia, lección 68", "explanation": "Mujer justa de edad avanzada que concibió por milagro a Juan el Bautista y recibió con gozo la visita de su pariente María.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016078", "image": "img/card_074.jpg"}, {"id": 75, "number": "75", "name": "Zacarías", "emojis": ["⛪", "🕯️", "👼", "🤐", "✍️"], "emojis_str": "⛪ 🕯️ 👼 🤐 ✍️", "difficulty": "Media", "scripture": "Lucas 1:11-20, 62-64", "publication": "Aprendo de la Biblia, lección 68", "explanation": "Sacerdote que quedó mudo por dudar del anuncio del ángel Gabriel en el templo hasta que escribió que su hijo se llamaría Juan.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016078", "image": "img/card_075.jpg"}, {"id": 76, "number": "76", "name": "Simeón", "emojis": ["👴", "⛪", "🕊️", "👶", "🙏"], "emojis_str": "👴 ⛪ 🕊️ 👶 🙏", "difficulty": "Avanzada", "scripture": "Lucas 2:25-32", "publication": "Aprendo de la Biblia, lección 70", "explanation": "Anciano justo de Jerusalén que, guiado por espíritu santo, tomó en sus brazos al bebé Jesús en el templo y dio gracias a Dios.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016080", "image": "img/card_076.jpg"}, {"id": 77, "number": "77", "name": "Ana (la profetisa)", "emojis": ["👵", "⛪", "🌙", "☀️", "🙏"], "emojis_str": "👵 ⛪ 🌙 ☀️ 🙏", "difficulty": "Avanzada", "scripture": "Lucas 2:36-38", "publication": "Aprendo de la Biblia, lección 72", "explanation": "Viuda fiel de 84 años que nunca faltaba al templo, sirviendo a Jehová con ayunos y ruegos, y habló del niño Jesús.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016082", "image": "img/card_077.jpg"}, {"id": 78, "number": "78", "name": "Jesucristo", "emojis": ["👶", "🪚", "🕊️", "🍞", "👑"], "emojis_str": "👶 🪚 🕊️ 🍞 👑", "difficulty": "Fácil", "scripture": "Mateo 3:16, 17; Juan 3:16; Apocalipsis 19:16", "publication": "Aprendo de la Biblia, lecciones 74 y 103", "explanation": "El Hijo unigénito de Dios; predicó las buenas noticias del Reino, dio su vida en rescate por nosotros y hoy gobierna como Rey.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016084", "image": "img/card_078.jpg"}, {"id": 79, "number": "79", "name": "Pedro", "emojis": ["🎣", "⛵", "🌊", "🐓", "🐑"], "emojis_str": "🎣 ⛵ 🌊 🐓 🐑", "difficulty": "Fácil", "scripture": "Mateo 4:18; 14:29; 26:74; Juan 21:17", "publication": "Aprendo de la Biblia, lecciones 84 y 89", "explanation": "Pescador galileo y apóstol que caminó sobre el mar, lloró amargamente tras negar a Jesús y llegó a ser una columna de la congregación.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016094", "image": "img/card_079.jpg"}, {"id": 80, "number": "80", "name": "Juan (el apóstol)", "emojis": ["🎣", "⚡", "❤️", "🏝️", "📜"], "emojis_str": "🎣 ⚡ ❤️ 🏝️ 📜", "difficulty": "Fácil", "scripture": "Marcos 3:17; Juan 19:26; Apocalipsis 1:9", "publication": "Aprendo de la Biblia, lección 102", "explanation": "Apóstol fiel muy amado por Jesús; cuidó a María como a su madre y en su vejez, preso en la isla de Patmos, escribió el Apocalipsis.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016112", "image": "img/card_080.jpg"}, {"id": 81, "number": "81", "name": "Mateo (Leví)", "emojis": ["💰", "🪑", "👉", "🍽️", "✍️"], "emojis_str": "💰 🪑 👉 🍽️ ✍️", "difficulty": "Media", "scripture": "Mateo 9:9-13", "publication": "Aprendo de la Biblia, lección 80", "explanation": "Cobrador de impuestos en Capernaúm que aceptó sin dudar la invitación de Jesús, organizó un banquete para él y escribió un Evangelio.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016090", "image": "img/card_081.jpg"}, {"id": 82, "number": "82", "name": "Tomás", "emojis": ["🤔", "🚪", "✋", "🩹", "🙌"], "emojis_str": "🤔 🚪 ✋ 🩹 🙌", "difficulty": "Media", "scripture": "Juan 20:24-29", "publication": "Historias bíblicas, historia 103", "explanation": "Apóstol que se resistía a creer que Jesús había resucitado hasta que Jesús se apareció a puertas cerradas y disipó sus dudas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978161", "image": "img/card_082.jpg"}, {"id": 83, "number": "83", "name": "Judas Iscariote", "emojis": ["💰", "🪙", "3️⃣", "0️⃣", "💋"], "emojis_str": "💰 🪙 3️⃣ 0️⃣ 💋", "difficulty": "Fácil", "scripture": "Mateo 26:14-16, 48, 49", "publication": "Aprendo de la Biblia, lección 88", "explanation": "Dejó que la avaricia corrompiera su corazón y entregó a Jesús en el jardín de Getsemaní con un beso por treinta monedas de plata.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016098", "image": "img/card_083.jpg"}, {"id": 84, "number": "84", "name": "Marta", "emojis": ["🏠", "🍲", "🏃‍♀️", "😢", "🌅"], "emojis_str": "🏠 🍲 🏃‍♀️ 😢 🌅", "difficulty": "Fácil", "scripture": "Lucas 10:38-42; Juan 11:21-27", "publication": "Ejemplos de fe, cap. 20", "explanation": "Amiga hospitalaria de Jesús que declaró con convicción frente al dolor: «Yo sé que mi hermano se levantará en la resurrección».", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102013266", "image": "img/card_084.jpg"}, {"id": 85, "number": "85", "name": "María (hermana de Lázaro)", "emojis": ["🏠", "🪑", "👂", "🫙", "👣"], "emojis_str": "🏠 🪑 👂 🫙 👣", "difficulty": "Media", "scripture": "Lucas 10:39, 42; Juan 12:2, 3", "publication": "Aprendo de la Biblia, lección 86", "explanation": "Priorizó escuchar la enseñanza espiritual a los pies de Jesús y ungió sus pies con aceite perfumado de nardo puro.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016096", "image": "img/card_085.jpg"}, {"id": 86, "number": "86", "name": "Lázaro", "emojis": ["🤒", "😴", "🪨", "4️⃣", "🚶‍♂️"], "emojis_str": "🤒 😴 🪨 4️⃣ 🚶‍♂️", "difficulty": "Fácil", "scripture": "Juan 11:11-14, 39-44", "publication": "Aprendo de la Biblia, lección 86", "explanation": "Hermano de Marta y María que llevaba cuatro días en la tumba cuando Jesús clamó en voz alta y le devolvió la vida.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978149", "image": "img/card_086.jpg"}, {"id": 87, "number": "87", "name": "Zaqueo", "emojis": ["🧔‍♂️", "💰", "🌳", "👀", "🏠"], "emojis_str": "🧔‍♂️ 💰 🌳 👀 🏠", "difficulty": "Fácil", "scripture": "Lucas 19:1-10", "publication": "Aprendo de la Biblia, lección 78", "explanation": "Jefe de cobradores de impuestos en Jericó que por ser bajito trepó a un árbol para ver a Jesús y demostró arrepentimiento sincero.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016088", "image": "img/card_087.jpg"}, {"id": 88, "number": "88", "name": "La mujer samaritana", "emojis": ["☀️", "🪣", "💧", "💬", "🏙️"], "emojis_str": "☀️ 🪣 💧 💬 🏙️", "difficulty": "Fácil", "scripture": "Juan 4:7-15, 28-30", "publication": "Aprendo de la Biblia, lección 77", "explanation": "Escuchó a Jesús junto al pozo de Sicar cuando él le habló del agua que da vida eterna y fue a dar testimonio a sus vecinos.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016087", "image": "img/card_088.jpg"}, {"id": 89, "number": "89", "name": "Nicodemo", "emojis": ["🌙", "👨‍⚖️", "💬", "🌿", "⚱️"], "emojis_str": "🌙 👨‍⚖️ 💬 🌿 ⚱️", "difficulty": "Media", "scripture": "Juan 3:1, 2; 7:50, 51; 19:39", "publication": "Aprendo de la Biblia, lección 90", "explanation": "Miembro del Sanedrín que fue de noche a conversar con Jesús y más tarde llevó un rollo de mirra y áloe para sepultar su cuerpo.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016100", "image": "img/card_089.jpg"}, {"id": 90, "number": "90", "name": "María Magdalena", "emojis": ["👩", "😢", "🪨", "👼", "🗣️"], "emojis_str": "👩 😢 🪨 👼 🗣️", "difficulty": "Media", "scripture": "Lucas 8:2; Juan 20:1, 11-18", "publication": "Aprendo de la Biblia, lección 91", "explanation": "Discípula leal que colaboró en sostener el ministerio de Jesús y corrió a anunciar a los discípulos que el Señor había resucitado.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016101", "image": "img/card_090.jpg"}, {"id": 91, "number": "91", "name": "Esteban", "emojis": ["🍽️", "✨", "🗣️", "🪨", "🙏"], "emojis_str": "🍽️ ✨ 🗣️ 🪨 🙏", "difficulty": "Media", "scripture": "Hechos 6:5, 15; 7:55-60", "publication": "Historias bíblicas, historia 107", "explanation": "Varón lleno de fe y espíritu santo que dio un valiente discurso ante el Sanedrín y murió apedreado pidiendo a Jehová por sus agresores.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978165", "image": "img/card_091.jpg"}, {"id": 92, "number": "92", "name": "Felipe (el evangelizador)", "emojis": ["🏃‍♂️", "🛞", "📜", "❓", "🌊"], "emojis_str": "🏃‍♂️ 🛞 📜 ❓ 🌊", "difficulty": "Media", "scripture": "Hechos 8:26-39; 21:8", "publication": "Aprendo de la Biblia, lección 98", "explanation": "Alcanzó el carruaje de un funcionario etíope, le explicó la profecía de Isaías sobre el Mesías y lo bautizó enseguida en el camino.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016108", "image": "img/card_092.jpg"}, {"id": 93, "number": "93", "name": "Cornelio", "emojis": ["⚔️", "🙏", "👼", "🏠", "🕊️"], "emojis_str": "⚔️ 🙏 👼 🏠 🕊️", "difficulty": "Media", "scripture": "Hechos 10:1-6, 44-48", "publication": "Aprendo de la Biblia, lección 97", "explanation": "Centurión romano devoto y generoso en Cesarea; tras la visita de Pedro recibió espíritu santo junto con los de su casa.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016107", "image": "img/card_093.jpg"}, {"id": 94, "number": "94", "name": "Dorcas (Tabita)", "emojis": ["🪡", "👗", "🧥", "😢", "❤️‍🩹"], "emojis_str": "🪡 👗 🧥 😢 ❤️‍🩹", "difficulty": "Media", "scripture": "Hechos 9:36-42", "publication": "Aprendo de la Biblia, lección 95", "explanation": "Discípula bondadosa de Jope que cosía prendas para las viudas pobres y fue devuelta a la vida mediante el apóstol Pedro.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016105", "image": "img/card_094.jpg"}, {"id": 95, "number": "95", "name": "Pablo (Saulo)", "emojis": ["⚡", "🙈", "⛵", "⛓️", "✉️"], "emojis_str": "⚡ 🙈 ⛵ ⛓️ ✉️", "difficulty": "Fácil", "scripture": "Hechos 9:3-15; 27:24; 2 Timoteo 4:7", "publication": "Aprendo de la Biblia, lecciones 96 y 101", "explanation": "Jesús resucitado lo detuvo camino a Damasco; llegó a ser un incansable misionero a las naciones y escritor de 14 cartas bíblicas.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016106", "image": "img/card_095.jpg"}, {"id": 96, "number": "96", "name": "Bernabé", "emojis": ["💰", "🤝", "🗣️", "⛵", "🌴"], "emojis_str": "💰 🤝 🗣️ ⛵ 🌴", "difficulty": "Media", "scripture": "Hechos 4:36, 37; 9:27; 13:2", "publication": "Aprendo de la Biblia, lección 98", "explanation": "Llamado «Hijo del Consuelo» por su calidez y generosidad; apoyó a Saulo en Jerusalén y lo acompañó en su primera gira misional.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978166", "image": "img/card_096.jpg"}, {"id": 97, "number": "97", "name": "Timoteo", "emojis": ["👵", "👩", "📖", "👦", "🎒"], "emojis_str": "👵 👩 📖 👦 🎒", "difficulty": "Fácil", "scripture": "Hechos 16:1-3; 2 Timoteo 1:5; 3:15", "publication": "Aprendo de la Biblia, lección 100", "explanation": "Enseñado desde la niñez por su madre Eunice y su abuela Loida, viajó desde muy joven con Pablo fortaleciendo congregaciones.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016110", "image": "img/card_097.jpg"}, {"id": 98, "number": "98", "name": "Lidia", "emojis": ["🟣", "🧵", "👂", "🌊", "🏠"], "emojis_str": "🟣 🧵 👂 🌊 🏠", "difficulty": "Media", "scripture": "Hechos 16:14, 15, 40", "publication": "Aprendo de la Biblia, lección 99", "explanation": "Comerciante de púrpura en Filipos que escuchó con atención a Pablo junto al río, se bautizó e insistió en hospedar a los misioneros.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1102016109", "image": "img/card_098.jpg"}, {"id": 99, "number": "99", "name": "Áquila y Priscila", "emojis": ["👫", "⛺", "🪡", "🏠", "📖"], "emojis_str": "👫 ⛺ 🪡 🏠 📖", "difficulty": "Media", "scripture": "Hechos 18:2, 3, 26; Romanos 16:3, 4", "publication": "Aprendo de la Biblia, lección 100", "explanation": "Matrimonio hospitalario que fabricaba tiendas junto a Pablo, recibía a la congregación en su hogar y enseñó con tacto a Apolos.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978171", "image": "img/card_099.jpg"}, {"id": 100, "number": "100", "name": "Onésimo", "emojis": ["🏃‍♂️", "⛓️", "👴", "✉️", "🤝"], "emojis_str": "🏃‍♂️ ⛓️ 👴 ✉️ 🤝", "difficulty": "Avanzada", "scripture": "Filemón 10-18; Colosenses 4:9", "publication": "Aprendo de la Biblia, lección 101", "explanation": "Esclavo que huyó de su amo Filemón hasta Roma, donde Pablo lo ayudó a hacerse cristiano y regresó como un hermano amado.", "wol_url": "https://wol.jw.org/es/wol/d/r4/lp-s/1101978170", "image": "img/card_100.jpg"}];
+
+/* Sinónimos y variantes aceptadas para autocalificación flexible desde el celular */
+const EXTRA_ALIASES = {
+  11: ["abraham", "abram"],
+  14: ["mujer de lot", "esposa de lot"],
+  18: ["jacob", "israel"],
+  22: ["miriam", "maria hermana de moises"],
+  33: ["hija de jefte"],
+  37: ["boaz", "booz"],
+  47: ["reina de saba", "reina de seba"],
+  49: ["viuda de sarepta"],
+  53: ["josafat", "jehosafat"],
+  55: ["nina israelita", "muchacha israelita", "pequena israelita", "sierva de naaman"],
+  56: ["joiada", "jehoiada"],
+  62: ["ebed melec"],
+  64: ["sadrac mesac y abednego", "tres hebreos", "3 hebreos", "tres jovenes hebreos", "ananias misael y azarias"],
+  71: ["juan bautista", "juan el bautista"],
+  72: ["maria", "maria madre de jesus"],
+  73: ["jose", "jose esposo de maria"],
+  77: ["ana", "profetisa ana"],
+  78: ["jesus", "jesucristo", "cristo", "jesus de nazaret"],
+  79: ["pedro", "simon pedro", "cefas", "apostol pedro"],
+  80: ["juan", "apostol juan"],
+  81: ["mateo", "levi"],
+  83: ["judas", "judas iscariote"],
+  85: ["maria", "maria de betania", "maria hermana de lazaro"],
+  88: ["mujer samaritana", "samaritana"],
+  90: ["maria magdalena"],
+  92: ["felipe", "felipe el evangelizador"],
+  94: ["dorcas", "tabita"],
+  95: ["pablo", "saulo", "apostol pablo", "saulo de tarso"],
+  99: ["aquila y priscila", "priscila y aquila"]
+};
+
+function normText(str) {
+  return (str || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^(el |la |los |las |rey |profeta |apostol |patriarca |juez )/, "")
+    .trim();
+}
+
+function levenshtein(a, b) {
+  if (Math.abs(a.length - b.length) > 2) return 99;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i - 1] === b[j - 1]
+        ? dp[i - 1][j - 1]
+        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+function checkCharacterAnswer(inputRaw, card) {
+  const guess = normText(inputRaw);
+  if (!guess || guess.length < 2) return false;
+
+  const targets = new Set();
+  const fullClean = normText(card.name.replace(/\(.*?\)/g, ""));
+  if (fullClean) targets.add(fullClean);
+
+  const rawNoLa = normText(card.name.replace(/^La\s+/i, "").replace(/\(.*?\)/g, ""));
+  if (rawNoLa) targets.add(rawNoLa);
+
+  const parenMatch = card.name.match(/\((.*?)\)/);
+  if (parenMatch) {
+    const inside = normText(parenMatch[1]);
+    if (inside && !inside.includes(" ")) targets.add(inside);
+  }
+
+  (EXTRA_ALIASES[card.id] || []).forEach(a => targets.add(normText(a)));
+
+  for (const t of targets) {
+    if (!t) continue;
+    if (guess === t) return true;
+    if (t.length >= 5 && levenshtein(guess, t) <= 1) return true;
+    if (t.length >= 8 && levenshtein(guess, t) <= 2) return true;
+  }
+  return false;
+}
+
+/* Sound Effects (WebAudio suave sin archivos externos) */
+let audioCtx = null;
+function playTone(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (type === 'buzz') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.09);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now); osc.stop(now + 0.36);
+    } else if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.08);
+      osc.frequency.setValueAtTime(783.99, now + 0.16);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      osc.start(now); osc.stop(now + 0.43);
+    }
+  } catch (e) {}
+}
+
+/* Estado Base del Juego */
+let deck = [...ALL_CARDS];
+let currentIndex = 0;
+let isFlipped = false;
+let timerInterval = null;
+let timeLeft = 0;
+let timerEndTimestamp = 0;
+let teams = [
+  { name: "Equipo 1", score: 0 },
+  { name: "Equipo 2", score: 0 }
+];
+
+/* Estado Sala Multijugador */
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const AVATARS = ["🦁", "🕊️", "👑", "🌿", "⭐", "🐑", "⛵", "🏺", "🔥", "🌈", "😊", "🙌"];
+let selectedAvatar = AVATARS[0];
+let mp = {
+  active: false,
+  role: null, // 'host' | 'player'
+  code: "",
+  myId: localStorage.getItem("jb_pid") || ("p_" + Math.random().toString(36).slice(2, 9)),
+  myName: localStorage.getItem("jb_pname") || "",
+  client: null,
+  roundId: "r_1",
+  players: {}, // pid -> { name, avatar, score, answered, correct, guess, ptsRound, buzzRank }
+  buzzQueue: [], // [{ pid, name, avatar, ts }]
+  roundCorrectCount: 0,
+  roundStartTs: Date.now()
+};
+localStorage.setItem("jb_pid", mp.myId);
+
+function initAvatarPicker() {
+  const grid = document.getElementById("joinAvatarGrid");
+  grid.innerHTML = AVATARS.map((av, idx) => `
+    <button type="button" class="avatar-opt ${idx === 0 ? 'selected' : ''}" onclick="pickAvatar('${av}', this)">${av}</button>
+  `).join("");
+  if (mp.myName) {
+    document.getElementById("joinNameInput").value = mp.myName;
+    document.getElementById("hostNameInput").value = mp.myName;
+  }
+}
+function pickAvatar(av, btn) {
+  selectedAvatar = av;
+  document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+/* Marcador Equipos Modo Individual */
+function renderTeams() {
+  const bar = document.getElementById('teamsBar');
+  if (mp.active) {
+    bar.innerHTML = `<div style="font-weight:800; color:#0b4a6f; font-size:0.9rem;">🌐 Modo Sala Activo — Puntajes sincronizados automáticamente en cada celular</div>`;
+    document.getElementById('addTeamBtn').style.display = 'none';
+    return;
+  }
+  document.getElementById('addTeamBtn').style.display = 'inline-flex';
+  bar.innerHTML = teams.map((t, idx) => `
+    <div class="team-chip">
+      <input class="team-name" value="${t.name}" onchange="teams[${idx}].name=this.value" aria-label="Nombre del equipo">
+      <button class="mini-btn" onclick="changeScore(${idx}, -1)">-</button>
+      <span class="team-score">${t.score}</span>
+      <button class="mini-btn plus" onclick="changeScore(${idx}, 1)">+</button>
+    </div>
+  `).join('');
+}
+function changeScore(idx, delta) {
+  teams[idx].score = Math.max(0, teams[idx].score + delta);
+  renderTeams();
+}
+function addTeam() {
+  if (teams.length >= 5) return;
+  teams.push({ name: "Equipo " + (teams.length + 1), score: 0 });
+  renderTeams();
+}
+
+/* Renderizado de Carta */
+function getCurrentCard() {
+  return deck[currentIndex] || ALL_CARDS[0];
+}
+
+function renderCard(fromSync = false) {
+  const c = getCurrentCard();
+  if (!fromSync) {
+    isFlipped = false;
+    timerEndTimestamp = 0;
+  }
+  document.getElementById('card3d').classList.toggle('flipped', isFlipped);
+  document.getElementById('flipBtn').textContent = isFlipped ? '🔙 Volver a los Emojis' : '🔄 Revelar Personaje';
+
+  const hb = document.getElementById('hintBox');
+  if (!fromSync) hb.classList.remove('visible');
+  hb.textContent = `📖 Pista: ${c.scripture} (${c.publication})`;
+
+  document.getElementById('frontNum').textContent = c.number;
+  const diffEl = document.getElementById('frontDiff');
+  diffEl.textContent = c.difficulty;
+  diffEl.className = 'diff-badge diff-' + c.difficulty;
+  document.getElementById('frontEmojis').textContent = c.emojis.join(' ');
+
+  document.getElementById('backNum').textContent = 'Carta #' + c.number;
+  document.getElementById('backEmojis').textContent = c.emojis.join('');
+  document.getElementById('backName').textContent = c.name;
+  document.getElementById('backScripture').textContent = '📖 ' + c.scripture;
+  document.getElementById('backExpl').textContent = c.explanation;
+  document.getElementById('backPub').textContent = '📚 ' + c.publication;
+  document.getElementById('backWol').href = c.wol_url;
+
+  const imgEl = document.getElementById('backImg');
+  if (c.image) {
+    imgEl.src = c.image;
+    imgEl.style.display = 'block';
+  } else {
+    imgEl.style.display = 'none';
+  }
+
+  document.getElementById('progressText').textContent = `Carta ${currentIndex + 1} de ${deck.length} (Núm. ${c.number})`;
+
+  if (!fromSync) {
+    resetTimerDisplay();
+    if (mp.active && mp.role === 'host') {
+      startNewMultiplayerRound();
+      broadcastRoomState();
+    }
+  }
+  updateRoundWinnersBanner();
+}
+
+function updateRoundWinnersBanner() {
+  const box = document.getElementById("roundWinnersBox");
+  if (!mp.active || !isFlipped) {
+    box.classList.remove("visible");
+    return;
+  }
+  const winners = Object.values(mp.players).filter(p => p.correct);
+  if (winners.length > 0) {
+    box.textContent = "🎉 ¡Acertaron en esta carta: " + winners.map(w => `${w.avatar} ${w.name} (+${w.ptsRound || 10})`).join(", ") + "!";
+  } else {
+    box.textContent = "📖 Nadie acertó por escrito en esta ronda. ¡Vamos con la siguiente!";
+  }
+  box.classList.add("visible");
+}
+
+function flipCard() {
+  if (mp.active && mp.role === 'player') return;
+  isFlipped = !isFlipped;
+  document.getElementById('card3d').classList.toggle('flipped', isFlipped);
+  document.getElementById('flipBtn').textContent = isFlipped ? '🔙 Volver a los Emojis' : '🔄 Revelar Personaje';
+  if (isFlipped && timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerEndTimestamp = 0;
+  }
+  updateRoundWinnersBanner();
+  if (mp.active && mp.role === 'host') {
+    renderMpPlayers();
+    broadcastRoomState();
+  }
+}
+
+function showHint() {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('hintBox').classList.toggle('visible');
+  if (mp.active && mp.role === 'host') broadcastRoomState();
+}
+
+function nextCard() {
+  if (mp.active && mp.role === 'player') return;
+  currentIndex = (currentIndex + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (mp.active && mp.role === 'player') return;
+  currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function shuffleDeck() {
+  if (mp.active && mp.role === 'player') return;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  currentIndex = 0;
+  renderCard();
+}
+
+document.getElementById('diffFilter').addEventListener('change', (e) => {
+  if (mp.active && mp.role === 'player') return;
+  const val = e.target.value;
+  deck = val === 'ALL' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.difficulty === val);
+  currentIndex = 0;
+  renderCard();
+});
+
+/* Temporizador Sincronizado */
+function resetTimerDisplay() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const secs = parseInt(document.getElementById('timerSelect').value, 10);
+  const disp = document.getElementById('timerDisplay');
+  disp.classList.remove('urgent');
+  disp.textContent = secs > 0 ? secs + 's' : '--';
+}
+document.getElementById('timerSelect').addEventListener('change', resetTimerDisplay);
+
+function startTimer() {
+  if (mp.active && mp.role === 'player') return;
+  const secs = parseInt(document.getElementById('timerSelect').value, 10);
+  if (secs <= 0) return;
+  timerEndTimestamp = Date.now() + secs * 1000;
+  runTimerLoop();
+  if (mp.active && mp.role === 'host') broadcastRoomState();
+}
+
+function runTimerLoop() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const disp = document.getElementById('timerDisplay');
+  if (!timerEndTimestamp || timerEndTimestamp <= Date.now()) {
+    disp.classList.remove('urgent');
+    return;
+  }
+  const tick = () => {
+    const rem = Math.max(0, Math.ceil((timerEndTimestamp - Date.now()) / 1000));
+    disp.textContent = rem > 0 ? rem + 's' : '¡Tiempo!';
+    if (rem <= 5 && rem > 0) disp.classList.add('urgent');
+    else disp.classList.remove('urgent');
+    if (rem <= 0) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  };
+  tick();
+  timerInterval = setInterval(tick, 300);
+}
+
+/* =====================================================================
+   SALA MULTIJUGADOR EN TIEMPO REAL (MQTT sobre WebSockets TLS)
+   ===================================================================== */
+const CHARS_BROKER0 = "ABCDEFGHJKLMN"; // Primer carácter A-N -> Broker 0 (EMQX)
+const CHARS_BROKER1 = "PQRSTUVWXYZ";   // Primer carácter P-Z -> Broker 1 (HiveMQ)
+const CHARS_REST = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function generateRoomCode(brokerIdx) {
+  const firstPool = brokerIdx === 0 ? CHARS_BROKER0 : CHARS_BROKER1;
+  let code = firstPool[Math.floor(Math.random() * firstPool.length)];
+  for (let i = 0; i < 3; i++) {
+    code += CHARS_REST[Math.floor(Math.random() * CHARS_REST.length)];
+  }
+  return code;
+}
+
+function getBrokerForCode(code) {
+  const first = (code || "A")[0].toUpperCase();
+  return CHARS_BROKER1.includes(first) ? BROKERS[1] : BROKERS[0];
+}
+
+function topicState(code) { return `esp-jb/q1/${code}/state`; }
+function topicEvent(code) { return `esp-jb/q1/${code}/event`; }
+
+function openRoomModal() {
+  if (mp.active) {
+    openInviteModal();
+    return;
+  }
+  document.getElementById("roomStatusMsg").style.display = "none";
+  document.getElementById("roomModal").classList.add("open");
+}
+function closeRoomModal() {
+  document.getElementById("roomModal").classList.remove("open");
+}
+function switchRoomTab(tab) {
+  document.getElementById("tabJoinBtn").classList.toggle("active", tab === "join");
+  document.getElementById("tabHostBtn").classList.toggle("active", tab === "host");
+  document.getElementById("joinTabPane").style.display = tab === "join" ? "flex" : "none";
+  document.getElementById("hostTabPane").style.display = tab === "host" ? "flex" : "none";
+  document.getElementById("roomStatusMsg").style.display = "none";
+}
+
+function showRoomError(msg) {
+  const el = document.getElementById("roomStatusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function connectMqttClient(brokerUrl, onReady, onFail) {
+  if (typeof mqtt === "undefined") {
+    onFail("Cargando librería de conexión... intenta de nuevo en 2 segundos.");
+    return;
+  }
+  let settled = false;
+  const client = mqtt.connect(brokerUrl, {
+    clientId: "jb_" + Math.random().toString(36).slice(2, 10),
+    clean: true,
+    connectTimeout: 5000,
+    reconnectPeriod: 2500
+  });
+  const timer = setTimeout(() => {
+    if (!settled) {
+      settled = true;
+      try { client.end(true); } catch (e) {}
+      onFail("Tiempo de espera agotado.");
+    }
+  }, 5500);
+
+  client.on("connect", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      onReady(client);
+    }
+  });
+  client.on("error", () => {
+    if (!settled) {
+      settled = true;
+      clearTimeout(timer);
+      try { client.end(true); } catch (e) {}
+      onFail("Error de red.");
+    }
+  });
+}
+
+function createRoomNow() {
+  const hostName = (document.getElementById("hostNameInput").value || "Anfitrión").trim();
+  localStorage.setItem("jb_pname", hostName);
+  const btn = document.getElementById("connectHostBtn");
+  btn.disabled = true;
+  btn.textContent = "Conectando sala en vivo...";
+
+  const tryCreate = (brokerIdx) => {
+    const code = generateRoomCode(brokerIdx);
+    connectMqttClient(BROKERS[brokerIdx], (client) => {
+      btn.disabled = false;
+      btn.textContent = "✨ Crear Sala Nueva Ahora";
+      setupHostSession(client, code, hostName);
+    }, (err) => {
+      if (brokerIdx === 0) {
+        tryCreate(1);
+      } else {
+        btn.disabled = false;
+        btn.textContent = "✨ Crear Sala Nueva Ahora";
+        alert("No fue posible conectar con el servidor de salas. Verifica tu conexión a internet.");
+      }
+    });
+  };
+  tryCreate(0);
+}
+
+function setupHostSession(client, code, hostName) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "host";
+  mp.code = code;
+  mp.myName = hostName;
+  mp.client = client;
+  mp.players = {};
+  mp.buzzQueue = [];
+  startNewMultiplayerRound();
+
+  client.subscribe(topicEvent(code), { qos: 0 });
+  client.on("message", (topic, payload) => {
+    if (topic !== topicEvent(code)) return;
+    try {
+      const ev = JSON.parse(payload.toString());
+      handleHostIncomingEvent(ev);
+    } catch (e) {}
+  });
+
+  applyMultiplayerUI();
+  closeRoomModal();
+  broadcastRoomState();
+  openInviteModal();
+}
+
+function startNewMultiplayerRound() {
+  const c = getCurrentCard();
+  mp.roundId = `r_${c.id}_${Date.now()}`;
+  mp.roundStartTs = Date.now();
+  mp.roundCorrectCount = 0;
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => {
+    p.answered = false;
+    p.correct = false;
+    p.guess = "";
+    p.ptsRound = 0;
+    p.buzzRank = 0;
+  });
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function handleHostIncomingEvent(ev) {
+  if (!ev || !ev.type) return;
+  if (ev.type === "join" && ev.pid) {
+    const existing = mp.players[ev.pid];
+    mp.players[ev.pid] = {
+      pid: ev.pid,
+      name: (ev.name || "Jugador").slice(0, 22),
+      avatar: ev.avatar || "😊",
+      score: existing ? existing.score : 0,
+      answered: existing ? existing.answered : false,
+      correct: existing ? existing.correct : false,
+      guess: existing ? existing.guess : "",
+      ptsRound: existing ? existing.ptsRound : 0,
+      buzzRank: existing ? existing.buzzRank : 0
+    };
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "leave" && ev.pid) {
+    delete mp.players[ev.pid];
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "answer" && ev.pid && ev.roundId === mp.roundId && !isFlipped) {
+    const p = mp.players[ev.pid];
+    if (!p || p.answered) return;
+    const card = getCurrentCard();
+    const ok = checkCharacterAnswer(ev.text, card);
+    p.answered = true;
+    p.guess = (ev.text || "").slice(0, 40);
+    p.correct = ok;
+    if (ok) {
+      mp.roundCorrectCount++;
+      const bonus = mp.roundCorrectCount === 1 ? 5 : (mp.roundCorrectCount === 2 ? 3 : (mp.roundCorrectCount === 3 ? 1 : 0));
+      p.ptsRound = 10 + bonus;
+      p.score += p.ptsRound;
+      playTone('correct');
+    }
+    renderMpPlayers();
+    broadcastRoomState();
+  } else if (ev.type === "buzz" && ev.pid && ev.roundId === mp.roundId) {
+    const p = mp.players[ev.pid];
+    if (!p) return;
+    if (!mp.buzzQueue.some(b => b.pid === ev.pid)) {
+      mp.buzzQueue.push({ pid: ev.pid, name: p.name, avatar: p.avatar, ts: Date.now() });
+      p.buzzRank = mp.buzzQueue.length;
+      if (mp.buzzQueue.length === 1) playTone('buzz');
+      renderBuzzBanner();
+      renderMpPlayers();
+      broadcastRoomState();
+    }
+  } else if (ev.type === "react" && ev.emoji) {
+    spawnFloatingReaction(ev.emoji, ev.name || "");
+  }
+}
+
+function broadcastRoomState() {
+  if (!mp.active || mp.role !== "host" || !mp.client) return;
+  const c = getCurrentCard();
+  const publicPlayers = {};
+  Object.entries(mp.players).forEach(([pid, p]) => {
+    publicPlayers[pid] = {
+      pid,
+      name: p.name,
+      avatar: p.avatar,
+      score: p.score,
+      answered: p.answered,
+      buzzRank: p.buzzRank,
+      // Solo enviamos si acertó cuando se voltea la carta (o para que su propio celular sepa al revelarse)
+      correct: isFlipped ? p.correct : undefined,
+      ptsRound: isFlipped ? p.ptsRound : undefined
+    };
+  });
+  const state = {
+    v: 1,
+    ts: Date.now(),
+    code: mp.code,
+    cardId: c.id,
+    cardPos: currentIndex + 1,
+    deckLen: deck.length,
+    flipped: isFlipped,
+    hint: document.getElementById("hintBox").classList.contains("visible"),
+    timerEnd: timerEndTimestamp,
+    roundId: mp.roundId,
+    buzzFirst: mp.buzzQueue[0] || null,
+    players: publicPlayers
+  };
+  mp.client.publish(topicState(mp.code), JSON.stringify(state), { qos: 1, retain: true });
+}
+
+/* Unirse como Jugador desde Celular */
+function joinRoomNow() {
+  const code = (document.getElementById("joinCodeInput").value || "").trim().toUpperCase();
+  const name = (document.getElementById("joinNameInput").value || "").trim();
+  if (code.length !== 4) {
+    showRoomError("Escribe el código de 4 letras o números que aparece en la pantalla del anfitrión.");
+    return;
+  }
+  if (!name) {
+    showRoomError("Escribe tu nombre o familia para que aparezca en la sala.");
+    return;
+  }
+  localStorage.setItem("jb_pname", name);
+  const btn = document.getElementById("connectJoinBtn");
+  btn.disabled = true;
+  btn.textContent = "Entrando a la sala...";
+
+  const brokerUrl = getBrokerForCode(code);
+  connectMqttClient(brokerUrl, (client) => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    setupPlayerSession(client, code, name, selectedAvatar);
+  }, (err) => {
+    btn.disabled = false;
+    btn.textContent = "🚀 Entrar a la Sala";
+    showRoomError("No se pudo conectar. Verifica tu conexión a internet e inténtalo de nuevo.");
+  });
+}
+
+let lastPlayerRoundId = "";
+let myLocalAnswerText = "";
+
+function setupPlayerSession(client, code, name, avatar) {
+  if (mp.client) { try { mp.client.end(true); } catch (e) {} }
+  mp.active = true;
+  mp.role = "player";
+  mp.code = code;
+  mp.myName = name;
+  mp.client = client;
+  mp.players = {};
+  lastPlayerRoundId = "";
+  myLocalAnswerText = "";
+
+  client.subscribe(topicState(code), { qos: 1 });
+  client.subscribe(topicEvent(code), { qos: 0 });
+
+  client.on("message", (topic, payload) => {
+    try {
+      const data = JSON.parse(payload.toString());
+      if (topic === topicState(code)) {
+        handlePlayerIncomingState(data);
+      } else if (topic === topicEvent(code) && data.type === "react") {
+        spawnFloatingReaction(data.emoji, data.name || "");
+      }
+    } catch (e) {}
+  });
+
+  const sendJoin = () => {
+    client.publish(topicEvent(code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: name,
+      avatar: avatar
+    }), { qos: 1 });
+  };
+  sendJoin();
+  client.on("reconnect", sendJoin);
+
+  applyMultiplayerUI();
+  closeRoomModal();
+}
+
+function handlePlayerIncomingState(st) {
+  if (!st || st.closed) {
+    alert("El anfitrión cerró la sala.");
+    leaveRoom(true);
+    return;
+  }
+  // Ignorar estados retenidos antiguos (> 6 horas)
+  if (st.ts && (Date.now() - st.ts > 6 * 3600 * 1000)) return;
+
+  // Asegurar que el jugador esté registrado si acaba de reconectar
+  if (st.players && !st.players[mp.myId]) {
+    mp.client.publish(topicEvent(mp.code), JSON.stringify({
+      type: "join",
+      pid: mp.myId,
+      name: mp.myName,
+      avatar: selectedAvatar
+    }), { qos: 1 });
+  }
+
+  mp.players = st.players || {};
+  mp.buzzQueue = st.buzzFirst ? [st.buzzFirst] : [];
+
+  const targetIdx = ALL_CARDS.findIndex(c => c.id === st.cardId);
+  if (targetIdx >= 0) {
+    deck = [...ALL_CARDS];
+    currentIndex = targetIdx;
+  }
+  isFlipped = !!st.flipped;
+
+  if (st.roundId !== lastPlayerRoundId) {
+    lastPlayerRoundId = st.roundId;
+    mp.roundId = st.roundId;
+    myLocalAnswerText = "";
+    const inp = document.getElementById("playerAnswerInput");
+    inp.value = "";
+    inp.disabled = false;
+    document.getElementById("playerSendBtn").disabled = false;
+    document.getElementById("playerBuzzBtn").disabled = false;
+    const fb = document.getElementById("playerFeedback");
+    fb.className = "player-feedback";
+    fb.textContent = "";
+  }
+
+  renderCard(true);
+  document.getElementById("hintBox").classList.toggle("visible", !!st.hint);
+  document.getElementById("progressText").textContent = `Carta ${st.cardPos || 1} de ${st.deckLen || 100}`;
+
+  timerEndTimestamp = st.timerEnd || 0;
+  if (timerEndTimestamp > Date.now()) {
+    runTimerLoop();
+  } else {
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    document.getElementById("timerDisplay").textContent = "--";
+    document.getElementById("timerDisplay").classList.remove("urgent");
+  }
+
+  // Actualizar feedback del jugador en su celular
+  const me = mp.players[mp.myId];
+  const fb = document.getElementById("playerFeedback");
+  const inp = document.getElementById("playerAnswerInput");
+  const sendBtn = document.getElementById("playerSendBtn");
+  if (isFlipped) {
+    inp.disabled = true;
+    sendBtn.disabled = true;
+    const card = getCurrentCard();
+    if (me && me.correct) {
+      fb.className = "player-feedback right";
+      fb.textContent = `🎉 ¡Excelente! Acertaste (+${me.ptsRound || 10} pts)`;
+    } else if (me && me.answered) {
+      fb.className = "player-feedback wrong";
+      fb.textContent = `📖 Era: ${card.name}`;
+    } else {
+      fb.className = "player-feedback sent";
+      fb.textContent = `📖 Personaje revelado: ${card.name}`;
+    }
+  } else if (me && me.answered) {
+    inp.disabled = true;
+    sendBtn.disabled = true;
+    fb.className = "player-feedback sent";
+    fb.textContent = `🔒 Respuesta enviada${myLocalAnswerText ? ' («' + myLocalAnswerText + '»)' : ''}. Esperando a que el anfitrión revele la carta...`;
+  }
+
+  renderBuzzBanner();
+  renderMpPlayers();
+}
+
+function submitPlayerAnswer(e) {
+  e.preventDefault();
+  if (!mp.active || mp.role !== "player" || isFlipped) return;
+  const inp = document.getElementById("playerAnswerInput");
+  const text = inp.value.trim();
+  if (!text) return;
+  myLocalAnswerText = text;
+  inp.disabled = true;
+  document.getElementById("playerSendBtn").disabled = true;
+  const fb = document.getElementById("playerFeedback");
+  fb.className = "player-feedback sent";
+  fb.textContent = `🔒 Respuesta enviada («${text}»). Esperando revelación...`;
+
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "answer",
+    pid: mp.myId,
+    roundId: mp.roundId,
+    text: text
+  }), { qos: 1 });
+}
+
+function sendBuzz() {
+  if (!mp.active || mp.role !== "player" || isFlipped) return;
+  document.getElementById("playerBuzzBtn").disabled = true;
+  playTone('buzz');
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "buzz",
+    pid: mp.myId,
+    roundId: mp.roundId
+  }), { qos: 1 });
+}
+
+function sendReaction(emoji) {
+  if (!mp.active || !mp.client) return;
+  mp.client.publish(topicEvent(mp.code), JSON.stringify({
+    type: "react",
+    pid: mp.myId,
+    name: mp.myName,
+    emoji: emoji
+  }), { qos: 0 });
+  if (mp.role === "host") spawnFloatingReaction(emoji, mp.myName);
+}
+
+function spawnFloatingReaction(emoji, name) {
+  const wrap = document.getElementById("floatingReactions");
+  const el = document.createElement("div");
+  el.className = "float-emoji";
+  el.style.right = (Math.floor(Math.random() * 50)) + "px";
+  el.textContent = name ? `${emoji} ${name}` : emoji;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 2700);
+}
+
+function clearBuzz() {
+  if (!mp.active || mp.role !== "host") return;
+  mp.buzzQueue = [];
+  Object.values(mp.players).forEach(p => p.buzzRank = 0);
+  renderBuzzBanner();
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function adjustPlayerScore(pid, delta) {
+  if (!mp.active || mp.role !== "host") return;
+  const p = mp.players[pid];
+  if (!p) return;
+  p.score = Math.max(0, (p.score || 0) + delta);
+  renderMpPlayers();
+  broadcastRoomState();
+}
+
+function resetMultiplayerScores() {
+  if (!mp.active || mp.role !== "host") return;
+  Object.values(mp.players).forEach(p => { p.score = 0; });
+  renderMpPlayers();
+  broadcastRoomState();
+  renderPodium();
+}
+
+function renderBuzzBanner() {
+  const b = document.getElementById("buzzBanner");
+  const first = mp.buzzQueue[0];
+  if (!first) {
+    b.classList.remove("visible");
+    return;
+  }
+  document.getElementById("buzzText").textContent = `🔔 ¡Pidió la palabra primero: ${first.avatar} ${first.name}!`;
+  b.classList.add("visible");
+}
+
+function renderMpPlayers() {
+  const strip = document.getElementById("mpPlayersStrip");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  document.getElementById("mpCountLabel").textContent =
+    list.length === 0
+      ? "Esperando jugadores..."
+      : `${list.length} ${list.length === 1 ? 'jugador conectado' : 'jugadores conectados'}`;
+
+  if (list.length === 0) {
+    strip.innerHTML = `<span style="font-size:0.85rem; opacity:0.88;">Comparte el código <strong>${mp.code}</strong> o el código QR para que los hermanos entren desde sus celulares.</span>`;
+    return;
+  }
+
+  strip.innerHTML = list.map(p => {
+    let cls = "mp-player-chip";
+    if (isFlipped && p.correct) cls += " correct-reveal";
+    else if (p.buzzRank === 1) cls += " buzzed-first";
+    else if (p.answered) cls += " answered";
+
+    const statusIcon = isFlipped
+      ? (p.correct ? "✅" : "")
+      : (p.buzzRank === 1 ? "🔔" : (p.answered ? "🔒" : ""));
+
+    const hostBtns = mp.role === "host"
+      ? `<button class="mp-host-mini minus" onclick="adjustPlayerScore('${p.pid}', -5)" title="Restar 5 pts">-5</button>
+         <button class="mp-host-mini" onclick="adjustPlayerScore('${p.pid}', 10)" title="Sumar 10 pts">+10</button>`
+      : "";
+
+    return `
+      <div class="${cls}">
+        <span>${p.avatar || '😊'}</span>
+        <span>${escapeHtml(p.name)}</span>
+        ${statusIcon ? `<span>${statusIcon}</span>` : ''}
+        <span class="mp-p-score">${p.score || 0}</span>
+        ${hostBtns}
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function applyMultiplayerUI() {
+  const topBtn = document.getElementById("roomTopBtn");
+  const banner = document.getElementById("mpBanner");
+  const playerPanel = document.getElementById("playerPanel");
+  const hostActionBar = document.getElementById("hostActionBar");
+
+  if (!mp.active) {
+    topBtn.textContent = "🌐 Sala Online";
+    topBtn.classList.remove("active-room");
+    banner.classList.remove("visible");
+    playerPanel.classList.remove("visible");
+    hostActionBar.style.display = "flex";
+    document.querySelectorAll(".host-only-ctrl").forEach(el => el.style.display = "");
+    renderTeams();
+    return;
+  }
+
+  topBtn.textContent = `🟢 Sala ${mp.code}`;
+  topBtn.classList.add("active-room");
+  banner.classList.add("visible");
+  document.getElementById("mpCodeDisplay").textContent = mp.code;
+  document.getElementById("mpRoleLabel").textContent = mp.role === "host" ? "👑 Anfitrión • Sala:" : "📱 Jugador • Sala:";
+
+  const isPlayer = mp.role === "player";
+  playerPanel.classList.toggle("visible", isPlayer);
+  hostActionBar.style.display = isPlayer ? "none" : "flex";
+  document.querySelectorAll(".host-only-ctrl").forEach(el => {
+    el.style.display = isPlayer ? "none" : "";
+  });
+
+  renderTeams();
+  renderMpPlayers();
+}
+
+function leaveRoom(silent = false) {
+  if (!mp.active) return;
+  if (!silent && !confirm("¿Deseas salir de la sala multijugador?")) return;
+  try {
+    if (mp.client) {
+      if (mp.role === "host") {
+        mp.client.publish(topicState(mp.code), JSON.stringify({ closed: true, ts: Date.now() }), { qos: 1, retain: true });
+      } else {
+        mp.client.publish(topicEvent(mp.code), JSON.stringify({ type: "leave", pid: mp.myId }), { qos: 0 });
+      }
+      mp.client.end(true);
+    }
+  } catch (e) {}
+  mp.active = false;
+  mp.role = null;
+  mp.code = "";
+  mp.client = null;
+  mp.players = {};
+  mp.buzzQueue = [];
+  // Limpiar ?sala= de la URL sin recargar
+  const cleanUrl = window.location.origin + window.location.pathname;
+  window.history.replaceState({}, document.title, cleanUrl);
+  applyMultiplayerUI();
+  renderCard();
+}
+
+/* Invitación con QR y Enlace Directo */
+function getShareableRoomUrl() {
+  const base = window.location.href.split("?")[0].split("#")[0];
+  return `${base}?sala=${mp.code}`;
+}
+
+function openInviteModal() {
+  if (!mp.active) return;
+  document.getElementById("inviteCodeBig").textContent = mp.code;
+  const url = getShareableRoomUrl();
+  const qrBox = document.getElementById("qrContainer");
+  qrBox.innerHTML = "";
+  if (typeof qrcode !== "undefined") {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    qrBox.innerHTML = qr.createSvgTag(5, 4);
+  }
+  document.getElementById("inviteModal").classList.add("open");
+}
+function closeInviteModal() {
+  document.getElementById("inviteModal").classList.remove("open");
+}
+
+function copyRoomLink() {
+  const url = getShareableRoomUrl();
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById("copyLinkBtn");
+    btn.textContent = "✅ ¡Enlace copiado!";
+    setTimeout(() => { btn.textContent = "🔗 Copiar enlace directo de la sala"; }, 2200);
+  });
+}
+
+function shareWhatsAppInvite() {
+  const url = getShareableRoomUrl();
+  const text = `🎉 ¡Únete a nuestra sala de *¿Quién es? — Emojis de la Biblia*!\n🔑 Código de sala: *${mp.code}*\n👉 Entra directo desde tu celular aquí:\n${url}`;
+  if (navigator.share) {
+    navigator.share({ title: "¿Quién es? — Emojis de la Biblia", text: text, url: url }).catch(() => {});
+  } else {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+  }
+}
+
+/* Podio / Tabla de Posiciones */
+function openPodiumModal() {
+  renderPodium();
+  document.getElementById("podiumModal").classList.add("open");
+}
+function closePodiumModal() {
+  document.getElementById("podiumModal").classList.remove("open");
+}
+function renderPodium() {
+  const box = document.getElementById("podiumList");
+  const list = Object.values(mp.players).sort((a, b) => (b.score || 0) - (a.score || 0));
+  if (!list.length) {
+    box.innerHTML = `<p style="text-align:center; color:#2b6a90; font-weight:700;">Aún no hay jugadores en la sala.</p>`;
+    return;
+  }
+  const medals = ["🥇", "🥈", "🥉"];
+  box.innerHTML = list.map((p, idx) => `
+    <div class="podium-row rank-${idx + 1}">
+      <span>${medals[idx] || (idx + 1) + '.'} ${p.avatar || '😊'} ${escapeHtml(p.name)}</span>
+      <span>${p.score || 0} pts</span>
+    </div>
+  `).join("");
+}
+
+/* Catálogo de las 100 Cartas */
+function openCatalog() {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('catalogModal').classList.add('open');
+  renderCatalog();
+}
+function closeCatalog() {
+  document.getElementById('catalogModal').classList.remove('open');
+}
+function renderCatalog() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const filtered = ALL_CARDS.filter(c =>
+    !q || c.name.toLowerCase().includes(q) || c.scripture.toLowerCase().includes(q) || c.explanation.toLowerCase().includes(q) || c.number.includes(q)
+  );
+  document.getElementById('catalogGrid').innerHTML = filtered.map(c => `
+    <div class="cat-item" onclick="jumpToCard(${c.id})">
+      ${c.image ? `<img src="${c.image}" alt="${c.name}" loading="lazy">` : ''}
+      <div>
+        <div class="c-title">#${c.number} — ${c.name}</div>
+        <div class="c-em">${c.emojis.join(' ')}</div>
+        <div class="c-ref">${c.scripture}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function jumpToCard(id) {
+  if (mp.active && mp.role === 'player') return;
+  document.getElementById('diffFilter').value = 'ALL';
+  deck = [...ALL_CARDS];
+  currentIndex = deck.findIndex(c => c.id === id);
+  if (currentIndex < 0) currentIndex = 0;
+  closeCatalog();
+  renderCard();
+}
+
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.querySelector('.modal-backdrop.open')) return;
+  if (e.target.tagName === 'INPUT') return;
+  if (mp.active && mp.role === 'player') return;
+  if (e.key === 'ArrowRight') nextCard();
+  else if (e.key === 'ArrowLeft') prevCard();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+  else if (e.key.toLowerCase() === 'p') showHint();
+});
+
+/* Auto-abrir modal de sala si el hermano entró por enlace ?sala=XXXX o #sala */
+function checkUrlRoomParam() {
+  const params = new URLSearchParams(window.location.search);
+  const code = (params.get("sala") || "").trim().toUpperCase();
+  if (code && code.length === 4) {
+    document.getElementById("joinCodeInput").value = code;
+    switchRoomTab("join");
+    openRoomModal();
+    return;
+  }
+  if (window.location.hash === "#sala" || localStorage.getItem("open_room") === "1") {
+    localStorage.removeItem("open_room");
+    switchRoomTab("host");
+    openRoomModal();
+  }
+}
+
+initAvatarPicker();
+renderTeams();
+renderCard();
+checkUrlRoomParam();
+</script>
+</body>
+</html>
