@@ -375,6 +375,10 @@
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .card-3d.flipped { transform: rotateY(180deg); }
+  .card-front { transform: rotateY(0deg); z-index: 2; }
+  .card-3d.flipped .card-front { pointer-events: none; z-index: 1; }
+  .card-3d:not(.flipped) .card-back { pointer-events: none; z-index: 1; }
+  .card-3d.flipped .card-back { pointer-events: auto; z-index: 3; }
   .card-face {
     width: 100%;
     min-height: 440px;
